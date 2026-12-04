@@ -6,7 +6,7 @@
 
 - **Fase:** 0 selesai dan sudah di `main` (PR #2). Fase 1 (fondasi UI) selesai di branch `feat/ui-foundation`, menunggu review. Berikutnya Fase 2: halaman.
 - **Halaman jadi:** belum ada. `/` masih placeholder, tapi sudah memakai Navbar, PageHero, TapeDivider dan Footer.
-- **Git:** PR #2 (setup Fase 0) sudah di-merge ke `main`. CI belum ada di `main`: dua commit CI tertinggal di `docs/update-status` karena PR #3 di-merge setelah PR #2, dan dibawa ke `main` lewat PR #4. Fase 1 ada di `feat/ui-foundation`.
+- **Git:** PR #2 (setup Fase 0) dan PR #4 (CI) sudah di-merge ke `main`. PR #3 sempat di-merge ke `docs/update-status` setelah PR #2 masuk, jadi CI dibawa ulang lewat PR #4. Fase 1 ada di `feat/ui-foundation` (di-rebase ke `main` setelah PR #4).
 - **Hanya lokal (tidak di repo):** `docs/vault/` dan `.claude/` di-gitignore atas keputusan user (2026-12-04). Di clone baru keduanya tidak ada: vault, slash command, dan server MCP Obsidian hanya berfungsi di komputer yang punya file-nya.
 - **MCP vault:** `obsidian` (HTTP, MCP bawaan plugin) + `cerberus-vault` (`obsidian-mcp-server` 3.9.0) di `.mcp.json`. Perlu setup sekali oleh user: `docs/vault/Obsidian MCP Setup.md`.
 - **Menunggu jawaban user:** font PROGO/Tussilago, render mobil di Cars, form kontak (lihat "Open questions" di `PLAN.md`).
@@ -31,7 +31,7 @@
 - `src/components/ui/`: `ButtonLink`, `Eyebrow`, `Breadcrumb`, `PageHero`, `TapeDivider` (marquee; CSS menghentikannya kalau `prefers-reduced-motion`, belum dicoba di browser), `SocialLinks`, `BrandPattern`, `icons.tsx` (panah, dash, slash, TikTok, LinkedIn, YouTube, Instagram dari SVG Figma).
 - Gaya teks Figma jadi utility Tailwind `type-*` di `globals.css` (ukuran mobile, lalu desktop mulai `md`).
 - `src/content/site.ts`: nav desktop (6 link, Contact jadi tombol), `allPages` (7 link untuk footer dan menu mobile), `socials`, `isActivePath`.
-- `src/lib/paginate.ts` (`paginate`, `parsePageParam`) + Vitest 5 (`npm test`, 11 tes). `@types/node` dinaikkan ke `^24` karena syarat Vitest 5.
+- `src/lib/paginate.ts` (`paginate`, `parsePageParam`) + Vitest 5 (`npm test`, 11 tes), juga dijalankan di CI. `@types/node` dinaikkan ke `^24` karena syarat Vitest 5.
 - Logo ikon putih: `public/images/brand/logo-icon-white.svg`.
 
 **Hasil cek**
@@ -51,7 +51,6 @@
 - Di menu mobile, halaman aktif diberi warna kuning (di Figma semua putih) supaya pengunjung tahu sedang di mana.
 
 **Next**
-- Merge PR #4 (CI) lalu tambah `npm test` ke workflow CI.
 - Fase 2: halaman Home, About, Cars, Team, Sponsors, Contact, 404.
 
 ### 2026-12-04 — CI GitHub Actions
@@ -67,7 +66,7 @@
 - PR CI diarahkan ke `docs/update-status`. Setelah PR #2 di-merge dan branch-nya dihapus, GitHub memindahkan arah PR ini ke `main`.
 
 **Next**
-- Jadikan CI syarat merge di pengaturan branch `main` (hanya admin repo).
+- Jadikan CI syarat merge di pengaturan branch `main` (hanya admin repo). Per 2026-12-04 terhalang: fitur ini butuh repo publik atau GitHub Pro/Team.
 
 ### 2026-12-04 — Commit, push, PR #2
 

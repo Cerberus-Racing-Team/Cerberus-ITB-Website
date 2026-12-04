@@ -128,7 +128,7 @@ Lightbox: frame `Lightbox / <event> / NN` (desktop) dan `Lightbox Mobile / …` 
 - [x] UI dasar: `ButtonLink` (primary, outline, outline-muted, outline-dark + hover dari Figma), `Eyebrow`, `Breadcrumb`, `TapeDivider` (`133:1301` / `168:1506`, marquee), `PageHero` (`38:437` / `175:1784`), `SocialLinks`, ikon di `ui/icons.tsx`. `SectionHeading` tidak dibuat: judul section beda-beda per halaman, dibuat di Fase 2 memakai `Eyebrow` + kelas `type-*`
 - [x] Pattern brand: komponen `BrandPattern` (checker, checker-fade, diagonal, contour) + gaya teks Figma sebagai utility `type-h1`, `type-lead`, `type-eyebrow`, `type-label`, `type-nav`, `type-small`, `type-accent-h3` di `globals.css`
 - [x] Vitest 5 (`npm test`): `paginate`, `parsePageParam`, `isActivePath` (11 tes)
-- [ ] Tambah langkah `npm test` ke CI setelah PR #4 (CI ke `main`) di-merge
+- [x] Langkah `npm test` di CI (`.github/workflows/ci.yml`)
 
 ## Fase 2 — Halaman
 
@@ -149,8 +149,8 @@ Lightbox: frame `Lightbox / <event> / NN` (desktop) dan `Lightbox Mobile / …` 
 
 ## Fase 4 — Kualitas & SEO
 
-- [x] CI GitHub Actions (`.github/workflows/ci.yml`): lint, typecheck, check:assets, build di setiap PR dan push ke `main`
-- [ ] Jadikan CI syarat merge: Settings → Branches → aturan untuk `main` → *Require status checks to pass* → pilih "Lint, typecheck, assets, build"
+- [x] CI GitHub Actions (`.github/workflows/ci.yml`): lint, typecheck, test, check:assets, build di setiap PR dan push ke `main`
+- [ ] Jadikan CI syarat merge. **Terhalang:** proteksi branch dan ruleset tidak tersedia untuk repo privat di GitHub gratis (API: 403 "Upgrade to GitHub Pro or make this repository public"). Perlu repo publik, GitHub Pro/Team, atau disiplin review manual.
 - [ ] Metadata per halaman, Open Graph image, `sitemap.ts`, `robots.ts`, favicon dari logo GDV
 - [ ] Audit aksesibilitas (kontras, fokus, alt text), Lighthouse ≥ 90 di mobile
 - [ ] `prefers-reduced-motion` untuk marquee dan rotasi 3D
