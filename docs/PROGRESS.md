@@ -28,7 +28,7 @@
 **Selesai**
 - Desain dibaca dari Figma: Nav `34:214`, Nav Link `84:1170`, Button `33:215`, Eyebrow `33:224`, Footer `34:241`, Divider/Tape `133:1301`, hero About `38:437`, dan versi mobile `168:1454`, `168:1466`, `168:1506`, `169:1451`, `175:1784`.
 - `src/components/layout/`: `Navbar` (fixed, efek kaca, link aktif dengan bar kuning, tombol "Contact us"), `MobileMenu` (`<dialog>` modal: Esc menutup, fokus kembali ke tombol menu, halaman di belakang tidak bisa di-scroll), `Footer`, `BrandLink`, `RacingStripe`. Ketiganya dipasang di `src/app/layout.tsx`, ditambah skip link "Skip to content".
-- `src/components/ui/`: `ButtonLink`, `Eyebrow`, `Breadcrumb`, `PageHero`, `TapeDivider` (marquee, berhenti kalau `prefers-reduced-motion`), `SocialLinks`, `BrandPattern`, `icons.tsx` (panah, dash, slash, TikTok, LinkedIn, YouTube, Instagram dari SVG Figma).
+- `src/components/ui/`: `ButtonLink`, `Eyebrow`, `Breadcrumb`, `PageHero`, `TapeDivider` (marquee; CSS menghentikannya kalau `prefers-reduced-motion`, belum dicoba di browser), `SocialLinks`, `BrandPattern`, `icons.tsx` (panah, dash, slash, TikTok, LinkedIn, YouTube, Instagram dari SVG Figma).
 - Gaya teks Figma jadi utility Tailwind `type-*` di `globals.css` (ukuran mobile, lalu desktop mulai `md`).
 - `src/content/site.ts`: nav desktop (6 link, Contact jadi tombol), `allPages` (7 link untuk footer dan menu mobile), `socials`, `isActivePath`.
 - `src/lib/paginate.ts` (`paginate`, `parsePageParam`) + Vitest 5 (`npm test`, 11 tes). `@types/node` dinaikkan ke `^24` karena syarat Vitest 5.
@@ -36,8 +36,14 @@
 
 **Hasil cek**
 - lint, typecheck, test (11/11), check:assets, build lulus.
-- Dicek di browser pada lebar 1440, 1024 dan 390. Hero, tape dan footer cocok dengan Figma, dan menu mobile sudah dicoba dengan Esc.
-- Bug yang ditemukan dan diperbaiki: tombol "Contact us" ikut tampil di navbar mobile karena kelas `hidden` bentrok dengan `inline-flex`.
+- Dicek di browser pada lebar 1440, 1024 dan 390: hero, tape dan footer cocok dengan Figma; menu mobile (Esc menutup, fokus kembali ke tombol menu, scroll terkunci); hover tombol primary (amber, jarak 18 px, bayangan kuning) dan hover link nav (putih + bar kuning 45%).
+- `Breadcrumb` dan `BrandPattern` belum dipakai halaman mana pun. Keduanya dicek lewat halaman uji sementara di beranda, lalu beranda dikembalikan.
+- Belum dicek di browser: animasi tape dengan `prefers-reduced-motion`, hover tombol outline dan outline-dark.
+- Bug yang ditemukan dan diperbaiki:
+  - Tombol "Contact us" ikut tampil di navbar mobile karena kelas `hidden` bentrok dengan `inline-flex`.
+  - `BrandPattern` memakai z-index negatif, jadi tertutup latar parent yang tidak punya `isolate`. Sekarang tanpa z-index negatif.
+  - Menu mobile punya `lg:hidden`: kalau jendela dilebarkan saat menu terbuka, menu jadi tak terlihat tapi halaman tetap terkunci. Kelas itu dihapus.
+  - `priority` di `next/image` sudah deprecated di Next 16, diganti `preload` (hero) dan `loading="eager"` (logo).
 
 **Catatan**
 - LinkedIn dan YouTube belum punya URL di Figma, jadi belum ditampilkan (`href: null` di `site.ts`).
