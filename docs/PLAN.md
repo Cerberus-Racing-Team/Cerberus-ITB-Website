@@ -1,6 +1,6 @@
 # PLAN — Website Cerberus Racing Team ITB (Next.js)
 
-> **Untuk agent:** baca `CLAUDE.md` dulu, lalu file ini, lalu `PROGRESS.md`. Kerjakan per fase, centang `- [x]` di sini, dan catat hasilnya di `PROGRESS.md` + `docs/vault/`.
+> **Untuk agent:** baca `CLAUDE.md` dulu, lalu file ini, lalu `PROGRESS.md`. Kerjakan per fase, centang `- [x]` di sini, dan catat hasilnya di `PROGRESS.md` (plus `docs/vault/` kalau vault ada di komputer ini; vault hanya lokal).
 
 **Goal:** mengubah desain Figma "New 2026/2027 Design" (desktop + mobile) menjadi website produksi di Next.js + TypeScript, deploy di Vercel dengan domain dari Hostinger.
 
@@ -19,7 +19,9 @@
 
 | Topik | Keputusan | Alasan |
 |---|---|---|
-| Root repo | Folder `ITB/Cerberus/Cerberus-ITB-Website` = root repo `Cerberus-Racing-Team/Cerberus-ITB-Website` | Permintaan user. Buka sesi Claude di folder ini supaya `CLAUDE.md` dan `.claude/` terbaca |
+| Root repo | Folder `ITB/Cerberus/Cerberus-ITB-Website` = root repo `Cerberus-Racing-Team/Cerberus-ITB-Website` | Permintaan user. Buka sesi Claude di folder ini supaya `CLAUDE.md` terbaca |
+| File lokal | `docs/vault/` (Obsidian) dan `.claude/` di-gitignore, tidak di-commit | Keputusan user 2026-12-04 |
+| Alur git | Satu branch per pekerjaan, PR ke `main`, format commit conventional (`feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`) | Permintaan user |
 | Foto asli | Tetap di `../Gallery/` dan `../CRT/` (di luar repo, ±575 MB). Script membaca dari sana lewat env `ASSETS_SRC` (default `..`) | Yang masuk repo hanya hasil optimasi di `public/` |
 | Rendering | SSG (semua halaman di-prerender) | Konten jarang berubah, cepat di Vercel |
 | Styling | Tailwind v4, token warna/font di `@theme` pada `src/app/globals.css` | Token sama persis dengan variabel Figma "Cerberus GDV" |
@@ -60,12 +62,12 @@ ITB/Cerberus/
 ├── Gallery/  CRT/            # foto & model asli (di luar repo, lokal saja)
 └── Cerberus-ITB-Website/     # ← root repo
 ├── CLAUDE.md               # aturan kerja untuk Claude
-├── .claude/                # settings + slash command proyek
+├── .claude/                # settings + slash command (lokal, gitignored)
 ├── .mcp.json               # server MCP Obsidian
 ├── docs/
 │   ├── PLAN.md             # file ini
 │   ├── PROGRESS.md         # log progres
-│   └── vault/              # Obsidian vault (catatan proyek, dibaca Claude & tim)
+│   └── vault/              # Obsidian vault (lokal, gitignored)
 ├── assets/figma-exports/  # PNG dari Figma (brand, sponsors) → sumber npm run images
 ├── scripts/
 │   ├── optimize-images.mjs # JPEG/PNG → WebP + manifest galeri
@@ -108,14 +110,16 @@ Lightbox: frame `Lightbox / <event> / NN` (desktop) dan `Lightbox Mobile / …` 
 
 - [x] Baca desain Figma + verifikasi pemetaan banner
 - [x] Tulis `PLAN.md`
-- [x] Scaffold Next.js 16.5 + TS + Tailwind + ESLint di `Cerberus-ITB-Website/`, `git init -b main`, remote `origin` ke GitHub (belum push)
+- [x] Scaffold Next.js 16.5 + TS + Tailwind + ESLint di `Cerberus-ITB-Website/`, `git init -b main`, remote `origin` ke GitHub
 - [x] `.gitignore` tambahan: state Obsidian per-user, `.claude/settings.local.json`
 - [x] Struktur folder `src/` sesuai di atas, token GDV di `globals.css`, font stand-in di `src/app/fonts.ts`
 - [x] `CLAUDE.md` + `.claude/settings.json` + slash command `/update-progress`, `/optimize-images`, `/build-page`
 - [x] `scripts/optimize-images.mjs` + `scripts/check-assets.mjs`, jalankan: 70 foto galeri, 7 banner, livery
 - [x] Ekspor aset brand GDV + 9 logo sponsor dari Figma (disimpan di `assets/figma-exports/`, encode lossless) ke `public/images/{brand,sponsors}` (WebP, alpha dipertahankan)
 - [x] Salin GLB ke `public/models/`, komponen `CarViewer` (R3F, client-only). Halaman uji sementara sudah dihapus; viewer dipasang di `/cars` (Fase 2)
-- [x] `PROGRESS.md` + Obsidian vault `docs/vault/` (server MCP Obsidian menunggu pilihan user)
+- [x] `PROGRESS.md` + Obsidian vault `docs/vault/` (vault lokal saja) + server MCP Obsidian di `.mcp.json`
+- [x] Commit awal di `main`, pekerjaan Fase 0 di branch `chore/project-setup`, push, PR #1 ke `main`
+- [ ] Review & merge PR #1
 - [x] `npm run build`, `npm run lint`, `npm run typecheck` lulus; viewer tampil tanpa error console
 
 ## Fase 1 — Fondasi UI
@@ -150,7 +154,7 @@ Lightbox: frame `Lightbox / <event> / NN` (desktop) dan `Lightbox Mobile / …` 
 
 ## Fase 5 — Deploy
 
-- [ ] Push ke GitHub, import project di Vercel (framework Next.js, build `npm run build`)
+- [ ] Import project di Vercel dari GitHub (framework Next.js, build `npm run build`)
 - [ ] Domain Hostinger: tambahkan domain di Vercel, lalu set DNS di hPanel sesuai nilai yang ditampilkan Vercel (biasanya A record apex + CNAME `www`)
 - [ ] VPS Hostinger: tidak dibutuhkan untuk situs statis. Dipakai nanti kalau ada backend (mis. form kontak/CMS) — putuskan di fase ini
 
@@ -167,7 +171,7 @@ Lightbox: frame `Lightbox / <event> / NN` (desktop) dan `Lightbox Mobile / …` 
 ## Open questions (untuk user)
 
 1. **Font:** boleh pakai file PROGO & Tussilago untuk web (lisensi webfont)? Kalau ya, taruh `.woff2` di `src/app/fonts/` dan ganti stand-in.
-2. **Obsidian MCP:** server mana yang dipakai (perlu plugin Local REST API di Obsidian, atau server berbasis path vault)? Vault sudah bisa dibuka di Obsidian tanpa MCP.
+2. ~~**Obsidian MCP**~~ — selesai 2026-12-03: server `obsidian` (MCP bawaan plugin Local REST API) + `cerberus-vault` (`obsidian-mcp-server`) di `.mcp.json`.
 3. **Render mobil `r1`/`r2`** di halaman Cars: diganti viewer 3D, atau tetap pakai gambar render statis?
 4. **Form kontak:** cukup `mailto:`, atau perlu backend (Vercel route + layanan email, atau VPS)?
-5. **Push ke GitHub:** repo masih kosong; commit pertama dan push dilakukan setelah user setuju.
+5. ~~**Push ke GitHub**~~ — selesai 2026-12-04: `main` + `chore/project-setup` di-push, PR #1 terbuka.

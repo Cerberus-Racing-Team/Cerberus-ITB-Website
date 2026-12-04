@@ -8,9 +8,11 @@
 2. `docs/PROGRESS.md`: what is done, what is next, known issues.
 3. `docs/vault/00 Index.md`: Obsidian vault with deeper notes (design system, assets, 3D, deploy).
 
+`docs/vault/` and `.claude/` are local-only (gitignored by the user's decision). In a fresh clone they do not exist: skip the vault and the slash commands, and keep `docs/PLAN.md` and `docs/PROGRESS.md` up to date instead. Never add them to git.
+
 The vault is also exposed over MCP by two servers in `.mcp.json`: `obsidian` (the plugin's own HTTP MCP endpoint, `http://127.0.0.1:27123/mcp/`) and `cerberus-vault` (`obsidian-mcp-server@3.9.0`). Both need `OBSIDIAN_API_KEY` in the environment. It talks to the Obsidian app through the Local REST API plugin, so it only works while Obsidian is open with `docs/vault` as the vault and `OBSIDIAN_API_KEY` is set in the environment (setup: `docs/vault/Obsidian MCP Setup.md`). Prefer its tools for vault work: `obsidian_search_notes`, `obsidian_get_note`, `obsidian_patch_note` (one heading/block/frontmatter field), `obsidian_write_note`, `obsidian_manage_frontmatter`. Paths are vault-relative with extension, e.g. `Assets.md`. Keep `updated:` in frontmatter current and link new notes from `00 Index.md`. If the server is not loaded or answers `obsidian_unreachable`, edit the markdown files directly. Never write the API key into a tracked file.
 
-After finishing a piece of work: tick it in `docs/PLAN.md`, add a dated entry to `docs/PROGRESS.md`, and update the matching vault note. `/update-progress` does this.
+After finishing a piece of work: tick it in `docs/PLAN.md`, add a dated entry to `docs/PROGRESS.md`, and update the matching vault note if the vault exists. `/update-progress` does this where `.claude/commands/` exists.
 
 ## Project
 
@@ -54,6 +56,7 @@ Before calling work done: `npm run lint && npm run typecheck && npm run check:as
 
 ## Rules
 
-- Do not commit or push unless the user asks. The remote is `origin` → `Cerberus-Racing-Team/Cerberus-ITB-Website`.
+- Do not commit or push unless the user asks. The remote is `origin` → `Cerberus-Racing-Team/Cerberus-ITB-Website`; `gh` is installed and logged in.
+- Git flow: one branch per piece of work, PR into `main`, never commit straight to `main`. Commit messages use conventional types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`.
 - Do not use the temporary `figma.com/api/mcp/asset/...` URLs at runtime; download into `assets/figma-exports/<group>/` and run `npm run images` (Figma exports are encoded lossless).
 - Respect `prefers-reduced-motion` (marquee, auto-rotate) and keep keyboard focus visible.

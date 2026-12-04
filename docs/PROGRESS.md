@@ -1,25 +1,46 @@
 # PROGRESS — Website Cerberus Racing Team ITB
 
-> Log kerja proyek. Entri terbaru di atas. Rencana lengkap ada di `PLAN.md`, catatan detail di `docs/vault/` (mulai dari `docs/vault/00 Index.md`).
+> Log kerja proyek. Entri terbaru di atas. Rencana lengkap ada di `PLAN.md`. Catatan detail ada di Obsidian vault `docs/vault/` (mulai dari `00 Index.md`), yang hanya tersimpan lokal.
 
 ## Status sekarang
 
 - **Fase:** 0 (init & setup) selesai. Berikutnya Fase 1: layout & komponen UI.
 - **Halaman jadi:** belum ada. `/` masih placeholder.
-- **Belum di-commit/push.** Repo lokal `main`, remote `origin` → `Cerberus-Racing-Team/Cerberus-ITB-Website` (masih kosong).
+- **Git:** `main` berisi commit awal scaffold. Semua pekerjaan Fase 0 ada di branch `chore/project-setup`, sudah di-push, dan sedang di-review lewat PR #1 (`chore/project-setup` → `main`). Belum di-merge.
+- **Hanya lokal (tidak di repo):** `docs/vault/` dan `.claude/` di-gitignore atas keputusan user (2026-12-04). Di clone baru keduanya tidak ada: vault, slash command, dan server MCP Obsidian hanya berfungsi di komputer yang punya file-nya.
 - **MCP vault:** `obsidian` (HTTP, MCP bawaan plugin) + `cerberus-vault` (`obsidian-mcp-server` 3.9.0) di `.mcp.json`. Perlu setup sekali oleh user: `docs/vault/Obsidian MCP Setup.md`.
-- **Menunggu jawaban user:** lihat `docs/vault/Open Questions.md` (font, render mobil, form kontak, push).
+- **Menunggu jawaban user:** font PROGO/Tussilago, render mobil di Cars, form kontak (lihat "Open questions" di `PLAN.md`).
 
 ## Cara lanjut (untuk sesi Claude berikutnya)
 
 1. Buka sesi di folder `ITB/Cerberus/Cerberus-ITB-Website` supaya `CLAUDE.md` terbaca.
 2. `npm install` (kalau `node_modules` belum ada), lalu `npm run dev`.
-3. Ambil item pertama yang belum dicentang di Fase 1 `PLAN.md`. Untuk halaman, pakai `/build-page <route>`.
-4. Selesai kerja → `/update-progress`.
+3. Ambil item pertama yang belum dicentang di Fase 1 `PLAN.md`. Untuk halaman, pakai `/build-page <route>` kalau `.claude/commands/` ada di komputer ini.
+4. Selesai kerja → `/update-progress`, atau perbarui `PLAN.md` dan file ini secara manual.
+5. Buat branch baru per pekerjaan dan buka PR ke `main`. Jangan commit langsung ke `main`.
 
 ---
 
 ## Log
+
+### 2026-12-04 — Commit, push, PR #1
+
+**Selesai**
+- Halaman uji 3D `/dev/viewer` dan tombolnya di beranda dihapus. Komponen viewer tetap ada untuk halaman `/cars`.
+- `PLAN.md` dan `PROGRESS.md` dipindah user ke `docs/`. Semua rujukan path sudah diperbarui.
+- ESLint mengabaikan `docs/vault/.obsidian/**` (sebelumnya lint gagal karena kode plugin Obsidian).
+- Git: commit awal `chore: initial commit from create-next-app` di `main`, lalu 10 commit conventional di branch `chore/project-setup`.
+- Push ke GitHub dan PR #1 dibuat dengan `gh` (login `AgastyaTristan`).
+- `.claude/` dihentikan dari tracking git (`chore: stop tracking the .claude folder`).
+
+**Catatan**
+- Push pertama ditolak GitHub (GH007, email privat). User mematikan proteksi email di pengaturan GitHub, lalu push berhasil.
+- `docs/vault/` ternyata sudah di-gitignore sebelum commit, jadi vault tidak ada di repo. User memutuskan vault dan `.claude/` tetap lokal. Judul commit `docs: add project plan, progress log and Obsidian vault` tidak sesuai isinya: commit itu hanya berisi `PLAN.md` dan `PROGRESS.md`.
+- Repo belum punya CI. Pengecekan (lint, typecheck, check:assets, build) baru dijalankan di lokal.
+
+**Next**
+- Review dan merge PR #1.
+- Fase 1: `Navbar`, `MobileMenu`, `Footer`, `TapeDivider`, `PageHero`, `Button`.
 
 ### 2026-12-03 — Cek koneksi Obsidian
 
