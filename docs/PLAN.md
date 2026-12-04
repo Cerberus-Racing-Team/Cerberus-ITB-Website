@@ -1,0 +1,173 @@
+# PLAN — Website Cerberus Racing Team ITB (Next.js)
+
+> **Untuk agent:** baca `CLAUDE.md` dulu, lalu file ini, lalu `PROGRESS.md`. Kerjakan per fase, centang `- [x]` di sini, dan catat hasilnya di `PROGRESS.md` + `docs/vault/`.
+
+**Goal:** mengubah desain Figma "New 2026/2027 Design" (desktop + mobile) menjadi website produksi di Next.js + TypeScript, deploy di Vercel dengan domain dari Hostinger.
+
+**Arsitektur:** situs statis (SSG) dengan App Router. Konten (event galeri, sponsor, mobil, tim) disimpan sebagai data TypeScript/JSON di repo, bukan CMS. Gambar dioptimasi sekali lewat script ke `public/images/` (WebP). Model 3D mobil ditampilkan dengan Three.js lewat React Three Fiber, dimuat hanya di klien.
+
+**Tech stack (versi dicek 2026-12-03 via `npm view`):** Next.js 16.5 · React 19.3 · TypeScript (strict) · Tailwind CSS 4.3 · three 0.187 · @react-three/fiber 9.8 (peer React `>=19 <19.4`) · @react-three/drei 10.7 · sharp 0.35 (script gambar) · npm.
+
+**Sumber desain:**
+- Figma website `angbvO3ecbmdIM2cZ9qWov`: halaman desktop `22:202`, halaman mobile `167:1451`.
+- Figma GDV (brand) `dJ91WFhLoh9PQxHVk6K3uT`, section `15:2647`.
+- Sesi desain: "Cerberus Racing UI/UX Figma design".
+
+---
+
+## Keputusan yang sudah diambil
+
+| Topik | Keputusan | Alasan |
+|---|---|---|
+| Root repo | Folder `ITB/Cerberus/Cerberus-ITB-Website` = root repo `Cerberus-Racing-Team/Cerberus-ITB-Website` | Permintaan user. Buka sesi Claude di folder ini supaya `CLAUDE.md` dan `.claude/` terbaca |
+| Foto asli | Tetap di `../Gallery/` dan `../CRT/` (di luar repo, ±575 MB). Script membaca dari sana lewat env `ASSETS_SRC` (default `..`) | Yang masuk repo hanya hasil optimasi di `public/` |
+| Rendering | SSG (semua halaman di-prerender) | Konten jarang berubah, cepat di Vercel |
+| Styling | Tailwind v4, token warna/font di `@theme` pada `src/app/globals.css` | Token sama persis dengan variabel Figma "Cerberus GDV" |
+| 3D | `CRT01_livery.glb` (CRT-01) dan `CRT02.glb` (CRT-02), disalin apa adanya ke `public/models/` | Keduanya sudah dioptimasi glTF-Transform (meshopt + tekstur WebP); file livery punya tekstur livery |
+| Decoder 3D | Meshopt decoder dari bundle `three-stdlib` (lewat drei), tidak ada CDN | File terpilih tidak memakai Draco |
+| Font | Stand-in Google Fonts dulu: Unbounded (ganti PROGO), Lexend Exa Light (ganti Tussilago), Montserrat Medium (body) | Lisensi web PROGO/Tussilago belum jelas, lihat Open Questions |
+| Galeri | Manifest dibuat otomatis oleh script (`src/data/gallery.generated.json`) | Tambah event = tambah folder + jalankan script |
+
+## Global constraints
+
+- Gambar galeri: `.webp`, **≤ 500.000 byte** per file.
+- Gambar banner (hero tiap halaman): `.webp`, **≤ 1.000.000 byte** per file.
+- Gambar lain (brand, sponsor, livery, dll): `.webp`, target **< 500.000 byte**.
+- Rotasi EXIF wajib di-"bake" lalu metadata dihapus (banyak JPEG punya tag orientasi 274).
+- Kualitas WebP tidak boleh turun di bawah q70; kalau masih kebesaran, kecilkan dimensi.
+- Palet GDV: `#0E1F3D` navy, `#092B75` blue, `#B93326` red, `#66170F` maroon, `#FCD816` yellow, `#FBBB30` amber, `#FFFFFF`.
+- Breakpoint desain: desktop 1440 px, mobile 390 px.
+- Teks UI dalam bahasa Inggris (mengikuti Figma).
+
+## Pemetaan banner (sudah diverifikasi dengan thumbnail Figma ↔ file lokal)
+
+| Halaman | Figma | File sumber | Output |
+|---|---|---|---|
+| Home | `curated/23` | `../Gallery/CRT-02/JDMFest/SHL00021.JPG` | `public/images/banners/home.webp` |
+| About | `curated/13` | `../Gallery/CRT-02/Grand Launch/PDA09265.JPG` | `banners/about.webp` |
+| Cars | `curated/28` | `../Gallery/CRT-02/JDMFest/SHL00129.JPG` | `banners/cars.webp` |
+| Team | `curated/34` | `../Gallery/CRT-02/OHU/Salinan SHL09703.JPG` | `banners/team.webp` |
+| Gallery + semua halaman event | `curated/6` | `../Gallery/CRT-02/Grand Launch/PDA08912.JPG` | `banners/gallery.webp` |
+| Sponsors | `curated/2` | `../Gallery/CRT-02/Grand Launch/DSCF9647.JPG` | `banners/sponsors.webp` |
+| Contact | `curated/36` | `../Gallery/CRT-02/OHU/Salinan SHL09713.JPG` | `banners/contact.webp` |
+
+Indeks `curated/N` = urutan file terurut: Grand Launch 0–15, JDMFest 16–30, OHU 31–36. Indeks `crt01/NN` (FSAE Japan) **tidak** mengikuti urutan file (ada celah 02, 04, 13), jadi urutan foto FSAE Japan di situs tidak harus sama dengan Figma.
+
+## Struktur folder
+
+```
+ITB/Cerberus/
+├── Gallery/  CRT/            # foto & model asli (di luar repo, lokal saja)
+└── Cerberus-ITB-Website/     # ← root repo
+├── CLAUDE.md               # aturan kerja untuk Claude
+├── .claude/                # settings + slash command proyek
+├── .mcp.json               # server MCP Obsidian
+├── docs/
+│   ├── PLAN.md             # file ini
+│   ├── PROGRESS.md         # log progres
+│   └── vault/              # Obsidian vault (catatan proyek, dibaca Claude & tim)
+├── assets/figma-exports/  # PNG dari Figma (brand, sponsors) → sumber npm run images
+├── scripts/
+│   ├── optimize-images.mjs # JPEG/PNG → WebP + manifest galeri
+│   └── check-assets.mjs    # cek batas ukuran file
+├── public/
+│   ├── images/{banners,gallery,brand,sponsors,cars}/
+│   └── models/{crt-01.glb,crt-02.glb}
+└── src/
+    ├── app/                # route App Router
+    ├── components/
+    │   ├── layout/         # Navbar, Footer, MobileMenu
+    │   ├── ui/             # Button, TapeDivider, SectionHeading, dll
+    │   ├── sections/       # bagian per halaman (home/, about/, ...)
+    │   ├── gallery/        # GalleryGrid, Lightbox, EventFilter, Pagination
+    │   └── three/          # CarViewer (client), CarModel
+    ├── content/            # data statis: site.ts, cars.ts, sponsors.ts, events.ts, team.ts
+    ├── data/               # file hasil generate (gallery.generated.json)
+    └── lib/                # helper (paginate, cn, dll)
+```
+
+## Route
+
+| Route | Figma desktop | Figma mobile |
+|---|---|---|
+| `/` | Home `36:217` | `174:1602` |
+| `/about` | About `38:436` | `175:1783` |
+| `/cars` | Cars `38:639` | `174:2307` |
+| `/team` | Team `39:690` / Revealed Soon `145:1602` | `193:2943` / `176:1783` |
+| `/gallery` | Gallery `39:1065`, All events `199:1727` | `177:2302`, `200:3334`, `200:3267` |
+| `/gallery/[event]` | Grand Launch `81:900`, JDMFest `81:1121`, OHU `81:1342`, ITB Insight `203:1889`, FSAE Japan `117:1488` + page 2 `199:1845` | `178:*`, `200:*`, `204:3990` |
+| `/sponsors` | Sponsors `40:1108` | `176:2205` |
+| `/contact` | Contact `40:1328` | `176:2405` |
+| 404 | `115:1155` | `178:2049` |
+
+Lightbox: frame `Lightbox / <event> / NN` (desktop) dan `Lightbox Mobile / …` (mobile) → satu komponen client `Lightbox` dengan panah, keyboard (←/→/Esc) dan swipe.
+
+---
+
+## Fase 0 — Init & setup (sesi ini)
+
+- [x] Baca desain Figma + verifikasi pemetaan banner
+- [x] Tulis `PLAN.md`
+- [x] Scaffold Next.js 16.5 + TS + Tailwind + ESLint di `Cerberus-ITB-Website/`, `git init -b main`, remote `origin` ke GitHub (belum push)
+- [x] `.gitignore` tambahan: state Obsidian per-user, `.claude/settings.local.json`
+- [x] Struktur folder `src/` sesuai di atas, token GDV di `globals.css`, font stand-in di `src/app/fonts.ts`
+- [x] `CLAUDE.md` + `.claude/settings.json` + slash command `/update-progress`, `/optimize-images`, `/build-page`
+- [x] `scripts/optimize-images.mjs` + `scripts/check-assets.mjs`, jalankan: 70 foto galeri, 7 banner, livery
+- [x] Ekspor aset brand GDV + 9 logo sponsor dari Figma (disimpan di `assets/figma-exports/`, encode lossless) ke `public/images/{brand,sponsors}` (WebP, alpha dipertahankan)
+- [x] Salin GLB ke `public/models/`, komponen `CarViewer` (R3F, client-only). Halaman uji sementara sudah dihapus; viewer dipasang di `/cars` (Fase 2)
+- [x] `PROGRESS.md` + Obsidian vault `docs/vault/` (server MCP Obsidian menunggu pilihan user)
+- [x] `npm run build`, `npm run lint`, `npm run typecheck` lulus; viewer tampil tanpa error console
+
+## Fase 1 — Fondasi UI
+
+- [ ] Komponen layout: `Navbar` (glass pill, fixed), `MobileMenu` (overlay `169:1451`), `Footer` (`main` 1440×434)
+- [ ] UI dasar: `Button` (variant + state hover dari Figma), `TapeDivider` (`133:1301`, marquee teks "DESIGN / SIMULATE / …"), `SectionHeading`, `PageHero` (banner + tekstur contour + breadcrumb)
+- [ ] Pattern brand sebagai background CSS (checker, checker-fade, diagonal, contour)
+- [ ] Vitest untuk helper `lib/` (mis. `paginate(items, page, perPage)`)
+
+## Fase 2 — Halaman
+
+- [ ] Home (hero 1440×900, highlight 3 foto, Featured Car, galeri ringkas, grid sponsor, CTA)
+- [ ] About
+- [ ] Cars: CRT-01 & CRT-02, `CarViewer` menggantikan render `curated/r1`/`r2`
+- [ ] Team (+ mode "Revealed Soon" lewat flag di `content/team.ts`)
+- [ ] Sponsors (9 logo + 3 benefit)
+- [ ] Contact (form + peta + info kontak)
+- [ ] 404 (`not-found.tsx`)
+
+## Fase 3 — Galeri
+
+- [ ] `/gallery`: grup per event, 4 foto preview + "See all photos", modal "All events"
+- [ ] `/gallery/[event]` dengan `generateStaticParams`, paginasi sesuai Figma: desktop 20 foto per halaman, mobile 6. Foto yang **tidak dipakai** desain (ada di manifest, sembunyikan di UI): `Grand Launch/PDA09218.JPG` (`curated/9`), `Grand Launch/PDA09234.JPG` (`curated/10`), `JDMFest/Copy of SHL00023.JPG` (`curated/17`, duplikat `SHL00023`).
+- [ ] `Lightbox` (panah berputar, keyboard, swipe, fokus terjebak di dialog)
+- [ ] Filter event (3 event + "More events +")
+
+## Fase 4 — Kualitas & SEO
+
+- [ ] Metadata per halaman, Open Graph image, `sitemap.ts`, `robots.ts`, favicon dari logo GDV
+- [ ] Audit aksesibilitas (kontras, fokus, alt text), Lighthouse ≥ 90 di mobile
+- [ ] `prefers-reduced-motion` untuk marquee dan rotasi 3D
+
+## Fase 5 — Deploy
+
+- [ ] Push ke GitHub, import project di Vercel (framework Next.js, build `npm run build`)
+- [ ] Domain Hostinger: tambahkan domain di Vercel, lalu set DNS di hPanel sesuai nilai yang ditampilkan Vercel (biasanya A record apex + CNAME `www`)
+- [ ] VPS Hostinger: tidak dibutuhkan untuk situs statis. Dipakai nanti kalau ada backend (mis. form kontak/CMS) — putuskan di fase ini
+
+---
+
+## Review focus (yang paling mungkin bikin bug)
+
+1. Foto potret (ITB Insight, beberapa JDMFest) tampil miring kalau rotasi EXIF tidak di-bake → script wajib `rotate()` sebelum resize.
+2. Nama file berspasi / "Copy of" / "Salinan" → slug harus unik dan URL-safe; dua file dengan nama mirip (`SHL00023` & `Copy of SHL00023`) tidak boleh saling timpa.
+3. Model 3D ±6–7 MB: harus lazy-load dengan fallback (poster `CRT01_livery_preview`), tidak memblokir LCP, dan tidak crash di perangkat tanpa WebGL.
+4. Lightbox: Esc menutup, fokus kembali ke thumbnail, scroll body terkunci, panah berputar dari foto terakhir ke pertama.
+5. Paginasi galeri: `?page=` di luar jangkauan → 404 atau kembali ke halaman 1, bukan halaman kosong.
+
+## Open questions (untuk user)
+
+1. **Font:** boleh pakai file PROGO & Tussilago untuk web (lisensi webfont)? Kalau ya, taruh `.woff2` di `src/app/fonts/` dan ganti stand-in.
+2. **Obsidian MCP:** server mana yang dipakai (perlu plugin Local REST API di Obsidian, atau server berbasis path vault)? Vault sudah bisa dibuka di Obsidian tanpa MCP.
+3. **Render mobil `r1`/`r2`** di halaman Cars: diganti viewer 3D, atau tetap pakai gambar render statis?
+4. **Form kontak:** cukup `mailto:`, atau perlu backend (Vercel route + layanan email, atau VPS)?
+5. **Push ke GitHub:** repo masih kosong; commit pertama dan push dilakukan setelah user setuju.

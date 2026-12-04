@@ -1,0 +1,110 @@
+# PROGRESS — Website Cerberus Racing Team ITB
+
+> Log kerja proyek. Entri terbaru di atas. Rencana lengkap ada di `PLAN.md`, catatan detail di `docs/vault/` (mulai dari `docs/vault/00 Index.md`).
+
+## Status sekarang
+
+- **Fase:** 0 (init & setup) selesai. Berikutnya Fase 1: layout & komponen UI.
+- **Halaman jadi:** belum ada. `/` masih placeholder.
+- **Belum di-commit/push.** Repo lokal `main`, remote `origin` → `Cerberus-Racing-Team/Cerberus-ITB-Website` (masih kosong).
+- **MCP vault:** `obsidian` (HTTP, MCP bawaan plugin) + `cerberus-vault` (`obsidian-mcp-server` 3.9.0) di `.mcp.json`. Perlu setup sekali oleh user: `docs/vault/Obsidian MCP Setup.md`.
+- **Menunggu jawaban user:** lihat `docs/vault/Open Questions.md` (font, render mobil, form kontak, push).
+
+## Cara lanjut (untuk sesi Claude berikutnya)
+
+1. Buka sesi di folder `ITB/Cerberus/Cerberus-ITB-Website` supaya `CLAUDE.md` terbaca.
+2. `npm install` (kalau `node_modules` belum ada), lalu `npm run dev`.
+3. Ambil item pertama yang belum dicentang di Fase 1 `PLAN.md`. Untuk halaman, pakai `/build-page <route>`.
+4. Selesai kerja → `/update-progress`.
+
+---
+
+## Log
+
+### 2026-12-03 — Cek koneksi Obsidian
+
+**Hasil cek**
+- Obsidian membuka vault `docs/vault` (10 catatan, `00 Index.md` ada). Plugin Local REST API v5.6.0, key baru diterima (`authenticated: true`).
+- MCP plugin di `https://127.0.0.1:27124/mcp/`: initialize OK, 20 tool (`vault_list`, `vault_read`, `vault_write`, `vault_patch`, `search_query`, …).
+- Port HTTP 27123 **mati** (ECONNREFUSED) → server `obsidian` di `.mcp.json` (yang memakai 27123) belum bisa tersambung. Server `cerberus-vault` memakai 27124, jadi seharusnya jalan.
+- `.gitignore`: seluruh `docs/vault/.obsidian/plugins/` diabaikan (kode plugin + `data.json` berisi key).
+
+**Next**
+- User: nyalakan *Non-encrypted (HTTP) Server* di pengaturan Local REST API, lalu buka sesi Claude di folder repo dan setujui kedua server.
+
+### 2026-12-03 — Server MCP `obsidian` (HTTP bawaan plugin)
+
+**Selesai**
+- Ditambahkan server `obsidian` (`type: http`) di `.mcp.json` sesuai config dari user, dengan dua perubahan:
+  - Token diganti `Bearer ${OBSIDIAN_API_KEY}` supaya tidak ter-commit ke GitHub.
+  - URL `http://127.0.0.1:27123/mcp/` (bisa di-override `OBSIDIAN_MCP_URL`), bukan `https://…:27124/mcp/`, karena sertifikat HTTPS plugin self-signed.
+- Panduan `docs/vault/Obsidian MCP Setup.md` diperbarui (dua server, port, keamanan key).
+
+**Hasil cek** (tanpa token)
+- Plugin "Local REST API with MCP" aktif: `GET /` → 200 di port 27123 dan 27124.
+- `POST /mcp/` tanpa token → 401 "Authorization required" di kedua port: endpoint ada.
+- HTTPS dengan verifikasi sertifikat → `SELF_SIGNED_CERT_IN_CHAIN`.
+- Belum diuji dengan token: menunggu `OBSIDIAN_API_KEY` diset user. Belum dicek vault mana yang sedang terbuka di Obsidian.
+
+### 2026-12-03 — Ganti MCP vault ke obsidian-mcp-server
+
+**Selesai**
+- Atas permintaan user, `.mcp.json` diganti dari mcpvault ke `npx -y obsidian-mcp-server@3.9.0` (nama server tetap `cerberus-vault`).
+- Env: `OBSIDIAN_API_KEY=${OBSIDIAN_API_KEY}` (dari environment user), `OBSIDIAN_BASE_URL` default `https://127.0.0.1:27124`, `OBSIDIAN_DELETE_ELICITATION=true`.
+- `.gitignore`: `docs/vault/.obsidian/plugins/*/data.json` (tempat plugin menyimpan API key).
+- Panduan setup baru: `docs/vault/Obsidian MCP Setup.md`. `CLAUDE.md`, `/update-progress`, dan vault memakai nama tool `obsidian_*`.
+
+**Hasil cek**
+- Server menyala (key dummy): `obsidian-mcp-server 3.9.0`, 12 tool `obsidian_*`.
+- Akses ke isi vault **belum** diuji: butuh Obsidian terbuka dengan plugin Local REST API dan API key asli.
+
+**Next**
+- User: ikuti `docs/vault/Obsidian MCP Setup.md`, lalu buka sesi Claude di folder repo dan coba `obsidian_list_notes`.
+
+### 2026-12-03 — MCP Obsidian vault
+
+**Selesai**
+- User memilih `@bitbonsai/mcpvault`. Ditambahkan `.mcp.json` dengan server `cerberus-vault`: `npx -y @bitbonsai/mcpvault@0.18.9 ./docs/vault` (versi dikunci, baca-tulis).
+- Diuji lewat handshake MCP stdio: server `mcpvault 0.18.9`, 18 tool, `list_directory` menampilkan 9 catatan, `read_note` membaca `00 Index.md` beserta frontmatter.
+- `CLAUDE.md`, `/update-progress`, dan vault diperbarui supaya memakai tool vault.
+
+**Catatan**
+- Saat sesi Claude pertama kali dibuka di folder repo, Claude Code meminta persetujuan untuk server proyek ini.
+- Path vault relatif (`./docs/vault`), jadi server harus dijalankan dari root repo (default Claude Code untuk `.mcp.json` proyek).
+
+### 2026-12-03 — Fase 0: init & setup
+
+**Selesai**
+- Membaca desain Figma (desktop `22:202`, mobile `167:1451`) dan sesi desain sebelumnya. Daftar route ↔ frame ada di `PLAN.md`.
+- Memverifikasi foto banner tiap halaman dengan mencocokkan thumbnail Figma ke file lokal (7/7 cocok). Tabel di `docs/vault/Assets.md`.
+- Membuat folder repo `ITB/Cerberus/Cerberus-ITB-Website` (permintaan user). Foto/model asli tetap di folder induk, tidak masuk repo.
+- Scaffold Next.js 16.5.0 + React 19.3.1 + TypeScript + Tailwind 4 + ESLint (`create-next-app`), `git init -b main`, remote `origin`.
+- Dependensi: three 0.187.0, @react-three/fiber 9.8.2, @react-three/drei 10.7.9, @types/three, sharp 0.35.6.
+- Token warna GDV di `src/app/globals.css`, font stand-in (Unbounded / Lexend Exa / Montserrat) di `src/app/fonts.ts`, data situs di `src/content/site.ts`.
+- Pipeline gambar `npm run images` (`scripts/optimize-images.mjs`):
+  - 70 foto galeri → `public/images/gallery/` (terbesar 499.750 B, kualitas q77–q82, rotasi EXIF di-bake).
+  - 7 banner → `public/images/banners/` (terbesar `team.webp` 842 kB).
+  - 23 lainnya: livery CRT-01 (2), aset brand GDV (12), logo sponsor (9). Semua < 500 kB (terbesar `brand/contour-white.webp` 394 kB, lossless 2302 px).
+  - Manifest galeri `src/data/gallery.generated.json` (5 event).
+- `npm run check:assets` (`scripts/check-assets.mjs`) memastikan batas ukuran dan format WebP.
+- Aset dari Figma (board GDV `32:225`, grid logo sponsor `40:1163`) disimpan di `assets/figma-exports/` (di dalam repo, supaya clone bisa membuat ulang) lalu dikonversi lossless.
+- Viewer 3D: `public/models/crt-01.glb` (dari `CRT01_livery.glb`) dan `crt-02.glb`; komponen `src/components/three/CarViewer.tsx` + `CarViewerLazy.tsx`; dicek lewat halaman uji sementara (sudah dihapus), kedua mobil tampil, tidak ada error console.
+- File Claude: `CLAUDE.md` (import `AGENTS.md` dari Next), `.claude/settings.json`, `.claude/launch.json`, command `/update-progress`, `/optimize-images`, `/build-page`.
+- Dokumentasi: `PLAN.md`, file ini, Obsidian vault `docs/vault/` (9 catatan).
+
+**Hasil cek**
+- `npm run lint` ✅ · `npm run typecheck` ✅ · `npm run check:assets` ✅ · `npm run build` ✅ (3 route statis).
+
+**Catatan**
+- `typecheck` menjalankan `next typegen` dulu karena tipe global `LayoutProps` dibuat oleh Next.
+- Zoom dengan roda mouse di viewer dimatikan; sebelumnya scroll halaman tertahan saat kursor di atas canvas.
+- Console dev menampilkan peringatan `THREE.Clock` deprecated dari dalam R3F (bukan dari kode kita).
+- Aset Figma (pattern, logo) di-encode WebP lossless di resolusi penuh; hanya `hex-banner` dan `stripe-banner` jatuh ke lossy q90 (masih resolusi penuh).
+- Paginasi galeri dari Figma: desktop 20 foto per halaman, mobile 6. Desain memakai 67 dari 70 foto (lihat `docs/vault/Pages.md`).
+- Cek WebGL di `CarViewerLazy` di-cache sekali per halaman (setiap cek membuat konteks WebGL baru).
+- `npx -y` diblokir oleh mode izin Claude; inspeksi GLB dilakukan dengan script Python kecil.
+- Memory Claude untuk folder induk `ITB/Cerberus` tidak otomatis terbaca saat sesi dibuka di folder repo; isi pentingnya sudah disalin ke `CLAUDE.md` dan vault.
+
+**Next**
+- Fase 1: `Navbar`, `MobileMenu`, `Footer`, `TapeDivider`, `PageHero`, `Button`, pattern background.
+- Jawab Open Questions, lalu commit pertama + push.
