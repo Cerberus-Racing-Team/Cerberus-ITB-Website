@@ -19,6 +19,8 @@ type MobileMenuProps = {
 /**
  * Full-screen menu for small screens. Figma: "Menu / Mobile" (169:1451).
  * A modal <dialog> gives focus trapping, Esc to close and an inert page behind it for free.
+ * It is not hidden at lg: if the window grows while it is open, it stays usable and closable
+ * instead of leaving an invisible modal that blocks the page.
  */
 export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -36,7 +38,7 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
       id="mobile-menu"
       aria-label="Menu"
       onClose={onClose}
-      className="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-navy p-0 text-white backdrop:bg-navy lg:hidden"
+      className="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-navy p-0 text-white backdrop:bg-navy"
     >
       <Image
         src="/images/brand/contour-white.webp"

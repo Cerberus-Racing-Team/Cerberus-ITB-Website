@@ -20,7 +20,7 @@ export function BrandLink({ className, onClick }: { className?: string; onClick?
         alt=""
         width={44}
         height={49}
-        priority
+        loading="eager"
         className="h-[35px] w-auto lg:h-[49px]"
       />
       <Image
@@ -28,7 +28,7 @@ export function BrandLink({ className, onClick }: { className?: string; onClick?
         alt=""
         width={1062}
         height={193}
-        priority
+        loading="eager"
         className="h-[19.5px] w-auto lg:h-[27px]"
       />
     </Link>

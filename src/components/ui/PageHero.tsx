@@ -21,7 +21,7 @@ type PageHeroProps = {
 export function PageHero({ image, eyebrow, title, lead, children }: PageHeroProps) {
   return (
     <section className="relative isolate overflow-hidden bg-navy">
-      <Image src={image} alt="" fill priority sizes="100vw" className="-z-10 object-cover" />
+      <Image src={image} alt="" fill preload sizes="100vw" className="-z-10 object-cover" />
       {/* Overlays, back to front, as layered in Figma. The first one only exists on mobile. */}
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-b from-navy/35 via-navy/70 via-45% to-navy/92 md:hidden" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-r from-navy/95 via-navy/40 via-40% to-navy/20" />
