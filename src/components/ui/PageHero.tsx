@@ -30,6 +30,7 @@ export function PageHero({ image, eyebrow, title, lead, children }: PageHeroProp
         src="/images/brand/contour-white.webp"
         alt=""
         fill
+        loading="eager"
         sizes="100vw"
         className="pointer-events-none -z-10 object-cover opacity-[0.04]"
       />
