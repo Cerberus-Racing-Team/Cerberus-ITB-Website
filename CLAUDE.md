@@ -58,7 +58,8 @@ Before calling work done: `npm run lint && npm run typecheck && npm test && npm 
 
 ## Rules
 
-- Do not commit or push unless the user asks. The remote is `origin` → `Cerberus-Racing-Team/Cerberus-ITB-Website`; `gh` is installed and logged in.
-- Git flow: one branch per piece of work, PR into `main`, never commit straight to `main`. Commit messages use conventional types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`.
+- Never push, create a branch, or open a pull request without the user's explicit instruction; ask first, every time. Do not commit unless the user asks. The remote is `origin` → `Cerberus-Racing-Team/Cerberus-ITB-Website`; `gh` is installed and logged in.
+- Commit messages use only these types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore` (CI changes are `chore`).
+- Git flow (once the user says to branch or open a PR): one branch per piece of work, PR into `main`, never commit straight to `main`.
 - Do not use the temporary `figma.com/api/mcp/asset/...` URLs at runtime; download into `assets/figma-exports/<group>/` and run `npm run images` (Figma exports are encoded lossless).
 - Respect `prefers-reduced-motion` (marquee, auto-rotate) and keep keyboard focus visible.

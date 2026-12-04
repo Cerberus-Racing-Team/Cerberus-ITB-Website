@@ -23,6 +23,15 @@
 
 ## Log
 
+### 2026-12-04 — Revisi: pita tape lebih lambat
+
+**Selesai**
+- `TapeDivider`: durasi animasi diatur per pita (merah 300 detik, kuning 200 detik per putaran), sebelumnya 60 detik untuk keduanya.
+- Kecepatan turun dari sekitar 76–82 px/detik (merah) dan 49–53 px/detik (kuning) menjadi sekitar 14–16 px/detik untuk keduanya. Diukur di browser lewat pergeseran `transform` selama 2 detik.
+
+**Catatan**
+- Aturan git dari user dicatat di `CLAUDE.md`: format commit (`feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`), dan jangan push, membuat branch, atau membuat PR tanpa perintah atau tanpa bertanya.
+
 ### 2026-12-04 — Fase 1: fondasi UI
 
 **Selesai**
