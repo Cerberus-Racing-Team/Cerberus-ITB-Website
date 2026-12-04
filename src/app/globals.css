@@ -19,6 +19,90 @@
   --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
 
   --breakpoint-desktop: 90rem; /* 1440px design width */
+
+  --animate-marquee: marquee 60s linear infinite;
+  --animate-marquee-reverse: marquee 60s linear infinite reverse;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/*
+ * Figma text styles. Mobile values (390 px frames) first, desktop (1440 px frames) from md up.
+ * Letter spacing in Figma is a percentage of the font size, hence em.
+ */
+@utility type-h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  @media (width >= 48rem) {
+    font-size: 56px;
+  }
+}
+
+@utility type-lead {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1.6;
+  @media (width >= 48rem) {
+    font-size: 20px;
+  }
+}
+
+@utility type-small {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@utility type-eyebrow {
+  font-family: var(--font-accent);
+  font-weight: 300;
+  font-size: 12px;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  @media (width >= 48rem) {
+    font-size: 14px;
+  }
+}
+
+@utility type-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  @media (width >= 48rem) {
+    font-size: 13px;
+  }
+}
+
+@utility type-nav {
+  font-family: var(--font-accent);
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+
+@utility type-accent-h3 {
+  font-family: var(--font-accent);
+  font-weight: 300;
+  font-size: 19px;
+  line-height: 1.3;
+  @media (width >= 48rem) {
+    font-size: 24px;
+  }
 }
 
 html {
@@ -28,4 +112,20 @@ html {
 
 body {
   font-family: var(--font-sans);
+}
+
+/* The mobile menu is a modal <dialog>; keep the page behind it from scrolling. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
