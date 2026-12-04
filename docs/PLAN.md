@@ -124,10 +124,11 @@ Lightbox: frame `Lightbox / <event> / NN` (desktop) dan `Lightbox Mobile / …` 
 
 ## Fase 1 — Fondasi UI
 
-- [ ] Komponen layout: `Navbar` (glass pill, fixed), `MobileMenu` (overlay `169:1451`), `Footer` (`main` 1440×434)
-- [ ] UI dasar: `Button` (variant + state hover dari Figma), `TapeDivider` (`133:1301`, marquee teks "DESIGN / SIMULATE / …"), `SectionHeading`, `PageHero` (banner + tekstur contour + breadcrumb)
-- [ ] Pattern brand sebagai background CSS (checker, checker-fade, diagonal, contour)
-- [ ] Vitest untuk helper `lib/` (mis. `paginate(items, page, perPage)`)
+- [x] Komponen layout: `Navbar` (glass, fixed; link aktif pakai bar kuning), `MobileMenu` (`<dialog>` modal, overlay `169:1451`), `Footer` (`34:241` / `168:1466`), `BrandLink`, `RacingStripe`
+- [x] UI dasar: `ButtonLink` (primary, outline, outline-muted, outline-dark + hover dari Figma), `Eyebrow`, `Breadcrumb`, `TapeDivider` (`133:1301` / `168:1506`, marquee), `PageHero` (`38:437` / `175:1784`), `SocialLinks`, ikon di `ui/icons.tsx`. `SectionHeading` tidak dibuat: judul section beda-beda per halaman, dibuat di Fase 2 memakai `Eyebrow` + kelas `type-*`
+- [x] Pattern brand: komponen `BrandPattern` (checker, checker-fade, diagonal, contour) + gaya teks Figma sebagai utility `type-h1`, `type-lead`, `type-eyebrow`, `type-label`, `type-nav`, `type-small`, `type-accent-h3` di `globals.css`
+- [x] Vitest 5 (`npm test`): `paginate`, `parsePageParam`, `isActivePath` (11 tes)
+- [ ] Tambah langkah `npm test` ke CI setelah PR #4 (CI ke `main`) di-merge
 
 ## Fase 2 — Halaman
 

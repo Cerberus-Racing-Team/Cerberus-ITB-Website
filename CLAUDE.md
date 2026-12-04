@@ -38,6 +38,7 @@ After finishing a piece of work: tick it in `docs/PLAN.md`, add a dated entry to
 
 ## Structure
 
+- Reuse before adding: layout (`Navbar`, `MobileMenu`, `Footer`) is in the root layout; for pages use `PageHero`, `Breadcrumb`, `Eyebrow`, `ButtonLink`, `TapeDivider`, `BrandPattern`, icons from `ui/icons.tsx`, and the `type-*` text utilities in `globals.css`.
 - `src/app/` routes · `src/components/{layout,ui,sections,gallery,three}/` · `src/content/` hand-written data · `src/data/` generated data · `src/lib/` helpers · `scripts/` asset scripts.
 - One component per file, PascalCase file names, named exports (default export only where Next requires it or for modules loaded with `next/dynamic`). Server Components by default; add `"use client"` only where state, effects or browser APIs are needed.
 
@@ -50,9 +51,10 @@ npm run lint
 npm run typecheck     # next typegen + tsc
 npm run images        # add -- --force to rebuild every image
 npm run check:assets
+npm test              # vitest (src/**/*.test.ts)
 ```
 
-Before calling work done: `npm run lint && npm run typecheck && npm run check:assets && npm run build`. CI (`.github/workflows/ci.yml`, GitHub Actions, Node 24) runs the same four steps on every PR and on pushes to `main`. CI cannot run `npm run images` (originals are not in the repo), so commit regenerated images yourself.
+Before calling work done: `npm run lint && npm run typecheck && npm test && npm run check:assets && npm run build`. CI (`.github/workflows/ci.yml`, GitHub Actions, Node 24) runs the same steps on every PR and on pushes to `main`. CI cannot run `npm run images` (originals are not in the repo), so commit regenerated images yourself.
 
 ## Rules
 

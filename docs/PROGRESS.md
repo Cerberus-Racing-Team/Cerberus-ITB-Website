@@ -4,9 +4,9 @@
 
 ## Status sekarang
 
-- **Fase:** 0 (init & setup) selesai. Berikutnya Fase 1: layout & komponen UI.
-- **Halaman jadi:** belum ada. `/` masih placeholder.
-- **Git:** `main` berisi commit awal scaffold. Semua pekerjaan Fase 0 ada di branch `chore/project-setup` + `docs/update-status`, sudah di-push, dan sedang di-review lewat PR #2 (`docs/update-status` → `main`). Belum di-merge.
+- **Fase:** 0 selesai dan sudah di `main` (PR #2). Fase 1 (fondasi UI) selesai di branch `feat/ui-foundation`, menunggu review. Berikutnya Fase 2: halaman.
+- **Halaman jadi:** belum ada. `/` masih placeholder, tapi sudah memakai Navbar, PageHero, TapeDivider dan Footer.
+- **Git:** PR #2 (setup Fase 0) sudah di-merge ke `main`. CI belum ada di `main`: dua commit CI tertinggal di `docs/update-status` karena PR #3 di-merge setelah PR #2, dan dibawa ke `main` lewat PR #4. Fase 1 ada di `feat/ui-foundation`.
 - **Hanya lokal (tidak di repo):** `docs/vault/` dan `.claude/` di-gitignore atas keputusan user (2026-12-04). Di clone baru keduanya tidak ada: vault, slash command, dan server MCP Obsidian hanya berfungsi di komputer yang punya file-nya.
 - **MCP vault:** `obsidian` (HTTP, MCP bawaan plugin) + `cerberus-vault` (`obsidian-mcp-server` 3.9.0) di `.mcp.json`. Perlu setup sekali oleh user: `docs/vault/Obsidian MCP Setup.md`.
 - **Menunggu jawaban user:** font PROGO/Tussilago, render mobil di Cars, form kontak (lihat "Open questions" di `PLAN.md`).
@@ -22,6 +22,31 @@
 ---
 
 ## Log
+
+### 2026-12-04 — Fase 1: fondasi UI
+
+**Selesai**
+- Desain dibaca dari Figma: Nav `34:214`, Nav Link `84:1170`, Button `33:215`, Eyebrow `33:224`, Footer `34:241`, Divider/Tape `133:1301`, hero About `38:437`, dan versi mobile `168:1454`, `168:1466`, `168:1506`, `169:1451`, `175:1784`.
+- `src/components/layout/`: `Navbar` (fixed, efek kaca, link aktif dengan bar kuning, tombol "Contact us"), `MobileMenu` (`<dialog>` modal: Esc menutup, fokus kembali ke tombol menu, halaman di belakang tidak bisa di-scroll), `Footer`, `BrandLink`, `RacingStripe`. Ketiganya dipasang di `src/app/layout.tsx`, ditambah skip link "Skip to content".
+- `src/components/ui/`: `ButtonLink`, `Eyebrow`, `Breadcrumb`, `PageHero`, `TapeDivider` (marquee, berhenti kalau `prefers-reduced-motion`), `SocialLinks`, `BrandPattern`, `icons.tsx` (panah, dash, slash, TikTok, LinkedIn, YouTube, Instagram dari SVG Figma).
+- Gaya teks Figma jadi utility Tailwind `type-*` di `globals.css` (ukuran mobile, lalu desktop mulai `md`).
+- `src/content/site.ts`: nav desktop (6 link, Contact jadi tombol), `allPages` (7 link untuk footer dan menu mobile), `socials`, `isActivePath`.
+- `src/lib/paginate.ts` (`paginate`, `parsePageParam`) + Vitest 5 (`npm test`, 11 tes). `@types/node` dinaikkan ke `^24` karena syarat Vitest 5.
+- Logo ikon putih: `public/images/brand/logo-icon-white.svg`.
+
+**Hasil cek**
+- lint, typecheck, test (11/11), check:assets, build lulus.
+- Dicek di browser pada lebar 1440, 1024 dan 390. Hero, tape dan footer cocok dengan Figma, dan menu mobile sudah dicoba dengan Esc.
+- Bug yang ditemukan dan diperbaiki: tombol "Contact us" ikut tampil di navbar mobile karena kelas `hidden` bentrok dengan `inline-flex`.
+
+**Catatan**
+- LinkedIn dan YouTube belum punya URL di Figma, jadi belum ditampilkan (`href: null` di `site.ts`).
+- Link nav ke halaman yang belum ada masih 404, dan prefetch Next mencatat error 404 di console. Ini akan hilang setelah Fase 2.
+- Di menu mobile, halaman aktif diberi warna kuning (di Figma semua putih) supaya pengunjung tahu sedang di mana.
+
+**Next**
+- Merge PR #4 (CI) lalu tambah `npm test` ke workflow CI.
+- Fase 2: halaman Home, About, Cars, Team, Sponsors, Contact, 404.
 
 ### 2026-12-04 — CI GitHub Actions
 
