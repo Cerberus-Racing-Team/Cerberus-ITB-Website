@@ -1,0 +1,59 @@
+# CLAUDE.md — Cerberus Racing Team ITB website
+
+@AGENTS.md
+
+## Read first
+
+1. `docs/PLAN.md`: phases, decisions, Figma node ids per route, open questions.
+2. `docs/PROGRESS.md`: what is done, what is next, known issues.
+3. `docs/vault/00 Index.md`: Obsidian vault with deeper notes (design system, assets, 3D, deploy).
+
+The vault is also exposed over MCP by two servers in `.mcp.json`: `obsidian` (the plugin's own HTTP MCP endpoint, `http://127.0.0.1:27123/mcp/`) and `cerberus-vault` (`obsidian-mcp-server@3.9.0`). Both need `OBSIDIAN_API_KEY` in the environment. It talks to the Obsidian app through the Local REST API plugin, so it only works while Obsidian is open with `docs/vault` as the vault and `OBSIDIAN_API_KEY` is set in the environment (setup: `docs/vault/Obsidian MCP Setup.md`). Prefer its tools for vault work: `obsidian_search_notes`, `obsidian_get_note`, `obsidian_patch_note` (one heading/block/frontmatter field), `obsidian_write_note`, `obsidian_manage_frontmatter`. Paths are vault-relative with extension, e.g. `Assets.md`. Keep `updated:` in frontmatter current and link new notes from `00 Index.md`. If the server is not loaded or answers `obsidian_unreachable`, edit the markdown files directly. Never write the API key into a tracked file.
+
+After finishing a piece of work: tick it in `docs/PLAN.md`, add a dated entry to `docs/PROGRESS.md`, and update the matching vault note. `/update-progress` does this.
+
+## Project
+
+- Next.js 16.5 App Router, React 19.3, TypeScript strict, Tailwind CSS 4 (tokens in `src/app/globals.css` `@theme`), npm.
+- 3D: three + @react-three/fiber + @react-three/drei. Viewer in `src/components/three/`, client-only via `next/dynamic` with `ssr: false`.
+- Deploy target: Vercel. Domain from Hostinger (DNS points at Vercel). No server code yet.
+- UI copy is English, as in Figma. Docs (`docs/PLAN.md`, `docs/PROGRESS.md`, vault) are Indonesian.
+
+## Design source (Figma)
+
+- Website file `angbvO3ecbmdIM2cZ9qWov`: desktop page `22:202` (1440 px), mobile page `167:1451` (390 px). Route → frame ids are in `docs/PLAN.md`.
+- Brand (GDV) file `dJ91WFhLoh9PQxHVk6K3uT`, section `15:2647`.
+- Colors: navy `#0E1F3D`, blue `#092B75`, red `#B93326`, maroon `#66170F`, yellow `#FCD816`, amber `#FBBB30`, white. Use the Tailwind names (`bg-navy`, `text-yellow`, …), never raw hex in components.
+- Fonts: `font-display` (PROGO, stand-in Unbounded), `font-accent` (Tussilago, stand-in Lexend Exa Light), `font-sans` (Montserrat). Swap in `src/app/fonts.ts` only.
+
+## Assets
+
+- Originals live OUTSIDE the repo in the parent folder `ITB/Cerberus/`: `Gallery/<car>/<event>/` and `CRT/`. Never copy them into the repo. Exception: PNGs exported from Figma live in `assets/figma-exports/{brand,sponsors}/` (small, needed to regenerate brand images).
+- `npm run images` converts them to WebP in `public/images/` and writes `src/data/gallery.generated.json`. Do not edit that JSON by hand.
+- Limits (bytes): gallery ≤ 500,000 · banners ≤ 1,000,000 · everything else ≤ 500,000. `npm run check:assets` enforces them.
+- New gallery event: add `Gallery/<car>/<Event Name>/` photos, run `npm run images`, then add title/description in `src/content/`.
+- Models: `public/models/crt-01.glb` (from `CRT01_livery.glb`) and `crt-02.glb`. Already meshopt-compressed; load with `useGLTF(url, false, true)` (no Draco, no CDN).
+
+## Structure
+
+- `src/app/` routes · `src/components/{layout,ui,sections,gallery,three}/` · `src/content/` hand-written data · `src/data/` generated data · `src/lib/` helpers · `scripts/` asset scripts.
+- One component per file, PascalCase file names, named exports (default export only where Next requires it or for modules loaded with `next/dynamic`). Server Components by default; add `"use client"` only where state, effects or browser APIs are needed.
+
+## Commands
+
+```bash
+npm run dev           # http://localhost:3000
+npm run build
+npm run lint
+npm run typecheck     # next typegen + tsc
+npm run images        # add -- --force to rebuild every image
+npm run check:assets
+```
+
+Before calling work done: `npm run lint && npm run typecheck && npm run check:assets && npm run build`.
+
+## Rules
+
+- Do not commit or push unless the user asks. The remote is `origin` → `Cerberus-Racing-Team/Cerberus-ITB-Website`.
+- Do not use the temporary `figma.com/api/mcp/asset/...` URLs at runtime; download into `assets/figma-exports/<group>/` and run `npm run images` (Figma exports are encoded lossless).
+- Respect `prefers-reduced-motion` (marquee, auto-rotate) and keep keyboard focus visible.
