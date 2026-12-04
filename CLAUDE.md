@@ -52,7 +52,7 @@ npm run images        # add -- --force to rebuild every image
 npm run check:assets
 ```
 
-Before calling work done: `npm run lint && npm run typecheck && npm run check:assets && npm run build`.
+Before calling work done: `npm run lint && npm run typecheck && npm run check:assets && npm run build`. CI (`.github/workflows/ci.yml`, GitHub Actions, Node 24) runs the same four steps on every PR and on pushes to `main`. CI cannot run `npm run images` (originals are not in the repo), so commit regenerated images yourself.
 
 ## Rules
 
