@@ -6,7 +6,7 @@
 
 - **Fase:** 0 (init & setup) selesai. Berikutnya Fase 1: layout & komponen UI.
 - **Halaman jadi:** belum ada. `/` masih placeholder.
-- **Git:** `main` berisi commit awal scaffold. Semua pekerjaan Fase 0 ada di branch `chore/project-setup`, sudah di-push, dan sedang di-review lewat PR #1 (`chore/project-setup` → `main`). Belum di-merge.
+- **Git:** `main` berisi commit awal scaffold. Semua pekerjaan Fase 0 ada di branch `chore/project-setup` + `docs/update-status`, sudah di-push, dan sedang di-review lewat PR #2 (`docs/update-status` → `main`). Belum di-merge.
 - **Hanya lokal (tidak di repo):** `docs/vault/` dan `.claude/` di-gitignore atas keputusan user (2026-12-04). Di clone baru keduanya tidak ada: vault, slash command, dan server MCP Obsidian hanya berfungsi di komputer yang punya file-nya.
 - **MCP vault:** `obsidian` (HTTP, MCP bawaan plugin) + `cerberus-vault` (`obsidian-mcp-server` 3.9.0) di `.mcp.json`. Perlu setup sekali oleh user: `docs/vault/Obsidian MCP Setup.md`.
 - **Menunggu jawaban user:** font PROGO/Tussilago, render mobil di Cars, form kontak (lihat "Open questions" di `PLAN.md`).
@@ -23,14 +23,14 @@
 
 ## Log
 
-### 2026-12-04 — Commit, push, PR #1
+### 2026-12-04 — Commit, push, PR #2
 
 **Selesai**
 - Halaman uji 3D `/dev/viewer` dan tombolnya di beranda dihapus. Komponen viewer tetap ada untuk halaman `/cars`.
 - `PLAN.md` dan `PROGRESS.md` dipindah user ke `docs/`. Semua rujukan path sudah diperbarui.
 - ESLint mengabaikan `docs/vault/.obsidian/**` (sebelumnya lint gagal karena kode plugin Obsidian).
 - Git: commit awal `chore: initial commit from create-next-app` di `main`, lalu 10 commit conventional di branch `chore/project-setup`.
-- Push ke GitHub dan PR #1 dibuat dengan `gh` (login `AgastyaTristan`).
+- Push ke GitHub dan PR #1 dibuat dengan `gh` (login `AgastyaTristan`). User menutup PR #1 tanpa merge dan menggantinya dengan PR #2 dari `docs/update-status` ke `main`, yang berisi semua commit setup ditambah update dokumentasi ini.
 - `.claude/` dihentikan dari tracking git (`chore: stop tracking the .claude folder`).
 
 **Catatan**
@@ -39,7 +39,7 @@
 - Repo belum punya CI. Pengecekan (lint, typecheck, check:assets, build) baru dijalankan di lokal.
 
 **Next**
-- Review dan merge PR #1.
+- Review dan merge PR #2.
 - Fase 1: `Navbar`, `MobileMenu`, `Footer`, `TapeDivider`, `PageHero`, `Button`.
 
 ### 2026-12-03 — Cek koneksi Obsidian

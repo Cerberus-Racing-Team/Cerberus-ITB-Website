@@ -118,8 +118,8 @@ Lightbox: frame `Lightbox / <event> / NN` (desktop) dan `Lightbox Mobile / …` 
 - [x] Ekspor aset brand GDV + 9 logo sponsor dari Figma (disimpan di `assets/figma-exports/`, encode lossless) ke `public/images/{brand,sponsors}` (WebP, alpha dipertahankan)
 - [x] Salin GLB ke `public/models/`, komponen `CarViewer` (R3F, client-only). Halaman uji sementara sudah dihapus; viewer dipasang di `/cars` (Fase 2)
 - [x] `PROGRESS.md` + Obsidian vault `docs/vault/` (vault lokal saja) + server MCP Obsidian di `.mcp.json`
-- [x] Commit awal di `main`, pekerjaan Fase 0 di branch `chore/project-setup`, push, PR #1 ke `main`
-- [ ] Review & merge PR #1
+- [x] Commit awal di `main`, pekerjaan Fase 0 di branch `chore/project-setup`, push. PR #1 ditutup user; diganti PR #2 (`docs/update-status` → `main`)
+- [ ] Review & merge PR #2
 - [x] `npm run build`, `npm run lint`, `npm run typecheck` lulus; viewer tampil tanpa error console
 
 ## Fase 1 — Fondasi UI
@@ -174,4 +174,4 @@ Lightbox: frame `Lightbox / <event> / NN` (desktop) dan `Lightbox Mobile / …` 
 2. ~~**Obsidian MCP**~~ — selesai 2026-12-03: server `obsidian` (MCP bawaan plugin Local REST API) + `cerberus-vault` (`obsidian-mcp-server`) di `.mcp.json`.
 3. **Render mobil `r1`/`r2`** di halaman Cars: diganti viewer 3D, atau tetap pakai gambar render statis?
 4. **Form kontak:** cukup `mailto:`, atau perlu backend (Vercel route + layanan email, atau VPS)?
-5. ~~**Push ke GitHub**~~ — selesai 2026-12-04: `main` + `chore/project-setup` di-push, PR #1 terbuka.
+5. ~~**Push ke GitHub**~~ — selesai 2026-12-04: `main`, `chore/project-setup` dan `docs/update-status` di-push, PR #2 ke `main` terbuka.
