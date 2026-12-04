@@ -38,6 +38,7 @@ After finishing a piece of work: tick it in `docs/PLAN.md`, add a dated entry to
 
 ## Structure
 
+- Reuse before adding: layout (`Navbar`, `MobileMenu`, `Footer`) is in the root layout; for pages use `PageHero`, `Breadcrumb`, `Eyebrow`, `ButtonLink`, `TapeDivider`, `BrandPattern`, icons from `ui/icons.tsx`, and the `type-*` text utilities in `globals.css`.
 - `src/app/` routes · `src/components/{layout,ui,sections,gallery,three}/` · `src/content/` hand-written data · `src/data/` generated data · `src/lib/` helpers · `scripts/` asset scripts.
 - One component per file, PascalCase file names, named exports (default export only where Next requires it or for modules loaded with `next/dynamic`). Server Components by default; add `"use client"` only where state, effects or browser APIs are needed.
 
@@ -50,13 +51,15 @@ npm run lint
 npm run typecheck     # next typegen + tsc
 npm run images        # add -- --force to rebuild every image
 npm run check:assets
+npm test              # vitest (src/**/*.test.ts)
 ```
 
-Before calling work done: `npm run lint && npm run typecheck && npm run check:assets && npm run build`. CI (`.github/workflows/ci.yml`, GitHub Actions, Node 24) runs the same four steps on every PR and on pushes to `main`. CI cannot run `npm run images` (originals are not in the repo), so commit regenerated images yourself.
+Before calling work done: `npm run lint && npm run typecheck && npm test && npm run check:assets && npm run build`. CI (`.github/workflows/ci.yml`, GitHub Actions, Node 24) runs the same steps on every PR and on pushes to `main`. CI cannot run `npm run images` (originals are not in the repo), so commit regenerated images yourself.
 
 ## Rules
 
-- Do not commit or push unless the user asks. The remote is `origin` → `Cerberus-Racing-Team/Cerberus-ITB-Website`; `gh` is installed and logged in.
-- Git flow: one branch per piece of work, PR into `main`, never commit straight to `main`. Commit messages use conventional types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`.
+- Never push, create a branch, or open a pull request without the user's explicit instruction; ask first, every time. Do not commit unless the user asks. The remote is `origin` → `Cerberus-Racing-Team/Cerberus-ITB-Website`; `gh` is installed and logged in.
+- Commit messages use only these types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore` (CI changes are `chore`).
+- Git flow (once the user says to branch or open a PR): one branch per piece of work, PR into `main`, never commit straight to `main`.
 - Do not use the temporary `figma.com/api/mcp/asset/...` URLs at runtime; download into `assets/figma-exports/<group>/` and run `npm run images` (Figma exports are encoded lossless).
 - Respect `prefers-reduced-motion` (marquee, auto-rotate) and keep keyboard focus visible.

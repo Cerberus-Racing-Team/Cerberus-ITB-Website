@@ -4,9 +4,9 @@
 
 ## Status sekarang
 
-- **Fase:** 0 (init & setup) selesai. Berikutnya Fase 1: layout & komponen UI.
-- **Halaman jadi:** belum ada. `/` masih placeholder.
-- **Git:** `main` berisi commit awal scaffold. Semua pekerjaan Fase 0 ada di branch `chore/project-setup` + `docs/update-status`, sudah di-push, dan sedang di-review lewat PR #2 (`docs/update-status` → `main`). Belum di-merge.
+- **Fase:** 0 selesai dan sudah di `main` (PR #2). Fase 1 (fondasi UI) selesai di branch `feat/ui-foundation`, menunggu review. Berikutnya Fase 2: halaman.
+- **Halaman jadi:** belum ada. `/` masih placeholder, tapi sudah memakai Navbar, PageHero, TapeDivider dan Footer.
+- **Git:** PR #2 (setup Fase 0) dan PR #4 (CI) sudah di-merge ke `main`. PR #3 sempat di-merge ke `docs/update-status` setelah PR #2 masuk, jadi CI dibawa ulang lewat PR #4. Fase 1 ada di `feat/ui-foundation` (di-rebase ke `main` setelah PR #4).
 - **Hanya lokal (tidak di repo):** `docs/vault/` dan `.claude/` di-gitignore atas keputusan user (2026-12-04). Di clone baru keduanya tidak ada: vault, slash command, dan server MCP Obsidian hanya berfungsi di komputer yang punya file-nya.
 - **MCP vault:** `obsidian` (HTTP, MCP bawaan plugin) + `cerberus-vault` (`obsidian-mcp-server` 3.9.0) di `.mcp.json`. Perlu setup sekali oleh user: `docs/vault/Obsidian MCP Setup.md`.
 - **Menunggu jawaban user:** font PROGO/Tussilago, render mobil di Cars, form kontak (lihat "Open questions" di `PLAN.md`).
@@ -23,6 +23,45 @@
 
 ## Log
 
+### 2026-12-04 — Revisi: pita tape lebih lambat
+
+**Selesai**
+- `TapeDivider`: durasi animasi diatur per pita (merah 300 detik, kuning 200 detik per putaran), sebelumnya 60 detik untuk keduanya.
+- Kecepatan turun dari sekitar 76–82 px/detik (merah) dan 49–53 px/detik (kuning) menjadi sekitar 14–16 px/detik untuk keduanya. Diukur di browser lewat pergeseran `transform` selama 2 detik.
+
+**Catatan**
+- Aturan git dari user dicatat di `CLAUDE.md`: format commit (`feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`), dan jangan push, membuat branch, atau membuat PR tanpa perintah atau tanpa bertanya.
+
+### 2026-12-04 — Fase 1: fondasi UI
+
+**Selesai**
+- Desain dibaca dari Figma: Nav `34:214`, Nav Link `84:1170`, Button `33:215`, Eyebrow `33:224`, Footer `34:241`, Divider/Tape `133:1301`, hero About `38:437`, dan versi mobile `168:1454`, `168:1466`, `168:1506`, `169:1451`, `175:1784`.
+- `src/components/layout/`: `Navbar` (fixed, efek kaca, link aktif dengan bar kuning, tombol "Contact us"), `MobileMenu` (`<dialog>` modal: Esc menutup, fokus kembali ke tombol menu, halaman di belakang tidak bisa di-scroll), `Footer`, `BrandLink`, `RacingStripe`. Ketiganya dipasang di `src/app/layout.tsx`, ditambah skip link "Skip to content".
+- `src/components/ui/`: `ButtonLink`, `Eyebrow`, `Breadcrumb`, `PageHero`, `TapeDivider` (marquee; CSS menghentikannya kalau `prefers-reduced-motion`, belum dicoba di browser), `SocialLinks`, `BrandPattern`, `icons.tsx` (panah, dash, slash, TikTok, LinkedIn, YouTube, Instagram dari SVG Figma).
+- Gaya teks Figma jadi utility Tailwind `type-*` di `globals.css` (ukuran mobile, lalu desktop mulai `md`).
+- `src/content/site.ts`: nav desktop (6 link, Contact jadi tombol), `allPages` (7 link untuk footer dan menu mobile), `socials`, `isActivePath`.
+- `src/lib/paginate.ts` (`paginate`, `parsePageParam`) + Vitest 5 (`npm test`, 11 tes), juga dijalankan di CI. `@types/node` dinaikkan ke `^24` karena syarat Vitest 5.
+- Logo ikon putih: `public/images/brand/logo-icon-white.svg`.
+
+**Hasil cek**
+- lint, typecheck, test (11/11), check:assets, build lulus.
+- Dicek di browser pada lebar 1440, 1024 dan 390: hero, tape dan footer cocok dengan Figma; menu mobile (Esc menutup, fokus kembali ke tombol menu, scroll terkunci); hover tombol primary (amber, jarak 18 px, bayangan kuning) dan hover link nav (putih + bar kuning 45%).
+- `Breadcrumb` dan `BrandPattern` belum dipakai halaman mana pun. Keduanya dicek lewat halaman uji sementara di beranda, lalu beranda dikembalikan.
+- Belum dicek di browser: animasi tape dengan `prefers-reduced-motion`, hover tombol outline dan outline-dark.
+- Bug yang ditemukan dan diperbaiki:
+  - Tombol "Contact us" ikut tampil di navbar mobile karena kelas `hidden` bentrok dengan `inline-flex`.
+  - `BrandPattern` memakai z-index negatif, jadi tertutup latar parent yang tidak punya `isolate`. Sekarang tanpa z-index negatif.
+  - Menu mobile punya `lg:hidden`: kalau jendela dilebarkan saat menu terbuka, menu jadi tak terlihat tapi halaman tetap terkunci. Kelas itu dihapus.
+  - `priority` di `next/image` sudah deprecated di Next 16, diganti `preload` (hero) dan `loading="eager"` (logo).
+
+**Catatan**
+- LinkedIn dan YouTube belum punya URL di Figma, jadi belum ditampilkan (`href: null` di `site.ts`).
+- Link nav ke halaman yang belum ada masih 404, dan prefetch Next mencatat error 404 di console. Ini akan hilang setelah Fase 2.
+- Di menu mobile, halaman aktif diberi warna kuning (di Figma semua putih) supaya pengunjung tahu sedang di mana.
+
+**Next**
+- Fase 2: halaman Home, About, Cars, Team, Sponsors, Contact, 404.
+
 ### 2026-12-04 — CI GitHub Actions
 
 **Selesai**
@@ -36,7 +75,7 @@
 - PR CI diarahkan ke `docs/update-status`. Setelah PR #2 di-merge dan branch-nya dihapus, GitHub memindahkan arah PR ini ke `main`.
 
 **Next**
-- Jadikan CI syarat merge di pengaturan branch `main` (hanya admin repo).
+- Jadikan CI syarat merge di pengaturan branch `main` (hanya admin repo). Per 2026-12-04 terhalang: fitur ini butuh repo publik atau GitHub Pro/Team.
 
 ### 2026-12-04 — Commit, push, PR #2
 
