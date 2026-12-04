@@ -23,6 +23,21 @@
 
 ## Log
 
+### 2026-12-04 — CI GitHub Actions
+
+**Selesai**
+- Branch `ci/github-actions` (dibuat dari `docs/update-status`), workflow `.github/workflows/ci.yml`.
+- Pemicu: setiap pull request dan setiap push ke `main`. Push baru ke branch yang sama membatalkan run sebelumnya.
+- Langkah: `npm ci` (Node 24, cache npm) → `npm run lint` → `npm run typecheck` → `npm run check:assets` → `npm run build`.
+- Action: `actions/checkout@v7`, `actions/setup-node@v7`. Izin token hanya `contents: read`.
+
+**Catatan**
+- CI tidak bisa menjalankan `npm run images` karena foto asli tidak ada di repo. Yang dicek hanya ukuran WebP yang sudah di-commit.
+- PR CI diarahkan ke `docs/update-status`. Setelah PR #2 di-merge dan branch-nya dihapus, GitHub memindahkan arah PR ini ke `main`.
+
+**Next**
+- Jadikan CI syarat merge di pengaturan branch `main` (hanya admin repo).
+
 ### 2026-12-04 — Commit, push, PR #2
 
 **Selesai**

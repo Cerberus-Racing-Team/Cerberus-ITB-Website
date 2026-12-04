@@ -148,6 +148,8 @@ Lightbox: frame `Lightbox / <event> / NN` (desktop) dan `Lightbox Mobile / …` 
 
 ## Fase 4 — Kualitas & SEO
 
+- [x] CI GitHub Actions (`.github/workflows/ci.yml`): lint, typecheck, check:assets, build di setiap PR dan push ke `main`
+- [ ] Jadikan CI syarat merge: Settings → Branches → aturan untuk `main` → *Require status checks to pass* → pilih "Lint, typecheck, assets, build"
 - [ ] Metadata per halaman, Open Graph image, `sitemap.ts`, `robots.ts`, favicon dari logo GDV
 - [ ] Audit aksesibilitas (kontras, fokus, alt text), Lighthouse ≥ 90 di mobile
 - [ ] `prefers-reduced-motion` untuk marquee dan rotasi 3D
