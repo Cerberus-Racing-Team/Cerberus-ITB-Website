@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   check:
-    name: Lint, typecheck, assets, build
+    name: Lint, typecheck, test, assets, build
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -33,6 +33,9 @@ jobs:
 
       - name: Typecheck
         run: npm run typecheck
+
+      - name: Unit tests
+        run: npm test
 
       # Only checks the WebP files already in public/images. `npm run images` cannot run here:
       # the original photos are not in the repo.
