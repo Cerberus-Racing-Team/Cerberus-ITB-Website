@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Stagger, StaggerItem } from "@/components/motion/Stagger";
 import { cn } from "@/lib/cn";
 import { Eyebrow } from "./Eyebrow";
 
@@ -12,12 +13,16 @@ type SectionIntroProps = {
   className?: string;
 };
 
-/** Eyebrow + light display title that opens most content sections. */
+/** Eyebrow + light display title that opens most content sections. Both rise in on scroll. */
 export function SectionIntro({ eyebrow, title, tone = "light", as: Heading = "h2", className }: SectionIntroProps) {
   return (
-    <div className={cn("flex flex-col items-start gap-5 md:gap-6", className)}>
-      <Eyebrow tone={tone}>{eyebrow}</Eyebrow>
-      <Heading className={cn("type-accent-h2", tone === "light" ? "text-white" : "text-navy")}>{title}</Heading>
-    </div>
+    <Stagger step={0.12} className={cn("flex flex-col items-start gap-5 md:gap-6", className)}>
+      <StaggerItem>
+        <Eyebrow tone={tone}>{eyebrow}</Eyebrow>
+      </StaggerItem>
+      <StaggerItem>
+        <Heading className={cn("type-accent-h2", tone === "light" ? "text-white" : "text-navy")}>{title}</Heading>
+      </StaggerItem>
+    </Stagger>
   );
 }

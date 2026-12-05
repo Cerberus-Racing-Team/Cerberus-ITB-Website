@@ -1,4 +1,7 @@
 import Image from "next/image";
+import { Reveal } from "@/components/motion/Reveal";
+import { Stagger, StaggerItem } from "@/components/motion/Stagger";
+import { photoHover } from "@/components/motion/presets";
 import { CarViewerLazy } from "@/components/three/CarViewerLazy";
 import { EdgeFade } from "@/components/ui/EdgeFade";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -46,26 +49,27 @@ function ViewerCard({ car }: { car: Car }) {
 
 function SpecList({ car }: { car: Car }) {
   return (
-    <dl className="grid flex-1 gap-y-5 md:grid-cols-2 md:gap-x-8 md:gap-y-7">
+    <Stagger as="dl" step={0.07} className="grid flex-1 gap-y-5 md:grid-cols-2 md:gap-x-8 md:gap-y-7">
       {car.specs.map((s) => (
-        <div key={s.label} className="flex flex-col gap-1.5 border-l-[3px] border-red py-1 pl-[18px]">
+        <StaggerItem key={s.label} className="flex flex-col gap-1.5 border-l-[3px] border-red py-1 pl-[18px]">
           <dt className="type-eyebrow text-white/55">{s.label}</dt>
           <dd className="type-h3 text-white">{s.value}</dd>
-        </div>
+        </StaggerItem>
       ))}
-    </dl>
+    </Stagger>
   );
 }
 
 /** Three close-up photos. Figma: "CRT-02 Details" (38:750, mobile 174:2370). */
 function DetailShots({ car }: { car: Car }) {
   return (
-    <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6">
+    <Stagger as="ul" step={0.12} className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6">
       {car.details.map((d, i) => (
-        <li
+        <StaggerItem
+          as="li"
           key={d.src}
           className={cn(
-            "relative overflow-hidden rounded-[20px] md:h-[300px]",
+            "group relative overflow-hidden rounded-[20px] md:h-[300px]",
             i === 0 ? "col-span-2 h-[275px] md:col-span-1" : "h-[130px]",
           )}
         >
@@ -74,16 +78,16 @@ function DetailShots({ car }: { car: Car }) {
             alt={d.alt}
             fill
             sizes="(min-width: 768px) 400px, 100vw"
-            className="object-cover"
+            className={cn("object-cover", photoHover)}
           />
           <div className="absolute inset-0 bg-linear-to-b from-transparent from-45% to-navy/92" />
           <div className="absolute bottom-4 left-4 flex flex-col gap-1.5 md:bottom-[22px] md:left-[22px]">
             <span className="type-eyebrow text-yellow">Detail {String(i + 1).padStart(2, "0")}</span>
             <span className="type-body text-white">{d.label}</span>
           </div>
-        </li>
+        </StaggerItem>
       ))}
-    </ul>
+    </Stagger>
   );
 }
 
@@ -119,23 +123,35 @@ export function CarShowcase({ car, className, strongGlow }: CarShowcaseProps) {
         <EdgeFade side="top" />
         <EdgeFade side="bottom" />
         <div className="page-container relative flex flex-col gap-10 md:gap-12">
-          <ViewerCard car={car} />
+          <Reveal>
+            <ViewerCard car={car} />
+          </Reveal>
           <div className="flex flex-col gap-10 md:flex-row md:gap-20">
-            <div className="flex flex-col items-start gap-5 md:w-[460px] md:shrink-0">
-              <Eyebrow>{car.eyebrow}</Eyebrow>
-              <h2 id={`${car.id}-name`} className="type-h1 text-white">
-                {car.name}
-              </h2>
-              <p className="type-accent-h3 text-yellow">{car.tagline}</p>
-              <ul className="flex flex-wrap gap-2.5">
-                {car.tags.map((t) => (
-                  <li key={t} className="type-eyebrow rounded-full border border-white/30 px-4 py-[9px] text-white">
-                    {t}
-                  </li>
-                ))}
-              </ul>
-              <p className="type-body text-white/72">{car.description}</p>
-            </div>
+            <Stagger step={0.09} className="flex flex-col items-start gap-5 md:w-[460px] md:shrink-0">
+              <StaggerItem>
+                <Eyebrow>{car.eyebrow}</Eyebrow>
+              </StaggerItem>
+              <StaggerItem>
+                <h2 id={`${car.id}-name`} className="type-h1 text-white">
+                  {car.name}
+                </h2>
+              </StaggerItem>
+              <StaggerItem as="p" className="type-accent-h3 text-yellow">
+                {car.tagline}
+              </StaggerItem>
+              <StaggerItem>
+                <ul className="flex flex-wrap gap-2.5">
+                  {car.tags.map((t) => (
+                    <li key={t} className="type-eyebrow rounded-full border border-white/30 px-4 py-[9px] text-white">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </StaggerItem>
+              <StaggerItem as="p" className="type-body text-white/72">
+                {car.description}
+              </StaggerItem>
+            </Stagger>
             <SpecList car={car} />
           </div>
         </div>

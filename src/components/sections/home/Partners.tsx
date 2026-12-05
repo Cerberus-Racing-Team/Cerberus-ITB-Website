@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { EdgeFade } from "@/components/ui/EdgeFade";
 import { SectionIntro } from "@/components/ui/SectionIntro";
@@ -22,9 +23,11 @@ export function Partners() {
               </>
             }
           />
-          <ButtonLink href="/sponsors" variant="outline-muted">
-            All sponsors
-          </ButtonLink>
+          <Reveal delay={0.25}>
+            <ButtonLink href="/sponsors" variant="outline-muted">
+              All sponsors
+            </ButtonLink>
+          </Reveal>
         </div>
         <SponsorGrid compact />
       </div>

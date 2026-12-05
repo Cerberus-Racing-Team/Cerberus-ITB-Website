@@ -1,7 +1,11 @@
+import { Reveal } from "@/components/motion/Reveal";
+import { Stagger, StaggerItem } from "@/components/motion/Stagger";
+import { cardHover } from "@/components/motion/presets";
 import { BrandPattern } from "@/components/ui/BrandPattern";
 import { EdgeFade } from "@/components/ui/EdgeFade";
 import { SectionIntro } from "@/components/ui/SectionIntro";
 import { formulaStudent } from "@/content/home";
+import { cn } from "@/lib/cn";
 import { sectionGlow } from "@/lib/glow";
 
 const glow = sectionGlow({
@@ -34,14 +38,19 @@ export function FormulaStudent() {
               </>
             }
           />
-          <p className="type-body text-white/72">{formulaStudent.text}</p>
+          <Reveal as="p" delay={0.2} className="type-body text-white/72">
+            {formulaStudent.text}
+          </Reveal>
         </div>
 
-        <div className="flex flex-1 flex-col gap-4 sm:flex-row sm:items-start md:gap-6">
+        <Stagger step={0.15} className="flex flex-1 flex-col gap-4 sm:flex-row sm:items-start md:gap-6">
           {formulaStudent.events.map((group) => (
-            <div
+            <StaggerItem
               key={group.title}
-              className="flex flex-1 flex-col gap-[15px] rounded-[20px] border border-white/14 bg-navy p-[19px] md:gap-[18px] md:p-8"
+              className={cn(
+                "flex flex-1 flex-col gap-[15px] rounded-[20px] border border-white/14 bg-navy p-[19px] md:gap-[18px] md:p-8",
+                cardHover,
+              )}
             >
               <h3 className="type-h3 text-yellow desktop:whitespace-nowrap">{group.title}</h3>
               <ul className="flex flex-col gap-[15px] md:gap-[18px]">
@@ -52,9 +61,9 @@ export function FormulaStudent() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </div>
     </section>
   );
