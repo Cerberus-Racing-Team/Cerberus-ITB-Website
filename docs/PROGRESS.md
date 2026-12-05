@@ -4,8 +4,8 @@
 
 ## Status sekarang
 
-- **Fase:** 0 dan 1 sudah di `main`. Fase 2 (semua halaman kecuali galeri) selesai di branch `feat/pages`, **belum di-commit** (menunggu izin user). Berikutnya Fase 3: galeri.
-- **Halaman jadi:** `/`, `/about`, `/cars`, `/team` (Revealed Soon), `/sponsors`, `/contact`, 404. `/gallery` belum ada, jadi tombol "Open gallery" / "See the gallery" di Home masih menuju 404.
+- **Fase:** 0–2 sudah di `main` (PR #8). Fase 3 (galeri) selesai di branch `feat/gallery`, **belum di-commit** (menunggu izin user). Berikutnya Fase 4: SEO dan aksesibilitas.
+- **Halaman jadi:** `/`, `/about`, `/cars`, `/team` (Revealed Soon), `/sponsors`, `/contact`, `/gallery`, `/gallery/<event>` (5 event), 404.
 - **Git:** jangan push, membuat branch, atau membuat PR tanpa izin user; commit hanya kalau diminta.
 - **Hanya lokal (tidak di repo):** `docs/vault/` dan `.claude/` di-gitignore atas keputusan user (2026-12-04).
 - **MCP vault:** `obsidian` (HTTP, MCP bawaan plugin) + `cerberus-vault` (`obsidian-mcp-server` 3.9.0) di `.mcp.json`. Setup: `docs/vault/Obsidian MCP Setup.md`.
@@ -22,6 +22,26 @@
 ---
 
 ## Log
+
+### 2026-12-05 — Fase 3: galeri
+
+**Selesai**
+- `/gallery` (`39:1065` / `177:2302`): filter event, filter mobil, 5 grup event dengan 4 preview, paginasi (mobile 3 event per halaman), band Instagram (`39:1264`).
+- `/gallery/[event]` untuk Grand Launch, JDMFest, OHU, ITB Insight, FSAE Japan: link kembali, header event, grid 4 kolom (desktop, 20 per halaman) / 2 kolom (mobile, 6 per halaman), paginasi.
+- `Lightbox` (`94:1598` / `182:2404`): caption "CRT-02 · Grand Launch 1 / 14", panah berputar, ← → Esc, swipe di layar sentuh; foto potret memakai bingkai sempit seperti JDMFest 01 di Figma.
+- Dialog "All events" (`199:1727` / `200:3267`).
+- Data di `src/content/gallery.ts`: urutan event, deskripsi, foto yang disembunyikan, urutan foto FSAE Japan dan preview-nya. Tes baru: `src/content/gallery.test.ts`, `src/components/gallery/responsivePages.test.ts` (total 22 tes).
+- Dicek di browser 1440 / 1024 / 768 / 390: tinggi section `/gallery` selisih ≤ 2 px dari Figma; dialog "All events" di y 83 setinggi 734 px (Figma 83 / 735); urutan foto tiap event cocok dengan Figma; tidak ada overflow horizontal.
+- `npm run lint`, `typecheck`, `test`, `check:assets`, `build` lulus.
+
+**Catatan**
+- Paginasi beda per breakpoint (6 vs 20). Server tidak tahu ukuran layar, jadi semua foto event dirender dan CSS menampilkan halaman yang benar per breakpoint (`responsivePages.ts`). `?page=` dibaca di klien dengan `useSearchParams` di dalam `<Suspense>`; HTML prerender = halaman 1.
+- Halaman event membaca `params` hanya di dalam `<Suspense>` (aturan "instant navigation" Next 16.3), supaya semua link event berbagi satu shell yang di-prefetch.
+- Pil "Car: All cars" di Figma hanya tampilan; di situs dibuat menjadi filter sungguhan (`?car=`).
+- Bug yang ditemukan: `<dialog>` modal dengan `h-auto` melebar setinggi layar (dialog modal `top:0; bottom:0`); pakai `h-fit`.
+- Lightbox menampilkan foto utuh, tidak dipotong: foto landscape 3:2 jadi 1014×676 di layar 1440×900, sedangkan stage Figma 1200×676 memotong foto. Foto potret 507×676.
+- Swipe hanya dites dengan event pointer sintetis (geser 120 px ke kiri/kanan mengubah 1/14 → 2/14 → 1/14), belum di ponsel sungguhan.
+- URL event yang tidak ada (`/gallery/xyz`) menampilkan halaman 404, tetapi status HTTP-nya 200 karena `notFound()` dipanggil di dalam `<Suspense>`. Cek lagi di Fase 4 (SEO).
 
 ### 2026-12-05 — Revisi: pin peta Contact
 

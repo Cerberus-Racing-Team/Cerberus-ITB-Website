@@ -2,7 +2,7 @@
 
 Website resmi Cerberus Racing Team ITB, tim Formula SAE mahasiswa Institut Teknologi Bandung. Desainnya dibuat di Figma lalu dibangun ulang di sini dengan Next.js. Situs ini statis (tanpa backend) dan akan di-deploy ke Vercel dengan domain dari Hostinger.
 
-> **Status (4 Desember 2026):** fondasi selesai (Fase 0–1): layout, navbar, menu mobile, footer, komponen UI, gambar, dan viewer 3D. Halaman-halamannya (Fase 2–3) belum dibuat, jadi link selain beranda masih 404. Rencana lengkap ada di [`docs/PLAN.md`](docs/PLAN.md), log progres di [`docs/PROGRESS.md`](docs/PROGRESS.md).
+> **Status (5 Desember 2026):** Fase 0–3 selesai: fondasi, semua halaman, dan galeri (`/gallery`, `/gallery/<event>`, lightbox). Berikutnya Fase 4 (SEO, aksesibilitas) dan Fase 5 (deploy). Rencana lengkap ada di [`docs/PLAN.md`](docs/PLAN.md), log progres di [`docs/PROGRESS.md`](docs/PROGRESS.md).
 
 ## Isi
 
@@ -92,8 +92,8 @@ npm run lint && npm run typecheck && npm test && npm run check:assets && npm run
 │   ├── components/
 │   │   ├── layout/            # Navbar, MobileMenu, Footer
 │   │   ├── ui/                # ButtonLink, PageHero, TapeDivider, ikon, dll.
-│   │   ├── sections/          # bagian khusus per halaman (Fase 2)
-│   │   ├── gallery/           # grid, lightbox, paginasi (Fase 3)
+│   │   ├── sections/          # bagian khusus per halaman
+│   │   ├── gallery/           # filter, grid, paginasi, lightbox, dialog "All events"
 │   │   └── three/             # viewer 3D mobil
 │   ├── content/               # data yang ditulis tangan: site.ts, cars.ts
 │   ├── data/                  # data hasil generate: gallery.generated.json
@@ -163,7 +163,7 @@ Kalau foto asli disimpan di tempat lain, arahkan script dengan `ASSETS_SRC=/path
 | Banner (hero) | `public/images/banners/` | ≤ 1 MB |
 | Lainnya (brand, sponsor, livery) | `public/images/{brand,sponsors,cars}/` | ≤ 500 kB |
 
-**Menambah event galeri:** taruh foto di `Gallery/<CRT-xx>/<Nama Event>/`, jalankan `npm run images` lalu `npm run check:assets`, dan commit file baru di `public/images/gallery/` beserta `gallery.generated.json`. CI hanya mengecek gambar yang sudah di-commit, karena foto aslinya tidak ada di repo.
+**Menambah event galeri:** taruh foto di `Gallery/<CRT-xx>/<Nama Event>/`, jalankan `npm run images` lalu `npm run check:assets`, tambahkan event itu di `eventInfo` pada `src/content/gallery.ts` (deskripsi; urutan foto dan 4 foto preview kalau berbeda dari urutan file), dan commit file baru di `public/images/gallery/` beserta `gallery.generated.json`. Build gagal kalau ada event di manifest yang belum punya entri. CI hanya mengecek gambar yang sudah di-commit, karena foto aslinya tidak ada di repo.
 
 **Aset dari Figma:** PNG yang diekspor dari Figma disimpan di `assets/<grup>/` (sekarang `brand/` dan `sponsors/`), lalu `npm run images` mengubahnya menjadi WebP lossless. Jangan memakai URL `figma.com/api/mcp/asset/...` langsung di kode, karena URL itu kedaluwarsa dalam 7 hari.
 
