@@ -24,8 +24,11 @@ export const visit = {
   title: "The garage.",
   place: "Kampus ITB Ganesha",
   text: "Our garage sits on Ganesha campus, tucked behind the Mechanical Engineering workshop. Drop in during visiting hours to see the cars up close.",
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Institut+Teknologi+Bandung",
-  embedUrl: "https://www.google.com/maps?q=Institut+Teknologi+Bandung&output=embed",
+  // The team's own pin (user, 2026-12-05). It resolves to the "Institut Teknologi Bandung" place
+  // at -6.8903617, 107.6101912; the embed uses those coordinates so it shows that one pin only,
+  // not a search with several results.
+  mapsUrl: "https://maps.app.goo.gl/VP18k3skXtEfqTY58",
+  embedUrl: "https://www.google.com/maps?q=-6.8903617,107.6101912&z=17&output=embed",
 };
 
 export const faq = {

@@ -23,6 +23,14 @@
 
 ## Log
 
+### 2026-12-05 — Revisi: pin peta Contact
+
+**Selesai**
+- Section "Visit" di `/contact`: peta embed sekarang memakai koordinat dari link Google Maps tim (`https://maps.app.goo.gl/VP18k3skXtEfqTY58`, tempat "Institut Teknologi Bandung", -6.8903617, 107.6101912), jadi hanya satu pin yang tampil. Tombol "Open in Google Maps" membuka link itu. Data di `src/content/contact.ts`.
+
+**Catatan**
+- Label tempat bawaan Google (kafe, gedung) tetap muncul di peta; menyembunyikannya butuh Maps Embed/JS API dengan API key.
+
 ### 2026-12-05 — Fase 2: halaman
 
 **Selesai**
