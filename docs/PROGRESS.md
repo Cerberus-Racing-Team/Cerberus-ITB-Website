@@ -23,6 +23,14 @@
 
 ## Log
 
+### 2026-12-05 — Revisi: foto kartu Unity
+
+**Selesai**
+- Kartu "Unity" di Values Home memakai foto tim malam hari di JDMFest (`jdmfest/shl00174.webp`, pilihan user), menggantikan `ohu/shl09702.webp`. Dicek di browser.
+
+**Catatan**
+- Foto yang sama juga dipakai di Gallery Teaser Home (kotak kecil kiri bawah), jadi muncul dua kali di Home.
+
 ### 2026-12-05 — Revisi: model CRT-02 baru, folder `images/cars` dihapus
 
 **Selesai**
@@ -33,6 +41,7 @@
 
 **Catatan**
 - Mengonversi model ke meshopt (seperti CRT-01) dengan glTF-Transform tidak bisa: instalasi CLI-nya diblokir izin otomatis. Konversi ini opsional; Draco dengan decoder lokal sudah berjalan.
+- CI PR #14 sempat gagal: ESLint memeriksa `public/draco/draco_wasm_wrapper.js` (kode pihak ketiga yang di-minify, 6 error). `public/draco/**` ditambahkan ke ignore di `eslint.config.mjs`. Lint lokal tidak menangkapnya karena output-nya di-pipe ke `tail`, sehingga kode keluar error tertutup; cek berikutnya memakai `set -o pipefail` dan membaca exit code tiap perintah.
 
 ### 2026-12-05 — `.mcp.json` hanya lokal
 
