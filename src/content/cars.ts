@@ -105,7 +105,7 @@ export const cars: Car[] = [
       },
     ],
     model: "/models/crt-01.glb",
-    poster: "/images/cars/crt-01-livery-preview.webp",
+    poster: "/images/gallery/crt-01/fsae-japan/dsc-0013.webp",
   },
 ];
 

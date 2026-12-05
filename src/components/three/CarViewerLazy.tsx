@@ -13,7 +13,7 @@ function Poster({ car }: { car: Car }) {
       alt={`${car.name} race car`}
       fill
       sizes="(min-width: 1440px) 1200px, 100vw"
-      className="object-contain"
+      className="object-cover"
     />
   );
 }
