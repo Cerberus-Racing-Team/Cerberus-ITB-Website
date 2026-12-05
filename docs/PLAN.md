@@ -25,7 +25,7 @@
 | Foto asli | Tetap di `../Gallery/` dan `../CRT/` (di luar repo, ±575 MB). Script membaca dari sana lewat env `ASSETS_SRC` (default `..`) | Yang masuk repo hanya hasil optimasi di `public/` |
 | Rendering | SSG (semua halaman di-prerender) | Konten jarang berubah, cepat di Vercel |
 | Styling | Tailwind v4, token warna/font di `@theme` pada `src/app/globals.css` | Token sama persis dengan variabel Figma "Cerberus GDV" |
-| 3D | `CRT01_livery.glb` (CRT-01) dan `CRT02.glb` (CRT-02), disalin apa adanya ke `public/models/` | Keduanya sudah dioptimasi glTF-Transform (meshopt + tekstur WebP); file livery punya tekstur livery |
+| 3D | `CRT01_livery.glb` (CRT-01) dan `CRT02_livery.glb` (CRT-02, sejak 2026-12-05), disalin apa adanya ke `public/models/` | CRT-01 meshopt, CRT-02 Draco (decoder lokal di `public/draco/`); tekstur WebP termasuk livery |
 | Decoder 3D | Meshopt decoder dari bundle `three-stdlib` (lewat drei), tidak ada CDN | File terpilih tidak memakai Draco |
 | Font | Stand-in Google Fonts dulu: Unbounded (ganti PROGO), Lexend Exa Light (ganti Tussilago), Montserrat Medium (body) | Lisensi web PROGO/Tussilago belum jelas, lihat Open Questions |
 | Galeri | Manifest dibuat otomatis oleh script (`src/data/gallery.generated.json`) | Tambah event = tambah folder + jalankan script |
@@ -74,7 +74,8 @@ ITB/Cerberus/
 │   └── check-assets.mjs    # cek batas ukuran file
 ├── public/
 │   ├── images/{banners,gallery,brand,sponsors,cars}/
-│   └── models/{crt-01.glb,crt-02.glb}
+│   ├── models/{crt-01.glb,crt-02.glb}
+│   └── draco/               # decoder Draco lokal
 └── src/
     ├── app/                # route App Router
     ├── components/

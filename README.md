@@ -83,9 +83,9 @@ npm run lint && npm run typecheck && npm test && npm run check:assets && npm run
 │   │   ├── banners/           #   hero tiap halaman
 │   │   ├── gallery/<mobil>/<event>/
 │   │   ├── brand/             #   pattern, logo
-│   │   ├── sponsors/
-│   │   └── cars/              #   livery CRT-01
-│   └── models/                # crt-01.glb, crt-02.glb
+│   │   └── sponsors/
+│   ├── models/                # crt-01.glb, crt-02.glb
+│   └── draco/                 # decoder Draco lokal (untuk crt-02.glb)
 ├── scripts/
 │   ├── optimize-images.mjs    # konversi gambar + manifest galeri
 │   └── check-assets.mjs       # cek format dan ukuran gambar
@@ -137,8 +137,8 @@ npm run lint && npm run typecheck && npm test && npm run check:assets && npm run
 
 ### Viewer 3D
 
-- Model ada di `public/models/crt-01.glb` dan `crt-02.glb`, sudah dikompres dengan meshopt dan bertekstur WebP. Data tiap mobil ada di `src/content/cars.ts`.
-- `CarViewerLazy` memuat three.js lewat `next/dynamic` tanpa SSR, jadi tidak membebani halaman lain. Model dimuat dengan `useGLTF(url, false, true)`: Draco mati dan meshopt menyala, sehingga tidak ada request ke CDN.
+- Model ada di `public/models/crt-01.glb` (dari `CRT01_livery.glb`, kompresi meshopt) dan `crt-02.glb` (dari `CRT02_livery.glb`, kompresi Draco), keduanya bertekstur WebP. Data tiap mobil ada di `src/content/cars.ts`.
+- `CarViewerLazy` memuat three.js lewat `next/dynamic` tanpa SSR, jadi tidak membebani halaman lain. Model dimuat dengan `useGLTF(url, "/draco/", true)`: decoder meshopt ikut di bundle, decoder Draco diambil dari `public/draco/` (salinan dari `three/examples/jsm/libs/draco/gltf/`, perlu disalin ulang setelah upgrade three). Tidak ada request ke CDN.
 - Viewer ini belum dipasang di halaman mana pun. Rencananya dipakai di halaman Cars.
 
 ## Gambar dan aset

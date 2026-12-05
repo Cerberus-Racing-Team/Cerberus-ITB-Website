@@ -23,6 +23,17 @@
 
 ## Log
 
+### 2026-12-05 — Revisi: model CRT-02 baru, folder `images/cars` dihapus
+
+**Selesai**
+- `public/models/crt-02.glb` diganti dengan `../CRT/CRT-02/CRT02_livery.glb` (versi terbaru dengan livery, 3,1 MB; sebelumnya 5,9 MB tanpa livery). 35 mesh, 3 tekstur WebP.
+- File baru memakai kompresi **Draco** (sebelumnya meshopt), jadi loader dinyalakan untuk Draco: `useGLTF(url, "/draco/", true)`. Decoder (`draco_decoder.wasm` 192 KB + `draco_wasm_wrapper.js` 58 KB) disalin dari `three/examples/jsm/libs/draco/gltf/` ke `public/draco/`, jadi tidak ada request ke CDN Google. CRT-01 tetap meshopt.
+- `public/images/cars/` dihapus (permintaan user). Isinya tekstur livery CRT-01 (tidak dipakai) dan poster CRT-01 untuk browser tanpa WebGL; poster CRT-01 sekarang foto FSAE Japan `dsc-0013.webp`, poster tampil `object-cover`. Entri `cars/*` di `scripts/optimize-images.mjs` dibuang supaya `npm run images` tidak membuatnya lagi.
+- Dicek di browser: `/cars` memuat `crt-02.glb`, `/draco/draco_wasm_wrapper.js` dan `/draco/draco_decoder.wasm` (semua 200), model CRT-02 tampil dengan livery, tidak ada request ke `gstatic`, console bersih.
+
+**Catatan**
+- Mengonversi model ke meshopt (seperti CRT-01) dengan glTF-Transform tidak bisa: instalasi CLI-nya diblokir izin otomatis. Konversi ini opsional; Draco dengan decoder lokal sudah berjalan.
+
 ### 2026-12-05 — `.mcp.json` hanya lokal
 
 **Selesai**
