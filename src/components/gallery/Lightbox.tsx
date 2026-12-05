@@ -1,5 +1,6 @@
 "use client";
 
+import { m } from "motion/react";
 import Image from "next/image";
 import { useRef, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import { ArrowRightIcon } from "@/components/ui/icons";
@@ -75,6 +76,7 @@ export function Lightbox({ event, index, onIndexChange, onClose }: LightboxProps
       className={cn(
         // Mobile: the full-screen dialog itself carries Figma's 97% fill. Desktop: a 90% blurred backdrop.
         "m-0 h-dvh max-h-none w-full max-w-none bg-[rgba(5,11,23,0.97)] p-0 text-white outline-none md:bg-transparent",
+        "transition-[opacity,display,overlay] transition-discrete duration-300 ease-out starting:open:opacity-0",
         "backdrop:bg-transparent md:backdrop:bg-[rgba(5,13,31,0.9)] md:backdrop:backdrop-blur-md",
       )}
     >
@@ -103,12 +105,15 @@ export function Lightbox({ event, index, onIndexChange, onClose }: LightboxProps
               The frame takes the photo's shape: as wide as fits, but never taller than the space
               left by the bar and the controls (Figma's stage is 676 px tall in a 900 px window).
             */}
-            <div
+            {/* Keyed by photo, so each new photo fades and settles in. */}
+            <m.div
+              key={photo.src}
+              initial={{ opacity: 0, scale: 0.98 }}
+              animate={{ opacity: 1, scale: 1, transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] } }}
               className="relative w-[min(100%,calc((100dvh-300px)*var(--ratio)))] touch-pan-y md:w-[min(100%,calc((100dvh-224px)*var(--ratio)))]"
               style={{ "--ratio": photo.width / photo.height } as CSSProperties}
             >
               <Image
-                key={photo.src}
                 src={photo.src}
                 alt={photo.alt}
                 width={photo.width}
@@ -120,7 +125,7 @@ export function Lightbox({ event, index, onIndexChange, onClose }: LightboxProps
               />
               <ArrowButton direction="prev" onClick={() => go(-1)} className="absolute top-1/2 left-5 hidden -translate-y-1/2 md:flex" />
               <ArrowButton direction="next" onClick={() => go(1)} className="absolute top-1/2 right-5 hidden -translate-y-1/2 md:flex" />
-            </div>
+            </m.div>
           </div>
 
           <div className="flex flex-col items-center gap-3.5 md:hidden">

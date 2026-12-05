@@ -1,5 +1,6 @@
 "use client";
 
+import { m } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
@@ -87,7 +88,13 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
           {allPages.map((item, i) => {
             const active = isActivePath(pathname, item.href);
             return (
-              <li key={item.href} className="border-b border-white/10">
+              <m.li
+                key={item.href}
+                className="border-b border-white/10"
+                initial={false}
+                animate={open ? { opacity: 1, x: 0 } : { opacity: 0, x: 24 }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: open ? 0.05 + i * 0.05 : 0 }}
+              >
                 <Link
                   href={item.href}
                   onClick={onClose}
@@ -105,7 +112,7 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
                   </span>
                   <ArrowRightIcon className="size-[18px] text-white/40 transition-transform group-hover:translate-x-1" />
                 </Link>
-              </li>
+              </m.li>
             );
           })}
         </ul>

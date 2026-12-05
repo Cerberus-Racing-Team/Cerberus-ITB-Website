@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { carSeasons, galleryEvents, perPage, type GalleryEvent } from "@/content/gallery";
 import { EventHeader } from "./EventHeader";
@@ -40,7 +41,7 @@ export function GalleryIndexView({ car, page }: View) {
 
       {events.map((event, i) => (
         <section key={event.slug} aria-label={event.title} className={visibilityClass(i, perPage.groups, pages)}>
-          <div className="flex flex-col gap-5 md:gap-6">
+          <Reveal className="flex flex-col gap-5 md:gap-6">
             <EventHeader
               event={event}
               action={
@@ -50,15 +51,16 @@ export function GalleryIndexView({ car, page }: View) {
               }
             />
             <ul className="grid grid-cols-2 gap-2.5 md:grid-cols-4 md:gap-4">
-              {event.preview.map((photo) => (
+              {event.preview.map((photo, j) => (
                 <PhotoTile
                   key={photo.src}
+                  index={j}
                   photo={photo}
                   onOpen={() => setOpen({ event, index: event.photos.indexOf(photo) })}
                 />
               ))}
             </ul>
-          </div>
+          </Reveal>
         </section>
       ))}
 

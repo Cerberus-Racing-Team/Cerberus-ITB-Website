@@ -40,6 +40,7 @@ export function EventGalleryView({ slug, page }: View) {
               key={photo.src}
               photo={photo}
               onOpen={() => setIndex(i)}
+              index={i}
               className={visibilityClass(i, perPage.photos, pages)}
             />
           ))}

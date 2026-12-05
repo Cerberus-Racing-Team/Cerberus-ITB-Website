@@ -1,11 +1,32 @@
+"use client";
+
+import { m } from "motion/react";
 import Image from "next/image";
+import { easeOut } from "@/components/motion/presets";
 import type { GalleryPhoto } from "@/content/gallery";
 import { cn } from "@/lib/cn";
 
-/** A 4:3 photo that opens the lightbox. Figma "photo/N": 288×216 on desktop, 170×128 on mobile, radius 16. */
-export function PhotoTile({ photo, onOpen, className }: { photo: GalleryPhoto; onOpen: () => void; className?: string }) {
+type PhotoTileProps = {
+  photo: GalleryPhoto;
+  onOpen: () => void;
+  className?: string;
+  /** Position in the grid; tiles in a row fade in a beat apart. */
+  index?: number;
+};
+
+/**
+ * A 4:3 photo that opens the lightbox. Figma "photo/N": 288×216 on desktop, 170×128 on mobile,
+ * radius 16. Fades up the first time it scrolls into view; tiles hidden on another page never
+ * intersect, so they animate when their page is shown.
+ */
+export function PhotoTile({ photo, onOpen, className, index = 0 }: PhotoTileProps) {
   return (
-    <li className={className}>
+    <m.li
+      className={className}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0, transition: { duration: 0.6, ease: easeOut, delay: (index % 4) * 0.07 } }}
+      viewport={{ once: true, amount: 0.15 }}
+    >
       <button
         type="button"
         onClick={onOpen}
@@ -23,6 +44,6 @@ export function PhotoTile({ photo, onOpen, className }: { photo: GalleryPhoto; o
           className="object-cover transition-transform duration-300 group-hover:scale-[1.04]"
         />
       </button>
-    </li>
+    </m.li>
   );
 }
