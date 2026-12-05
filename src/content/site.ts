@@ -38,8 +38,8 @@ export type SocialLink = {
 
 export const socials: SocialLink[] = [
   { id: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@cerberusracingitb" },
-  { id: "linkedin", label: "LinkedIn", href: null },
-  { id: "youtube", label: "YouTube", href: null },
+  { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/cerberusracingitb/" },
+  { id: "youtube", label: "YouTube", href: "https://www.youtube.com/@cerberusracingteamitb2419" },
   { id: "instagram", label: "Instagram", href: "https://www.instagram.com/cerberusracingitb" },
 ];
 
