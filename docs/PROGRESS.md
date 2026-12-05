@@ -9,7 +9,7 @@
 - **Git:** jangan push, membuat branch, atau membuat PR tanpa izin user; commit hanya kalau diminta.
 - **Hanya lokal (tidak di repo):** `docs/vault/` dan `.claude/` di-gitignore atas keputusan user (2026-12-04).
 - **MCP vault:** `obsidian` (HTTP, MCP bawaan plugin) + `cerberus-vault` (`obsidian-mcp-server` 3.9.0) di `.mcp.json`. Setup: `docs/vault/Obsidian MCP Setup.md`.
-- **Menunggu jawaban user:** font PROGO/Tussilago, jumlah anggota (Home "XX+"), jawaban FAQ 2–3, URL LinkedIn/YouTube (lihat "Open questions" di `PLAN.md`).
+- **Menunggu jawaban user:** font PROGO/Tussilago, jumlah anggota (Home "XX+"), jawaban FAQ "Where can I follow the team?", URL website Ruang Cipta (lihat "Open questions" di `PLAN.md`).
 
 ## Cara lanjut (untuk sesi Claude berikutnya)
 
@@ -22,6 +22,26 @@
 ---
 
 ## Log
+
+### 2026-12-05 — Revisi: ikon situs
+
+**Selesai**
+- Ikon tab browser diganti dari logo Next.js ke logo Cerberus: tanda Cerberus putih (`logo-icon-white.svg`) di kotak navy berujung bulat. Logo berwarna lengkap tidak dipakai karena tulisan "CERBERUS RACING" tidak terbaca di 16 px dan biru tuanya hilang di tab gelap.
+- `scripts/generate-icons.mjs` (`npm run icons`) menulis `src/app/icon.svg`, `src/app/favicon.ico` (PNG 16/32/48 di dalam .ico) dan `src/app/apple-icon.png` (180 px, kotak penuh karena iOS memberi sudut sendiri). Next memasang `<link rel="icon">` dan `apple-touch-icon` otomatis; ketiganya dicek ter-serve (200) di dev.
+
+**Catatan**
+- Browser menyimpan favicon lama di cache; kalau tab masih menampilkan "N", muat ulang paksa (Cmd+Shift+R) atau buka tab baru.
+
+### 2026-12-05 — Revisi: link sosial, FAQ, sponsor
+
+**Selesai**
+- `src/content/site.ts`: LinkedIn `https://www.linkedin.com/company/cerberusracingitb/` dan YouTube `https://www.youtube.com/@cerberusracingteamitb2419` (dari user). Kartu di Contact dan ikon di footer sekarang link.
+- FAQ "Can I visit the workshop?" dihapus (permintaan user).
+- Logo sponsor bisa diklik dan membuka website sponsor di tab baru (`url` di `src/content/sponsors.ts`, berlaku di `/sponsors` dan Home). Hover naik hanya untuk logo yang punya link; garis fokus kuning tidak terpotong.
+- URL dicek 2026-12-05 dengan membuka setiap situs: Pertamina Geothermal Energy `pertaminapge.com` (tujuan redirect `pge.pertamina.com`), Hutama Karya `hutamakarya.com` (menolak request otomatis, 403, tetapi domain resmi), Raharja Energi Cepu `rec.co.id`, Asian Bearindo `asianbearindo.com`, Hasston `hasston.com`, ISTW `istw.co.id`, Rapid Harness `rapidharness.com` (software desain wiring harness, sponsor tim Formula Student), Warna Agung `warna-agung.com`.
+
+**Catatan**
+- Ruang Cipta belum diberi link: `ruangcipta.co.id` (studio interior) dan `ruangcipta.id` (bootcamp karier digital) tidak cocok dengan tagline di logo. Menunggu URL dari tim.
 
 ### 2026-12-05 — Animasi
 

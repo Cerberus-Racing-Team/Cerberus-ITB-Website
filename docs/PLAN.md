@@ -142,7 +142,9 @@ Dibuat di branch `feat/pages`, sudah di-merge ke `main` lewat PR #8.
 - [x] Contact (form tampilan saja, tidak mengirim data; peta Google Maps embed; FAQ `<details>`)
 - [x] 404 (`not-found.tsx`)
 - [ ] Roster Team lengkap (saat `teamRevealed = true`)
-- [ ] Isi asli: jumlah anggota (Home Stats masih "XX+" seperti Figma), jawaban FAQ 2 dan 3 (masih placeholder), URL LinkedIn dan YouTube
+- [ ] Isi asli: jumlah anggota (Home Stats masih "XX+" seperti Figma), jawaban FAQ "Where can I follow the team?" (masih placeholder), URL website Ruang Cipta
+- [x] URL LinkedIn dan YouTube (dari user, 2026-12-05); FAQ "Can I visit the workshop?" dihapus atas permintaan user
+- [x] Logo sponsor bisa diklik ke website masing-masing (8 dari 9; Ruang Cipta menunggu URL)
 
 ## Fase 3 — Galeri
 
@@ -172,7 +174,8 @@ Branch `feat/animations` (dari `main` setelah PR #9). Figma tidak punya spesifik
 
 - [x] CI GitHub Actions (`.github/workflows/ci.yml`): lint, typecheck, test, check:assets, build di setiap PR dan push ke `main`
 - [ ] Jadikan CI syarat merge. **Terhalang:** proteksi branch dan ruleset tidak tersedia untuk repo privat di GitHub gratis (API: 403 "Upgrade to GitHub Pro or make this repository public"). Perlu repo publik, GitHub Pro/Team, atau disiplin review manual.
-- [ ] Metadata per halaman, Open Graph image, `sitemap.ts`, `robots.ts`, favicon dari logo GDV
+- [x] Favicon dari logo GDV: tanda Cerberus putih di kotak navy (`npm run icons` → `src/app/icon.svg`, `favicon.ico` 16/32/48, `apple-icon.png` 180)
+- [ ] Metadata per halaman, Open Graph image, `sitemap.ts`, `robots.ts`
 - [ ] Audit aksesibilitas (kontras, fokus, alt text), Lighthouse ≥ 90 di mobile
 - [ ] `prefers-reduced-motion` untuk marquee dan rotasi 3D
 
@@ -198,5 +201,6 @@ Branch `feat/animations` (dari `main` setelah PR #9). Figma tidak punya spesifik
 2. ~~**Obsidian MCP**~~ — selesai 2026-12-03: server `obsidian` (MCP bawaan plugin Local REST API) + `cerberus-vault` (`obsidian-mcp-server`) di `.mcp.json`.
 3. ~~**Render mobil `r1`/`r2`**~~ — dijawab 2026-12-05: pakai viewer 3D.
 4. **Form kontak:** untuk sekarang tampilan saja (keputusan 2026-12-05). Nanti: `mailto:`, atau backend (Vercel route + layanan email, atau VPS)?
-6. **Jumlah anggota aktif** untuk Home Stats (Figma: "XX+"), dan jawaban FAQ "Where can I follow the team?" dan "Can I visit the workshop?".
+6. **Jumlah anggota aktif** untuk Home Stats (Figma: "XX+"), dan jawaban FAQ "Where can I follow the team?".
+7. **Website Ruang Cipta:** `ruangcipta.co.id` (studio interior) dan `ruangcipta.id` (bootcamp) tidak cocok dengan tagline logo "Crafting Excellence, Connecting Possibilities".
 5. ~~**Push ke GitHub**~~ — selesai 2026-12-04: `main`, `chore/project-setup` dan `docs/update-status` di-push, PR #2 ke `main` terbuka.

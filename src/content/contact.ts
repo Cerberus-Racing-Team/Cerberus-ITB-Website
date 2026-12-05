@@ -10,7 +10,7 @@ export type Channel = { label: string; value: string; href: string | null };
 
 const socialHref = (id: string) => socials.find((s) => s.id === id)?.href ?? null;
 
-/** "How to reach us" cards. LinkedIn and YouTube have no URL in Figma yet, so they are not links. */
+/** "How to reach us" cards. A channel whose URL is null renders as plain text. */
 export const channels: Channel[] = [
   { label: "Email", value: site.email, href: `mailto:${site.email}` },
   { label: "Instagram", value: "@cerberusracingitb", href: socialHref("instagram") },
@@ -44,12 +44,6 @@ export const faq = {
       // Placeholder answer: Figma shows this item collapsed, without text.
       question: "Where can I follow the team?",
       answer: "On Instagram and TikTok at @cerberusracingitb, where we post builds, test days and competitions.",
-    },
-    {
-      // Placeholder answer, based on the "Pay us a visit" copy.
-      question: "Can I visit the workshop?",
-      answer:
-        "Yes. Our garage is on Ganesha campus, behind the Mechanical Engineering workshop. Drop in during visiting hours, or email us first to make sure someone is there.",
     },
   ],
 };

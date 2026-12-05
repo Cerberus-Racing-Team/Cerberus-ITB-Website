@@ -10,6 +10,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "images": "node scripts/optimize-images.mjs",
     "check:assets": "node scripts/check-assets.mjs",
+    "icons": "node scripts/generate-icons.mjs",
     "test": "vitest run"
   },
   "dependencies": {

@@ -34,6 +34,7 @@ After finishing a piece of work: tick it in `docs/PLAN.md`, add a dated entry to
 - Originals live OUTSIDE the repo in the parent folder `ITB/Cerberus/`: `Gallery/<car>/<event>/` and `CRT/`. Never copy them into the repo. Exception: PNGs exported from Figma live in `assets/{brand,sponsors}/` (small, needed to regenerate brand images).
 - `npm run images` converts them to WebP in `public/images/` and writes `src/data/gallery.generated.json`. Do not edit that JSON by hand.
 - Limits (bytes): gallery ≤ 500,000 · banners ≤ 1,000,000 · everything else ≤ 500,000. `npm run check:assets` enforces them.
+- Site icons (`src/app/icon.svg`, `favicon.ico`, `apple-icon.png`) are generated from `public/images/brand/logo-icon-white.svg` by `npm run icons` (white mark on a navy rounded square). Do not edit them by hand.
 - New gallery event: add `Gallery/<car>/<Event Name>/` photos, run `npm run images`, then add the event to `eventInfo` in `src/content/gallery.ts` (description, optional Figma photo `order` and `preview`). The build throws if a manifest event has no entry. Photos the design leaves out go in `hiddenSources` (exact source path).
 - Models: `public/models/crt-01.glb` (from `CRT01_livery.glb`) and `crt-02.glb`. Already meshopt-compressed; load with `useGLTF(url, false, true)` (no Draco, no CDN).
 
@@ -50,6 +51,7 @@ npm run dev           # http://localhost:3000
 npm run build
 npm run lint
 npm run typecheck     # next typegen + tsc
+npm run icons         # rebuild the site icons from the Cerberus mark
 npm run images        # add -- --force to rebuild every image
 npm run check:assets
 npm test              # vitest (src/**/*.test.ts)

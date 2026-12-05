@@ -61,6 +61,7 @@ Untuk mengembangkan situs **tidak perlu** foto asli. Semua gambar yang dipakai s
 | `npm test` | Unit test Vitest (`src/**/*.test.ts`) |
 | `npm run images` | Mengonversi foto asli ke WebP dan memperbarui manifest galeri. Lihat [Gambar dan aset](#gambar-dan-aset). |
 | `npm run check:assets` | Memastikan semua gambar di `public/images/` berformat WebP dan tidak melebihi batas ukuran |
+| `npm run icons` | Membuat ikon situs (`src/app/icon.svg`, `favicon.ico`, `apple-icon.png`) dari logo Cerberus |
 
 Sebelum membuka pull request, jalankan perintah yang sama dengan CI:
 
