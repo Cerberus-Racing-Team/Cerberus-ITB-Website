@@ -8,7 +8,7 @@
 - **Halaman jadi:** `/`, `/about`, `/cars`, `/team` (Revealed Soon), `/sponsors`, `/contact`, `/gallery`, `/gallery/<event>` (5 event), 404.
 - **Git:** jangan push, membuat branch, atau membuat PR tanpa izin user; commit hanya kalau diminta.
 - **Hanya lokal (tidak di repo):** `docs/vault/` dan `.claude/` di-gitignore atas keputusan user (2026-12-04).
-- **MCP vault:** `obsidian` (HTTP, MCP bawaan plugin) + `cerberus-vault` (`obsidian-mcp-server` 3.9.0) di `.mcp.json`. Setup: `docs/vault/Obsidian MCP Setup.md`.
+- **MCP vault:** `obsidian` (HTTP, MCP bawaan plugin) + `cerberus-vault` (`obsidian-mcp-server` 3.9.0) di `.mcp.json` (lokal saja, di-gitignore sejak 2026-12-05). Setup: `docs/vault/Obsidian MCP Setup.md`.
 - **Menunggu jawaban user:** font PROGO/Tussilago, jumlah anggota (Home "XX+"), jawaban FAQ "Where can I follow the team?" (lihat "Open questions" di `PLAN.md`).
 
 ## Cara lanjut (untuk sesi Claude berikutnya)
@@ -22,6 +22,15 @@
 ---
 
 ## Log
+
+### 2026-12-05 — `.mcp.json` hanya lokal
+
+**Selesai**
+- `.mcp.json` ditambahkan ke `.gitignore` dan dikeluarkan dari git dengan `git rm --cached` (file di komputer tetap ada). Permintaan user.
+
+**Catatan**
+- File ini masih ada di riwayat git (commit lama). Isinya tidak memuat rahasia: API key dibaca dari variabel `${OBSIDIAN_API_KEY}`.
+- Di clone baru `.mcp.json` tidak ada; server MCP Obsidian perlu dibuat sendiri (petunjuk di `docs/vault/Obsidian MCP Setup.md`, yang juga lokal).
 
 ### 2026-12-05 — Revisi: link Ruang Cipta
 
