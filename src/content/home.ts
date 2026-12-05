@@ -15,7 +15,7 @@ export const homeValues = {
   eyebrow: "Our values",
   title: ["Strength, resilience", "and unity on every lap."] as [string, string],
   lead: "Inspired by the three-headed guardian of Greek mythology, Cerberus brings aero, body, powertrain, electrical, vehicle dynamics, finance, media and public relations under one roof, all pointed at the same lap time.",
-  // Figma photo library curated/9, /26 and /33.
+  // Figma photo library curated/9 and /26; Unity uses the JDMFest night team photo (user choice, 2026-12-05).
   cards: [
     {
       title: "Strength",
@@ -30,7 +30,7 @@ export const homeValues = {
     {
       title: "Unity",
       text: "Nine divisions, one goal: put the fastest student-built formula car from ITB on the grid.",
-      photo: "/images/gallery/crt-02/ohu/shl09702.webp",
+      photo: "/images/gallery/crt-02/jdmfest/shl00174.webp",
     },
   ],
 };
