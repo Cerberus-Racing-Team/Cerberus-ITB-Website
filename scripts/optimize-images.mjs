@@ -6,7 +6,7 @@
 //   npm run images -- --force # rebuilds everything
 //
 // Source root for photos/models: $ASSETS_SRC, default the folder above the repo (ITB/Cerberus),
-// which holds Gallery/<car>/<event>/*.jpg and CRT/. Figma exports live in the repo: assets/figma-exports/.
+// which holds Gallery/<car>/<event>/*.jpg and CRT/. Figma exports live in the repo: assets/<group>/.
 
 import { existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -162,8 +162,8 @@ async function main() {
     log("other", rel, await write(rel, path.join(SRC, src), LIMITS.other));
   }
 
-  // Assets exported from Figma (brand patterns/logos, sponsor logos): assets/figma-exports/<group>/<name>.png
-  const exportsRoot = path.join(ROOT, "assets", "figma-exports");
+  // Assets exported from Figma (brand patterns/logos, sponsor logos): assets/<group>/<name>.png
+  const exportsRoot = path.join(ROOT, "assets");
   if (existsSync(exportsRoot)) {
     for (const group of listDirs(exportsRoot)) {
       const dir = path.join(exportsRoot, group);

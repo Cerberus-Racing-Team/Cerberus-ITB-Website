@@ -1,6 +1,6 @@
 "use client";
 
-import { Center, ContactShadows, Environment, Lightformer, OrbitControls, useGLTF } from "@react-three/drei";
+import { Bounds, Center, ContactShadows, Environment, Lightformer, OrbitControls, useGLTF } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import { Suspense, useSyncExternalStore } from "react";
 
@@ -44,7 +44,10 @@ export default function CarViewer({ model, label }: CarViewerProps) {
       camera={{ position: [4.5, 2, 5.5], fov: 35, near: 0.1, far: 100 }}
     >
       <Suspense fallback={null}>
-        <CarModel url={model} />
+        {/* Frames the car to the canvas size (wide desktop card, short mobile card) and refits on resize. */}
+        <Bounds fit clip observe margin={1.15}>
+          <CarModel url={model} />
+        </Bounds>
         {/* Studio lighting built from light panels: no HDR file to download. */}
         <Environment resolution={256}>
           <Lightformer intensity={2} position={[0, 5, 0]} rotation-x={Math.PI / 2} scale={[10, 10, 1]} />

@@ -2,8 +2,9 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Car } from "@/content/cars";
+import { cn } from "@/lib/cn";
 
 function Poster({ car }: { car: Car }) {
   return (
@@ -35,17 +36,38 @@ function hasWebGL(): boolean {
 }
 const noop = () => () => {};
 
-/** 3D model of a car, with its poster image as the fallback when WebGL is missing. */
+/**
+ * 3D model of a car. three.js and the model (6–7 MB) are only fetched once the viewer is within
+ * 400 px of the viewport. Without WebGL2 the poster image is shown instead.
+ */
 export function CarViewerLazy({ car, className }: { car: Car; className?: string }) {
   const webgl = useSyncExternalStore(noop, hasWebGL, () => false);
+  const ref = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setNear(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "400px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <div className={`relative ${className ?? ""}`}>
-      {webgl ? (
-        <CarViewer model={car.model} label={`3D model of ${car.name}. Drag to rotate.`} />
-      ) : (
+    <div ref={ref} className={cn("relative", className)}>
+      {!webgl ? (
         <Poster car={car} />
-      )}
+      ) : near ? (
+        <CarViewer model={car.model} label={`3D model of ${car.name}. Drag to rotate.`} />
+      ) : null}
     </div>
   );
 }

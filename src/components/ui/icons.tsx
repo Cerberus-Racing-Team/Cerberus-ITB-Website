@@ -62,3 +62,35 @@ export function InstagramIcon(props: IconProps) {
     </svg>
   );
 }
+
+/** Yellow corner bracket (top and right edges) used as a section accent. */
+export function CornerBracket(props: IconProps) {
+  return (
+    <svg viewBox="0 0 59 59" fill="none" aria-hidden="true" {...props}>
+      <path d="M1.5 1.5H57.5V57.5" stroke="#FCD816" strokeWidth={3} strokeLinecap="square" />
+    </svg>
+  );
+}
+
+/** Circular arrow, for the "drag to rotate" hint on the 3D viewers. */
+export function RotateIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 18 18" fill="none" aria-hidden="true" {...props}>
+      <path
+        d="M15 9a6 6 0 1 1-1.76-4.24M15 3v3.5h-3.5"
+        stroke="currentColor"
+        strokeWidth={1.5}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function ArrowUpRightIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 18 18" fill="none" aria-hidden="true" {...props}>
+      <path d="M5 13L13 5M6.5 5H13v6.5" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}

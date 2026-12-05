@@ -68,7 +68,7 @@ ITB/Cerberus/
 │   ├── PLAN.md             # file ini
 │   ├── PROGRESS.md         # log progres
 │   └── vault/              # Obsidian vault (lokal, gitignored)
-├── assets/figma-exports/  # PNG dari Figma (brand, sponsors) → sumber npm run images
+├── assets/{brand,sponsors}/  # PNG dari Figma (brand, sponsors) → sumber npm run images
 ├── scripts/
 │   ├── optimize-images.mjs # JPEG/PNG → WebP + manifest galeri
 │   └── check-assets.mjs    # cek batas ukuran file
@@ -115,7 +115,7 @@ Lightbox: frame `Lightbox / <event> / NN` (desktop) dan `Lightbox Mobile / …` 
 - [x] Struktur folder `src/` sesuai di atas, token GDV di `globals.css`, font stand-in di `src/app/fonts.ts`
 - [x] `CLAUDE.md` + `.claude/settings.json` + slash command `/update-progress`, `/optimize-images`, `/build-page`
 - [x] `scripts/optimize-images.mjs` + `scripts/check-assets.mjs`, jalankan: 70 foto galeri, 7 banner, livery
-- [x] Ekspor aset brand GDV + 9 logo sponsor dari Figma (disimpan di `assets/figma-exports/`, encode lossless) ke `public/images/{brand,sponsors}` (WebP, alpha dipertahankan)
+- [x] Ekspor aset brand GDV + 9 logo sponsor dari Figma (disimpan di `assets/brand` dan `assets/sponsors`, encode lossless) ke `public/images/{brand,sponsors}` (WebP, alpha dipertahankan)
 - [x] Salin GLB ke `public/models/`, komponen `CarViewer` (R3F, client-only). Halaman uji sementara sudah dihapus; viewer dipasang di `/cars` (Fase 2)
 - [x] `PROGRESS.md` + Obsidian vault `docs/vault/` (vault lokal saja) + server MCP Obsidian di `.mcp.json`
 - [x] Commit awal di `main`, pekerjaan Fase 0 di branch `chore/project-setup`, push. PR #1 ditutup user; diganti PR #2 (`docs/update-status` → `main`)
@@ -132,13 +132,17 @@ Lightbox: frame `Lightbox / <event> / NN` (desktop) dan `Lightbox Mobile / …` 
 
 ## Fase 2 — Halaman
 
-- [ ] Home (hero 1440×900, highlight 3 foto, Featured Car, galeri ringkas, grid sponsor, CTA)
-- [ ] About
-- [ ] Cars: CRT-01 & CRT-02, `CarViewer` menggantikan render `curated/r1`/`r2`
-- [ ] Team (+ mode "Revealed Soon" lewat flag di `content/team.ts`)
-- [ ] Sponsors (9 logo + 3 benefit)
-- [ ] Contact (form + peta + info kontak)
-- [ ] 404 (`not-found.tsx`)
+Semua di branch `feat/pages` (belum di-commit, menunggu izin user).
+
+- [x] Home (`36:217` / `174:1602`): hero 900 px, Values (3 kartu foto), Stats, Featured Car, Formula Student, Journey, Gallery Teaser, Partners, Follow CTA. Komponen di `src/components/sections/home/`, teks di `src/content/home.ts`
+- [x] About (`38:436` / `175:1783`)
+- [x] Cars: CRT-02 lalu CRT-01, `CarViewer` menggantikan render `curated/r1`/`r2` (keputusan user 2026-12-05)
+- [x] Team: versi "Revealed Soon" (`StatementHero`). Flag `teamRevealed` ada di `content/team.ts`, tapi UI roster lengkap **belum dibuat**
+- [x] Sponsors (9 logo). Section "Why Partner" disembunyikan di Figma dan tidak ada di mobile, jadi tidak dibuat
+- [x] Contact (form tampilan saja, tidak mengirim data; peta Google Maps embed; FAQ `<details>`)
+- [x] 404 (`not-found.tsx`)
+- [ ] Roster Team lengkap (saat `teamRevealed = true`)
+- [ ] Isi asli: jumlah anggota (Home Stats masih "XX+" seperti Figma), jawaban FAQ 2 dan 3 (masih placeholder), URL LinkedIn dan YouTube
 
 ## Fase 3 — Galeri
 
@@ -175,6 +179,7 @@ Lightbox: frame `Lightbox / <event> / NN` (desktop) dan `Lightbox Mobile / …` 
 
 1. **Font:** boleh pakai file PROGO & Tussilago untuk web (lisensi webfont)? Kalau ya, taruh `.woff2` di `src/app/fonts/` dan ganti stand-in.
 2. ~~**Obsidian MCP**~~ — selesai 2026-12-03: server `obsidian` (MCP bawaan plugin Local REST API) + `cerberus-vault` (`obsidian-mcp-server`) di `.mcp.json`.
-3. **Render mobil `r1`/`r2`** di halaman Cars: diganti viewer 3D, atau tetap pakai gambar render statis?
-4. **Form kontak:** cukup `mailto:`, atau perlu backend (Vercel route + layanan email, atau VPS)?
+3. ~~**Render mobil `r1`/`r2`**~~ — dijawab 2026-12-05: pakai viewer 3D.
+4. **Form kontak:** untuk sekarang tampilan saja (keputusan 2026-12-05). Nanti: `mailto:`, atau backend (Vercel route + layanan email, atau VPS)?
+6. **Jumlah anggota aktif** untuk Home Stats (Figma: "XX+"), dan jawaban FAQ "Where can I follow the team?" dan "Can I visit the workshop?".
 5. ~~**Push ke GitHub**~~ — selesai 2026-12-04: `main`, `chore/project-setup` dan `docs/update-status` di-push, PR #2 ke `main` terbuka.

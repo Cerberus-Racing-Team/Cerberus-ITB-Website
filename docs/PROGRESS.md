@@ -4,12 +4,12 @@
 
 ## Status sekarang
 
-- **Fase:** 0 selesai dan sudah di `main` (PR #2). Fase 1 (fondasi UI) selesai di branch `feat/ui-foundation`, menunggu review. Berikutnya Fase 2: halaman.
-- **Halaman jadi:** belum ada. `/` masih placeholder, tapi sudah memakai Navbar, PageHero, TapeDivider dan Footer.
-- **Git:** PR #2 (setup Fase 0) dan PR #4 (CI) sudah di-merge ke `main`. PR #3 sempat di-merge ke `docs/update-status` setelah PR #2 masuk, jadi CI dibawa ulang lewat PR #4. Fase 1 ada di `feat/ui-foundation` (di-rebase ke `main` setelah PR #4).
-- **Hanya lokal (tidak di repo):** `docs/vault/` dan `.claude/` di-gitignore atas keputusan user (2026-12-04). Di clone baru keduanya tidak ada: vault, slash command, dan server MCP Obsidian hanya berfungsi di komputer yang punya file-nya.
-- **MCP vault:** `obsidian` (HTTP, MCP bawaan plugin) + `cerberus-vault` (`obsidian-mcp-server` 3.9.0) di `.mcp.json`. Perlu setup sekali oleh user: `docs/vault/Obsidian MCP Setup.md`.
-- **Menunggu jawaban user:** font PROGO/Tussilago, render mobil di Cars, form kontak (lihat "Open questions" di `PLAN.md`).
+- **Fase:** 0 dan 1 sudah di `main`. Fase 2 (semua halaman kecuali galeri) selesai di branch `feat/pages`, **belum di-commit** (menunggu izin user). Berikutnya Fase 3: galeri.
+- **Halaman jadi:** `/`, `/about`, `/cars`, `/team` (Revealed Soon), `/sponsors`, `/contact`, 404. `/gallery` belum ada, jadi tombol "Open gallery" / "See the gallery" di Home masih menuju 404.
+- **Git:** jangan push, membuat branch, atau membuat PR tanpa izin user; commit hanya kalau diminta.
+- **Hanya lokal (tidak di repo):** `docs/vault/` dan `.claude/` di-gitignore atas keputusan user (2026-12-04).
+- **MCP vault:** `obsidian` (HTTP, MCP bawaan plugin) + `cerberus-vault` (`obsidian-mcp-server` 3.9.0) di `.mcp.json`. Setup: `docs/vault/Obsidian MCP Setup.md`.
+- **Menunggu jawaban user:** font PROGO/Tussilago, jumlah anggota (Home "XX+"), jawaban FAQ 2–3, URL LinkedIn/YouTube (lihat "Open questions" di `PLAN.md`).
 
 ## Cara lanjut (untuk sesi Claude berikutnya)
 
@@ -22,6 +22,29 @@
 ---
 
 ## Log
+
+### 2026-12-05 — Revisi: pin peta Contact
+
+**Selesai**
+- Section "Visit" di `/contact`: peta embed sekarang memakai koordinat dari link Google Maps tim (`https://maps.app.goo.gl/VP18k3skXtEfqTY58`, tempat "Institut Teknologi Bandung", -6.8903617, 107.6101912), jadi hanya satu pin yang tampil. Tombol "Open in Google Maps" membuka link itu. Data di `src/content/contact.ts`.
+
+**Catatan**
+- Label tempat bawaan Google (kafe, gedung) tetap muncul di peta; menyembunyikannya butuh Maps Embed/JS API dengan API key.
+
+### 2026-12-05 — Fase 2: halaman
+
+**Selesai**
+- Branch `feat/pages`. Keputusan user: Cars pakai viewer 3D (bukan render `r1`/`r2`), Team versi "Revealed Soon", form Contact tampilan saja.
+- Home (`36:217` / `174:1602`): `HomeHero`, `HomeValues`, `StatList`, `FeaturedCar` (spesifikasi diambil dari `content/cars.ts`), `TapeDivider`, `FormulaStudent`, `Journey`, `GalleryTeaser`, `Partners`, `FollowCta`. Bentuk kaki Cerberus merah disimpan sebagai `public/images/brand/cerberus-leg.svg`.
+- About, Cars, Team, Sponsors, Contact dan 404, plus komponen bersama baru: `EdgeFade`, `SectionIntro`, `StatList`, `CtaBand`, `DiagonalTile`, `StatementHero`, `SponsorGrid` (prop `compact` untuk Home), dan `src/lib/glow.ts` (`sectionGlow`, `glowBlueLeft`, `glowBlueRight`, `inkGlow`).
+- `scripts/optimize-images.mjs`: path ekspor Figma diperbaiki ke `assets/` (sebelumnya `figma-exports`, sehingga aset brand dan sponsor dilewati tanpa pesan).
+- Dicek di browser pada 1440 dan 390 px terhadap screenshot Figma: posisi section Home selisih paling banyak 7 px (desktop) dan 7 px (mobile). Tidak ada overflow horizontal di 390, 768, 1024 dan 1440.
+- `npm run lint`, `typecheck`, `test` (11 tes), `check:assets`, `build` lulus.
+
+**Catatan**
+- Foto di Home dipetakan dari library Figma `curated/N` (urutan file Grand Launch, JDMFest, OHU; ITB Insight tidak termasuk): Values `curated/9, 26, 33`, Featured Car `curated/22`, Gallery Teaser `curated/12, 14, 19, 29, 32`.
+- `StatList`: jarak baris di mobile diubah ke 24 px sesuai Figma (berlaku juga di About).
+- Background Featured Car di Figma terikat ke variabel navy tetapi dirender hitam; dipakai warna ink `#07101F`, sesuai edge-fade di bawahnya.
 
 ### 2026-12-04 — Revisi: pita tape lebih lambat
 

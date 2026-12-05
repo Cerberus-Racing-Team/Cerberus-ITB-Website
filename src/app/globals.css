@@ -12,6 +12,8 @@
   --color-yellow: #fcd816;
   --color-amber: #fbbb30;
   --color-white: #ffffff;
+  /* Darkest navy, used by Figma's edge fades and the CTA band. */
+  --color-ink: #07101f;
 
   /* PROGO / Tussilago stand-ins until web licences are confirmed (see docs/PLAN.md, Open questions). */
   --font-display: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
@@ -30,10 +32,118 @@
   }
 }
 
+/* Page-width content: 1440 px max, Figma's side margins (20 mobile, 120 desktop). */
+@utility page-container {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 90rem;
+  padding-inline: 20px;
+  @media (width >= 48rem) {
+    padding-inline: 40px;
+  }
+  @media (width >= 90rem) {
+    padding-inline: 120px;
+  }
+}
+
+/* Vertical rhythm of content sections: 80 px on mobile, 140 px on desktop. */
+@utility section-y {
+  padding-block: 80px;
+  @media (width >= 48rem) {
+    padding-block: 140px;
+  }
+}
+
 /*
  * Figma text styles. Mobile values (390 px frames) first, desktop (1440 px frames) from md up.
  * Letter spacing in Figma is a percentage of the font size, hence em.
+ * PROGO → font-display (uppercase), Tussilago → font-accent, Montserrat → font-sans.
  */
+@utility type-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  @media (width >= 48rem) {
+    font-size: 88px;
+  }
+}
+
+@utility type-h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  @media (width >= 48rem) {
+    font-size: 40px;
+  }
+}
+
+@utility type-h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  @media (width >= 48rem) {
+    font-size: 22px;
+  }
+}
+
+@utility type-stat {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  @media (width >= 48rem) {
+    font-size: 64px;
+  }
+}
+
+@utility type-accent-display {
+  font-family: var(--font-accent);
+  font-weight: 300;
+  font-size: 32px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  @media (width >= 48rem) {
+    font-size: 60px;
+  }
+}
+
+@utility type-accent-h2 {
+  font-family: var(--font-accent);
+  font-weight: 300;
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  @media (width >= 48rem) {
+    font-size: 40px;
+  }
+}
+
+@utility type-body {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.65;
+  @media (width >= 48rem) {
+    font-size: 16px;
+  }
+}
+
+@utility type-caption {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-style: italic;
+  font-size: 13px;
+  line-height: 1.5;
+}
 @utility type-h1 {
   font-family: var(--font-display);
   font-weight: 700;

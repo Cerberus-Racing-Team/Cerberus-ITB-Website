@@ -19,6 +19,8 @@ export const body = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
+  // Italic for the Figma "Caption" style.
+  style: ["normal", "italic"],
 });
 
 export const fontVariables = `${display.variable} ${accent.variable} ${body.variable}`;
