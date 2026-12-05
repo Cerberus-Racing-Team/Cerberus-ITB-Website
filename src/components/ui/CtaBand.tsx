@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Reveal } from "@/components/motion/Reveal";
 import { inkGlow } from "@/lib/glow";
 import { DiagonalTile } from "./DiagonalTile";
 import { EdgeFade } from "./EdgeFade";
@@ -13,8 +14,12 @@ export function CtaBand({ title, children }: { title: string; children: ReactNod
       <DiagonalTile />
       <EdgeFade side="top" color="ink" />
       <div className="page-container relative flex flex-col items-center gap-6 text-center">
-        <h2 className="type-accent-h2 text-white">{title}</h2>
-        <div className="flex flex-col items-center gap-4 sm:flex-row">{children}</div>
+        <Reveal as="div">
+          <h2 className="type-accent-h2 text-white">{title}</h2>
+        </Reveal>
+        <Reveal delay={0.15} className="flex flex-col items-center gap-4 sm:flex-row">
+          {children}
+        </Reveal>
       </div>
     </section>
   );

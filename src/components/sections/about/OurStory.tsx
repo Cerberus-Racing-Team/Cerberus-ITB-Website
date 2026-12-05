@@ -1,9 +1,13 @@
 import Image from "next/image";
+import { Reveal } from "@/components/motion/Reveal";
+import { WipeReveal } from "@/components/motion/WipeReveal";
+import { photoHover } from "@/components/motion/presets";
 import { BrandPattern } from "@/components/ui/BrandPattern";
 import { EdgeFade } from "@/components/ui/EdgeFade";
 import { CornerBracket } from "@/components/ui/icons";
 import { SectionIntro } from "@/components/ui/SectionIntro";
 import { story } from "@/content/about";
+import { cn } from "@/lib/cn";
 import { glowBlueLeft } from "@/lib/glow";
 
 /** Figma: About "Our Story" (38:484, mobile 175:1796). */
@@ -36,27 +40,30 @@ export function OurStory() {
               </>
             }
           />
-          {story.paragraphs.map((p) => (
-            <p key={p} className="type-body text-white/72">
+          {story.paragraphs.map((p, i) => (
+            <Reveal as="p" key={p} delay={0.15 + i * 0.1} className="type-body text-white/72">
               {p}
-            </p>
+            </Reveal>
           ))}
         </div>
 
         <div className="relative shrink-0 md:w-[560px]">
-          <div className="relative aspect-[350/360] overflow-hidden rounded-3xl md:aspect-auto md:h-[640px]">
+          <WipeReveal className="group aspect-[350/360] overflow-hidden rounded-3xl md:aspect-auto md:h-[640px]">
             <Image
               src={story.photo}
               alt={story.photoAlt}
               fill
               sizes="(min-width: 768px) 560px, 100vw"
-              className="object-cover"
+              className={cn("object-cover", photoHover)}
             />
-          </div>
-          <div className="absolute bottom-3 left-3 flex flex-col gap-1 rounded-2xl bg-[radial-gradient(ellipse_at_center,#fcd816_28%,#fbbb30_96%)] px-7 py-[22px] text-navy uppercase md:bottom-10 md:-left-10">
+          </WipeReveal>
+          <Reveal
+            delay={0.6}
+            className="absolute bottom-3 left-3 flex flex-col gap-1 rounded-2xl bg-[radial-gradient(ellipse_at_center,#fcd816_28%,#fbbb30_96%)] px-7 py-[22px] text-navy uppercase md:bottom-10 md:-left-10"
+          >
             <span className="type-h2">{story.badge.value}</span>
             <span className="type-eyebrow">{story.badge.label}</span>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

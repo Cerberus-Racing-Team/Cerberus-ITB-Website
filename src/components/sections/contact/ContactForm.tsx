@@ -24,7 +24,7 @@ export function ContactForm() {
   return (
     <form
       onSubmit={onSubmit}
-      className="flex flex-1 flex-col gap-5 rounded-3xl border border-white/14 bg-blue/30 p-6 md:p-10"
+      className="flex w-full flex-col gap-5 rounded-3xl border border-white/14 bg-blue/30 p-6 md:p-10"
     >
       <h3 className="type-h3 text-white">Drop a line</h3>
       <p className="type-small text-white/72">We answer within 48 hours, usually sooner.</p>

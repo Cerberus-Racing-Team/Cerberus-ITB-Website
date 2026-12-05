@@ -30,6 +30,15 @@
       transform: translateX(-50%);
     }
   }
+
+  /* Racing stripes that draw themselves in (StatementHero). Pair with an origin-* class. */
+  --animate-grow-x: grow-x 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes grow-x {
+    from {
+      transform: scaleX(0);
+    }
+  }
 }
 
 /* Page-width content: 1440 px max, Figma's side margins (20 mobile, 120 desktop). */

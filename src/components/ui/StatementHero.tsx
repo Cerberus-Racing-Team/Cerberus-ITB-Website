@@ -1,4 +1,7 @@
 import type { ReactNode } from "react";
+import { LineReveal } from "@/components/motion/LineReveal";
+import { Reveal } from "@/components/motion/Reveal";
+import { Stagger, StaggerItem } from "@/components/motion/Stagger";
 import { cn } from "@/lib/cn";
 import { glowBlueLeft } from "@/lib/glow";
 import { BrandPattern } from "./BrandPattern";
@@ -21,16 +24,17 @@ type StatementHeroProps = {
 
 function Chips({ chips, className }: { chips: string[]; className: string }) {
   return (
-    <ul className={cn("flex flex-wrap gap-2", className)}>
+    <Stagger as="ul" onMount delay={0.7} step={0.05} className={cn("flex flex-wrap gap-2", className)}>
       {chips.map((c) => (
-        <li
+        <StaggerItem
+          as="li"
           key={c}
           className="rounded-full border border-white/25 bg-navy/60 px-3.5 py-2 font-display text-[11px] leading-[1.2] font-bold tracking-[0.06em] text-white/80 uppercase"
         >
           {c}
-        </li>
+        </StaggerItem>
       ))}
-    </ul>
+    </Stagger>
   );
 }
 
@@ -58,28 +62,40 @@ export function StatementHero({ eyebrow, title, lead, word, wordSize, actions, c
 
       <div className="page-container relative flex flex-col gap-10 pt-[104px] pb-16 md:min-h-[900px] md:flex-row md:items-center md:justify-between md:gap-5 md:py-[120px]">
         <div className="flex flex-col items-start gap-6 md:w-[640px] md:gap-7">
-          <Eyebrow>{eyebrow}</Eyebrow>
+          <Reveal onMount y={12} delay={0.05}>
+            <Eyebrow>{eyebrow}</Eyebrow>
+          </Reveal>
           <h1 className="type-h1">
-            <span className="block text-white">{title[0]}</span>
-            <span className="block text-yellow">{title[1]}</span>
+            <LineReveal
+              onMount
+              delay={0.15}
+              lines={[
+                { text: title[0], className: "text-white" },
+                { text: title[1], className: "text-yellow" },
+              ]}
+            />
           </h1>
-          <p className="type-lead text-white/80">{lead}</p>
-          <div className="flex flex-col items-start gap-4 sm:flex-row">{actions}</div>
+          <Reveal onMount as="p" delay={0.45} className="type-lead text-white/80">
+            {lead}
+          </Reveal>
+          <Reveal onMount delay={0.6} className="flex flex-col items-start gap-4 sm:flex-row">
+            {actions}
+          </Reveal>
           {chips && <Chips chips={chips} className="pt-6 md:hidden" />}
         </div>
 
         <div className="order-first flex flex-col gap-6 md:order-none md:w-[540px] md:shrink-0">
           <div aria-hidden="true" className="flex flex-col gap-3 md:items-end">
-            <div className={cn("relative font-display leading-none font-bold tracking-[-0.04em]", wordSize)}>
+            <Reveal onMount y={48} delay={0.25} className={cn("relative font-display leading-none font-bold tracking-[-0.04em]", wordSize)}>
               {/* Offset ghost outline behind the gradient word. */}
               <span className="absolute top-0 left-0 translate-x-3 -translate-y-3 text-transparent [-webkit-text-stroke:2px_rgba(255,255,255,0.12)] md:translate-x-5 md:-translate-y-5">
                 {word}
               </span>
               <span className="relative bg-linear-to-b from-yellow to-amber bg-clip-text text-transparent">{word}</span>
-            </div>
+            </Reveal>
             <div className="flex w-full flex-col gap-1.5">
-              <span className="h-1.5 w-full rounded-[3px] bg-yellow" />
-              <span className="h-1.5 w-3/5 rounded-[3px] bg-red md:ml-auto" />
+              <span className="h-1.5 w-full origin-left animate-grow-x rounded-[3px] bg-yellow [animation-delay:0.5s] md:origin-right" />
+              <span className="h-1.5 w-3/5 origin-left animate-grow-x rounded-[3px] bg-red [animation-delay:0.65s] md:ml-auto md:origin-right" />
             </div>
           </div>
           {chips && <Chips chips={chips} className="hidden justify-end md:flex" />}

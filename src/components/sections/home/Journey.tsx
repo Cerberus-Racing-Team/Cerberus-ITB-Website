@@ -1,3 +1,6 @@
+import { Reveal } from "@/components/motion/Reveal";
+import { Stagger, StaggerItem } from "@/components/motion/Stagger";
+import { cardHover } from "@/components/motion/presets";
 import { BrandPattern } from "@/components/ui/BrandPattern";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { EdgeFade } from "@/components/ui/EdgeFade";
@@ -36,27 +39,31 @@ export function Journey() {
               </>
             }
           />
-          <ButtonLink href="/about" variant="outline-muted">
-            Read our story
-          </ButtonLink>
+          <Reveal delay={0.25}>
+            <ButtonLink href="/about" variant="outline-muted">
+              Read our story
+            </ButtonLink>
+          </Reveal>
         </div>
 
-        <ol className="grid gap-4 md:grid-cols-3 lg:grid-cols-5 lg:gap-5">
+        <Stagger as="ol" step={0.1} className="grid gap-4 md:grid-cols-3 lg:grid-cols-5 lg:gap-5">
           {journey.steps.map((step) => (
-            <li
+            <StaggerItem
+              as="li"
               key={step.year}
               className={cn(
-                "flex flex-col gap-3 rounded-2xl px-6 pt-6 pb-[17px] md:gap-3.5 md:pb-7",
+                "flex flex-col gap-3 rounded-2xl border border-transparent px-6 pt-6 pb-[17px] md:gap-3.5 md:pb-7",
                 step.current ? "bg-yellow text-navy" : "bg-blue/30 text-white",
+                cardHover,
               )}
             >
               <span aria-hidden="true" className={cn("h-1 w-10", step.current ? "bg-navy" : "bg-red")} />
               <p className="type-h2">{step.year}</p>
               <h3 className={cn("type-nav", step.current ? "text-navy" : "text-yellow")}>{step.title}</h3>
               <p className={cn("type-small", step.current ? "text-navy/85" : "text-white/72")}>{step.text}</p>
-            </li>
+            </StaggerItem>
           ))}
-        </ol>
+        </Stagger>
       </div>
     </section>
   );

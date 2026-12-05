@@ -1,8 +1,11 @@
 import Image from "next/image";
+import { Stagger, StaggerItem } from "@/components/motion/Stagger";
+import { cardHover } from "@/components/motion/presets";
 import { BrandPattern } from "@/components/ui/BrandPattern";
 import { EdgeFade } from "@/components/ui/EdgeFade";
 import { SectionIntro } from "@/components/ui/SectionIntro";
 import { values } from "@/content/about";
+import { cn } from "@/lib/cn";
 import { glowBlueLeft } from "@/lib/glow";
 
 /** Figma: About "Vision Mission Values" (38:522, mobile 175:1823). */
@@ -26,20 +29,24 @@ export function Values() {
 
       <div className="page-container relative flex flex-col gap-10 md:gap-14">
         <SectionIntro eyebrow={values.eyebrow} title={values.title} />
-        <ul className="grid gap-5 md:grid-cols-3 md:gap-6">
+        <Stagger as="ul" step={0.12} className="grid gap-5 md:grid-cols-3 md:gap-6">
           {values.cards.map((card) => (
-            <li
+            <StaggerItem
+              as="li"
               key={card.title}
-              className="flex flex-col gap-5 rounded-[20px] border border-white/14 bg-blue/30 px-7 pt-8 pb-9 md:px-9 md:pt-9 md:pb-10"
+              className={cn(
+                "flex flex-col gap-5 rounded-[20px] border border-white/14 bg-blue/30 px-7 pt-8 pb-9 md:px-9 md:pt-9 md:pb-10",
+                cardHover,
+              )}
             >
               <span aria-hidden="true" className="type-h1 text-red">
                 {card.numeral}
               </span>
               <h3 className="type-h3 text-yellow">{card.title}</h3>
               <p className="type-body text-white/72">{card.text}</p>
-            </li>
+            </StaggerItem>
           ))}
-        </ul>
+        </Stagger>
       </div>
     </section>
   );

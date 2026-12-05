@@ -49,6 +49,8 @@ export function AllEventsButton({ active = false }: { active?: boolean }) {
         }}
         className={cn(
           "m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-navy p-0 text-white outline-none backdrop:bg-black/70",
+          // Opens with a short rise and fade (CSS @starting-style, no JavaScript).
+          "transition-[opacity,translate,display,overlay] transition-discrete duration-300 ease-out starting:open:translate-y-4 starting:open:opacity-0",
           "md:m-auto md:h-fit md:max-h-[calc(100dvh-48px)] md:w-[760px] md:rounded-3xl md:border md:border-white/12",
         )}
       >

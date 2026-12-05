@@ -1,3 +1,4 @@
+import { Stagger, StaggerItem } from "@/components/motion/Stagger";
 import { BrandPattern } from "@/components/ui/BrandPattern";
 import { EdgeFade } from "@/components/ui/EdgeFade";
 import { SectionIntro } from "@/components/ui/SectionIntro";
@@ -20,9 +21,10 @@ export function Milestones() {
 
       <div className="page-container relative flex flex-col gap-10 md:gap-12">
         <SectionIntro eyebrow={milestones.eyebrow} title={milestones.title} />
-        <ol>
+        <Stagger as="ol" step={0.1}>
           {milestones.items.map((m) => (
-            <li
+            <StaggerItem
+              as="li"
               key={m.year}
               className={cn(
                 "flex flex-col gap-4 md:flex-row md:items-start md:gap-14",
@@ -44,9 +46,9 @@ export function Milestones() {
               >
                 {m.tag}
               </span>
-            </li>
+            </StaggerItem>
           ))}
-        </ol>
+        </Stagger>
       </div>
     </section>
   );
