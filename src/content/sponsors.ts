@@ -3,7 +3,7 @@
 
 /**
  * `url`: the sponsor's own website, opened in a new tab from the logo tile. Checked 2026-12-05 by
- * loading each site. null when no official site could be confirmed; that tile is not a link.
+ * loading each site. null when no official site is known; that tile is not a link.
  */
 export type Sponsor = { name: string; logo: string; url: string | null };
 
@@ -17,9 +17,8 @@ export const sponsors: Sponsor[] = [
   { name: "ISTW", logo: "/images/sponsors/istw.webp", url: "https://www.istw.co.id/" },
   // Wiring-harness design software that sponsors Formula Student teams.
   { name: "Rapid Harness", logo: "/images/sponsors/rapid-harness.webp", url: "https://rapidharness.com/" },
-  // Not linked yet: ruangcipta.co.id (interior studio) and ruangcipta.id (bootcamp) do not match
-  // the logo's tagline "Crafting Excellence, Connecting Possibilities". Waiting for the team's URL.
-  { name: "Ruang Cipta", logo: "/images/sponsors/ruang-cipta.webp", url: null },
+  // URL from the team (2026-12-05): a laser-cutting and stainless-fabrication workshop.
+  { name: "Ruang Cipta", logo: "/images/sponsors/ruang-cipta.webp", url: "https://www.ciptadijaya.com/" },
   { name: "Warna Agung", logo: "/images/sponsors/warna-agung.webp", url: "https://warna-agung.com/" },
 ];
 
