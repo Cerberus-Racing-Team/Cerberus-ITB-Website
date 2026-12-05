@@ -72,7 +72,7 @@ npm run lint && npm run typecheck && npm test && npm run check:assets && npm run
 ```
 .
 ├── .github/workflows/ci.yml   # CI: lint, typecheck, test, cek gambar, build
-├── assets/figma-exports/      # PNG asli dari Figma (pattern brand, logo sponsor)
+├── assets/{brand,sponsors}/   # PNG asli dari Figma (pattern brand, logo sponsor)
 ├── docs/
 │   ├── PLAN.md                # rencana per fase, keputusan, node Figma per halaman
 │   └── PROGRESS.md            # log progres
@@ -165,7 +165,7 @@ Kalau foto asli disimpan di tempat lain, arahkan script dengan `ASSETS_SRC=/path
 
 **Menambah event galeri:** taruh foto di `Gallery/<CRT-xx>/<Nama Event>/`, jalankan `npm run images` lalu `npm run check:assets`, dan commit file baru di `public/images/gallery/` beserta `gallery.generated.json`. CI hanya mengecek gambar yang sudah di-commit, karena foto aslinya tidak ada di repo.
 
-**Aset dari Figma:** PNG yang diekspor dari Figma disimpan di `assets/figma-exports/<grup>/`, lalu `npm run images` mengubahnya menjadi WebP lossless. Jangan memakai URL `figma.com/api/mcp/asset/...` langsung di kode, karena URL itu kedaluwarsa dalam 7 hari.
+**Aset dari Figma:** PNG yang diekspor dari Figma disimpan di `assets/<grup>/` (sekarang `brand/` dan `sponsors/`), lalu `npm run images` mengubahnya menjadi WebP lossless. Jangan memakai URL `figma.com/api/mcp/asset/...` langsung di kode, karena URL itu kedaluwarsa dalam 7 hari.
 
 ## Alur kerja git
 

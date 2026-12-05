@@ -30,7 +30,7 @@ After finishing a piece of work: tick it in `docs/PLAN.md`, add a dated entry to
 
 ## Assets
 
-- Originals live OUTSIDE the repo in the parent folder `ITB/Cerberus/`: `Gallery/<car>/<event>/` and `CRT/`. Never copy them into the repo. Exception: PNGs exported from Figma live in `assets/figma-exports/{brand,sponsors}/` (small, needed to regenerate brand images).
+- Originals live OUTSIDE the repo in the parent folder `ITB/Cerberus/`: `Gallery/<car>/<event>/` and `CRT/`. Never copy them into the repo. Exception: PNGs exported from Figma live in `assets/{brand,sponsors}/` (small, needed to regenerate brand images).
 - `npm run images` converts them to WebP in `public/images/` and writes `src/data/gallery.generated.json`. Do not edit that JSON by hand.
 - Limits (bytes): gallery ≤ 500,000 · banners ≤ 1,000,000 · everything else ≤ 500,000. `npm run check:assets` enforces them.
 - New gallery event: add `Gallery/<car>/<Event Name>/` photos, run `npm run images`, then add title/description in `src/content/`.
@@ -61,5 +61,5 @@ Before calling work done: `npm run lint && npm run typecheck && npm test && npm 
 - Never push, create a branch, or open a pull request without the user's explicit instruction; ask first, every time. Do not commit unless the user asks. The remote is `origin` → `Cerberus-Racing-Team/Cerberus-ITB-Website`; `gh` is installed and logged in.
 - Commit messages use only these types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore` (CI changes are `chore`).
 - Git flow (once the user says to branch or open a PR): one branch per piece of work, PR into `main`, never commit straight to `main`.
-- Do not use the temporary `figma.com/api/mcp/asset/...` URLs at runtime; download into `assets/figma-exports/<group>/` and run `npm run images` (Figma exports are encoded lossless).
+- Do not use the temporary `figma.com/api/mcp/asset/...` URLs at runtime; download into `assets/<group>/` and run `npm run images` (Figma exports are encoded lossless).
 - Respect `prefers-reduced-motion` (marquee, auto-rotate) and keep keyboard focus visible.
