@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Obsidian config and third-party plugin code inside the vault.
     "docs/vault/.obsidian/**",
+    // Draco decoder copied as-is from three/examples/jsm/libs/draco/gltf (minified third-party code).
+    "public/draco/**",
   ]),
 ]);
 

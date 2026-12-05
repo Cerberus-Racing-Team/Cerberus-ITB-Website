@@ -39,10 +39,9 @@ const BANNERS = [
   ["contact", "Gallery/CRT-02/OHU/Salinan SHL09713.JPG"],
 ];
 
-const OTHER = [
-  ["cars/crt-01-livery.webp", "CRT/CRT-01/cerbe livery.png"],
-  ["cars/crt-01-livery-preview.webp", "CRT/CRT-01/CRT01_livery_preview.png"],
-];
+// Extra one-off images ([output under public/images, source under ASSETS_SRC]). Empty since the
+// CRT-01 livery images were dropped (2026-12-05): the cars use their 3D models and gallery photos.
+const OTHER = [];
 
 const IMAGE_EXT = /\.(jpe?g|png)$/i;
 

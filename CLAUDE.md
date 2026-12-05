@@ -36,7 +36,7 @@ After finishing a piece of work: tick it in `docs/PLAN.md`, add a dated entry to
 - Limits (bytes): gallery ≤ 500,000 · banners ≤ 1,000,000 · everything else ≤ 500,000. `npm run check:assets` enforces them.
 - Site icons (`src/app/icon.svg`, `favicon.ico`, `apple-icon.png`) are generated from `public/images/brand/logo-icon-white.svg` by `npm run icons` (white mark on a navy rounded square). Do not edit them by hand.
 - New gallery event: add `Gallery/<car>/<Event Name>/` photos, run `npm run images`, then add the event to `eventInfo` in `src/content/gallery.ts` (description, optional Figma photo `order` and `preview`). The build throws if a manifest event has no entry. Photos the design leaves out go in `hiddenSources` (exact source path).
-- Models: `public/models/crt-01.glb` (from `CRT01_livery.glb`) and `crt-02.glb`. Already meshopt-compressed; load with `useGLTF(url, false, true)` (no Draco, no CDN).
+- Models: `public/models/crt-01.glb` (from `CRT01_livery.glb`, meshopt) and `crt-02.glb` (from `CRT02_livery.glb`, Draco). Loaded with `useGLTF(url, "/draco/", true)`: meshopt decoder from the bundle, Draco decoder from `public/draco/` (copied from `node_modules/three/examples/jsm/libs/draco/gltf/`; re-copy after a three upgrade). No CDN. There is no `public/images/cars/`: the no-WebGL fallback (`poster` in `src/content/cars.ts`) is a gallery or banner photo.
 
 ## Structure
 

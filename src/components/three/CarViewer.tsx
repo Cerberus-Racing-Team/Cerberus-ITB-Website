@@ -11,9 +11,10 @@ type CarViewerProps = {
 };
 
 function CarModel({ url }: { url: string }) {
-  // Draco off: our models use meshopt, whose decoder ships in the bundle. Draco would pull
-  // its decoder from a CDN.
-  const { scene } = useGLTF(url, false, true);
+  // CRT-02 (CRT02_livery.glb) is Draco-compressed, CRT-01 is meshopt. Both decoders work
+  // without a CDN: meshopt ships in the bundle, and the Draco decoder (copied from
+  // three/examples/jsm/libs/draco/gltf) is served from /draco/ and only fetched for Draco models.
+  const { scene } = useGLTF(url, "/draco/", true);
   return (
     <Center top>
       <primitive object={scene} />
