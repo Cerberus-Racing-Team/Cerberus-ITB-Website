@@ -155,6 +155,19 @@ Branch `feat/gallery` (dari `main` setelah PR #8 di-merge).
 - [x] Filter mobil ("Car": All cars / CRT-02 / CRT-01, `?car=`). Di Figma hanya pil statis; dibuat berfungsi
 - [x] Urutan foto FSAE Japan dan 4 preview-nya mengikuti Figma (bukan urutan file); event lain sudah sama dengan urutan file
 
+## Animasi (permintaan user, 2026-12-05)
+
+Branch `feat/animations` (dari `main` setelah PR #9). Figma tidak punya spesifikasi animasi; gaya dipilih per elemen.
+
+- [x] Library `motion` (motion.dev) lewat `LazyMotion` + `MotionConfig reducedMotion="user"` di root layout
+- [x] Judul hero (semua halaman, Team/404, CTA Home): baris masuk dari balik mask satu per satu; eyebrow, lead dan tombol menyusul
+- [x] Section: judul + eyebrow naik saat di-scroll (`SectionIntro`), daftar dan kartu muncul berurutan (`Stagger`)
+- [x] Angka statistik menghitung naik (Home, About); "XX+" tetap teks
+- [x] Parallax ringan di foto banner hero
+- [x] Foto fitur (Featured Car, Our Story) tersingkap dari kiri ke kanan; kaki Cerberus di CTA masuk dari kanan
+- [x] Hover: kartu naik sedikit dengan garis kuning, foto membesar pelan
+- [x] Galeri: tile foto muncul per baris, foto lightbox berganti dengan fade; dialog terbuka dengan fade (CSS `@starting-style`); link menu mobile masuk berurutan
+
 ## Fase 4 — Kualitas & SEO
 
 - [x] CI GitHub Actions (`.github/workflows/ci.yml`): lint, typecheck, test, check:assets, build di setiap PR dan push ke `main`

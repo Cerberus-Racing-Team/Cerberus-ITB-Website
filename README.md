@@ -24,6 +24,7 @@ Website resmi Cerberus Racing Team ITB, tim Formula SAE mahasiswa Institut Tekno
 | Bahasa | TypeScript (strict) |
 | Styling | Tailwind CSS 4, token warna dan gaya teks dari Figma di `src/app/globals.css` |
 | 3D | three.js lewat React Three Fiber dan drei |
+| Animasi | [Motion](https://motion.dev) (`motion/react`, dimuat lewat `LazyMotion`), plus CSS untuk hover |
 | Gambar | sharp, untuk script konversi ke WebP |
 | Tes | Vitest 5 |
 | CI | GitHub Actions (`.github/workflows/ci.yml`) |
@@ -94,6 +95,7 @@ npm run lint && npm run typecheck && npm test && npm run check:assets && npm run
 │   │   ├── ui/                # ButtonLink, PageHero, TapeDivider, ikon, dll.
 │   │   ├── sections/          # bagian khusus per halaman
 │   │   ├── gallery/           # filter, grid, paginasi, lightbox, dialog "All events"
+│   │   ├── motion/            # animasi: Reveal, Stagger, LineReveal, CountUp, Parallax, WipeReveal
 │   │   └── three/             # viewer 3D mobil
 │   ├── content/               # data yang ditulis tangan: site.ts, cars.ts
 │   ├── data/                  # data hasil generate: gallery.generated.json

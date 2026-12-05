@@ -18,6 +18,7 @@ After finishing a piece of work: tick it in `docs/PLAN.md`, add a dated entry to
 
 - Next.js 16.5 App Router, React 19.3, TypeScript strict, Tailwind CSS 4 (tokens in `src/app/globals.css` `@theme`), npm.
 - 3D: three + @react-three/fiber + @react-three/drei. Viewer in `src/components/three/`, client-only via `next/dynamic` with `ssr: false`.
+- Animation: `motion` (motion.dev). Building blocks in `src/components/motion/`: `Reveal` (fade/rise on scroll or `onMount`), `Stagger` + `StaggerItem` (lists, one after another), `LineReveal` (headline lines from behind a mask), `CountUp` (stats), `Parallax` (hero banners), `WipeReveal` (feature photos). `MotionProvider` in the root layout uses `LazyMotion strict`, so write `m.div`, never `motion.div`. Card/photo hover classes: `cardHover`, `photoHover` in `motion/presets.ts`. One-off mount effects can be plain CSS (`animate-grow-x`). Keep `reducedMotion="user"` working: no JS-driven transform without `useReducedMotion`.
 - Deploy target: Vercel. Domain from Hostinger (DNS points at Vercel). No server code yet.
 - UI copy is English, as in Figma. Docs (`docs/PLAN.md`, `docs/PROGRESS.md`, vault) are Indonesian.
 

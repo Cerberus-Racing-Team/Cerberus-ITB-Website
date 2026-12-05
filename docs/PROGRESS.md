@@ -4,7 +4,7 @@
 
 ## Status sekarang
 
-- **Fase:** 0–2 sudah di `main` (PR #8). Fase 3 (galeri) selesai di branch `feat/gallery`, **belum di-commit** (menunggu izin user). Berikutnya Fase 4: SEO dan aksesibilitas.
+- **Fase:** 0–3 sudah di `main` (PR #8, PR #9). Animasi selesai di branch `feat/animations`, **belum di-commit** (menunggu izin user). Berikutnya Fase 4: SEO dan aksesibilitas.
 - **Halaman jadi:** `/`, `/about`, `/cars`, `/team` (Revealed Soon), `/sponsors`, `/contact`, `/gallery`, `/gallery/<event>` (5 event), 404.
 - **Git:** jangan push, membuat branch, atau membuat PR tanpa izin user; commit hanya kalau diminta.
 - **Hanya lokal (tidak di repo):** `docs/vault/` dan `.claude/` di-gitignore atas keputusan user (2026-12-04).
@@ -22,6 +22,31 @@
 ---
 
 ## Log
+
+### 2026-12-05 — Animasi
+
+**Selesai**
+- Branch `feat/animations`. Dependency baru: `motion` 15 (motion.dev), dimuat lewat `LazyMotion` (`domAnimation`, mode `strict`).
+- `src/components/motion/`: `MotionProvider`, `Reveal`, `Stagger`/`StaggerItem`, `LineReveal`, `CountUp`, `Parallax`, `WipeReveal`, `presets.ts` (easing, varian, kelas hover).
+- Pemetaan per elemen:
+  - Judul hero (`PageHero`, `HomeHero`, `StatementHero`) dan judul CTA Home: baris naik dari balik mask satu per satu; eyebrow, lead, tombol dan meta menyusul.
+  - Foto banner hero: parallax (bergerak ¼ kecepatan scroll).
+  - `SectionIntro`, kartu, daftar, spesifikasi, logo sponsor, FAQ, kanal kontak: naik dan memudar berurutan saat di-scroll.
+  - Statistik Home dan About: angka menghitung naik (tahun hanya 25 langkah terakhir), nol di depan tetap.
+  - Featured Car dan Our Story: foto tersingkap dari kiri ke kanan, lalu siku kuning / badge muncul.
+  - Kaki Cerberus merah di Follow CTA masuk dari kanan; handle Instagram masuk dari kiri.
+  - Team/404: kata besar naik, garis kuning dan merah memanjang (CSS `animate-grow-x`).
+  - Galeri: tile foto muncul per baris, foto lightbox berganti dengan fade; dialog "All events" dan lightbox terbuka dengan fade (CSS `@starting-style`).
+  - Menu mobile: link masuk berurutan dari kanan.
+  - Hover: kartu (`cardHover`) naik 4 px dengan garis kuning; foto (`photoHover`) membesar 5%.
+- Dicek di browser (1440 dan 390): judul hero teranimasi saat halaman dibuka; setelah halaman di-scroll sampai bawah, semua elemen tampil penuh di Home, About, Cars, Contact, Team, Sponsors, Gallery dan FSAE Japan; angka akhir statistik benar; tidak ada scroll horizontal di 390 px selama animasi.
+- `npm run lint`, `typecheck`, `test`, `check:assets`, `build` lulus.
+
+**Catatan**
+- Elemen yang ter-clip penuh tidak pernah dianggap "terlihat" oleh IntersectionObserver. Karena itu `WipeReveal` dan `LineReveal` memasang pemicu scroll di pembungkus/mask yang tidak ter-clip. Bug ini sempat membuat judul "The pack keeps racing." di Home tidak muncul (dilaporkan user); diperbaiki, lalu semua halaman dicek ulang di 1440 dan 390 untuk opacity **dan** posisi (transform) yang tertahan: tidak ada.
+- `Reveal` dengan geser horizontal memicu saat 1 px terlihat (kaki Cerberus di mobile awalnya hanya tampak ±16 px).
+- Elemen yang dianimasikan saat di-scroll tersembunyi di HTML awal (opacity 0) sampai JavaScript jalan. Teks tetap ada di HTML untuk SEO.
+- `prefers-reduced-motion` belum dicoba di browser (tidak bisa diemulasikan dari alat yang dipakai). Di kode: `MotionConfig reducedMotion="user"` mematikan gerak transform, `Parallax` dan `CountUp` memeriksa `useReducedMotion`, dan aturan CSS global mematikan animasi CSS.
 
 ### 2026-12-05 — Fase 3: galeri
 
