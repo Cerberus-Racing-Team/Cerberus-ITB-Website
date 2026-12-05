@@ -142,9 +142,9 @@ Dibuat di branch `feat/pages`, sudah di-merge ke `main` lewat PR #8.
 - [x] Contact (form tampilan saja, tidak mengirim data; peta Google Maps embed; FAQ `<details>`)
 - [x] 404 (`not-found.tsx`)
 - [ ] Roster Team lengkap (saat `teamRevealed = true`)
-- [ ] Isi asli: jumlah anggota (Home Stats masih "XX+" seperti Figma), jawaban FAQ "Where can I follow the team?" (masih placeholder), URL website Ruang Cipta
+- [ ] Isi asli: jumlah anggota (Home Stats masih "XX+" seperti Figma), jawaban FAQ "Where can I follow the team?" (masih placeholder)
 - [x] URL LinkedIn dan YouTube (dari user, 2026-12-05); FAQ "Can I visit the workshop?" dihapus atas permintaan user
-- [x] Logo sponsor bisa diklik ke website masing-masing (8 dari 9; Ruang Cipta menunggu URL)
+- [x] Logo sponsor bisa diklik ke website masing-masing (9 dari 9; Ruang Cipta `ciptadijaya.com` dari user)
 
 ## Fase 3 — Galeri
 
@@ -202,5 +202,5 @@ Branch `feat/animations` (dari `main` setelah PR #9). Figma tidak punya spesifik
 3. ~~**Render mobil `r1`/`r2`**~~ — dijawab 2026-12-05: pakai viewer 3D.
 4. **Form kontak:** untuk sekarang tampilan saja (keputusan 2026-12-05). Nanti: `mailto:`, atau backend (Vercel route + layanan email, atau VPS)?
 6. **Jumlah anggota aktif** untuk Home Stats (Figma: "XX+"), dan jawaban FAQ "Where can I follow the team?".
-7. **Website Ruang Cipta:** `ruangcipta.co.id` (studio interior) dan `ruangcipta.id` (bootcamp) tidak cocok dengan tagline logo "Crafting Excellence, Connecting Possibilities".
+7. ~~**Website Ruang Cipta**~~ — dijawab 2026-12-05: `https://www.ciptadijaya.com/`.
 5. ~~**Push ke GitHub**~~ — selesai 2026-12-04: `main`, `chore/project-setup` dan `docs/update-status` di-push, PR #2 ke `main` terbuka.

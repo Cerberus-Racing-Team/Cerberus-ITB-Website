@@ -9,7 +9,7 @@
 - **Git:** jangan push, membuat branch, atau membuat PR tanpa izin user; commit hanya kalau diminta.
 - **Hanya lokal (tidak di repo):** `docs/vault/` dan `.claude/` di-gitignore atas keputusan user (2026-12-04).
 - **MCP vault:** `obsidian` (HTTP, MCP bawaan plugin) + `cerberus-vault` (`obsidian-mcp-server` 3.9.0) di `.mcp.json`. Setup: `docs/vault/Obsidian MCP Setup.md`.
-- **Menunggu jawaban user:** font PROGO/Tussilago, jumlah anggota (Home "XX+"), jawaban FAQ "Where can I follow the team?", URL website Ruang Cipta (lihat "Open questions" di `PLAN.md`).
+- **Menunggu jawaban user:** font PROGO/Tussilago, jumlah anggota (Home "XX+"), jawaban FAQ "Where can I follow the team?" (lihat "Open questions" di `PLAN.md`).
 
 ## Cara lanjut (untuk sesi Claude berikutnya)
 
@@ -22,6 +22,11 @@
 ---
 
 ## Log
+
+### 2026-12-05 — Revisi: link Ruang Cipta
+
+**Selesai**
+- Logo Ruang Cipta sekarang link ke `https://www.ciptadijaya.com/` (URL dari user). Situs dicek: judul "Ruang Cipta | Home | Digital Laser Cutting Indonesia". Semua 9 logo sponsor kini bisa diklik.
 
 ### 2026-12-05 — Revisi: ikon situs
 
