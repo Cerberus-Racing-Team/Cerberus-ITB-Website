@@ -132,7 +132,7 @@ Lightbox: frame `Lightbox / <event> / NN` (desktop) dan `Lightbox Mobile / …` 
 
 ## Fase 2 — Halaman
 
-Semua di branch `feat/pages` (belum di-commit, menunggu izin user).
+Dibuat di branch `feat/pages`, sudah di-merge ke `main` lewat PR #8.
 
 - [x] Home (`36:217` / `174:1602`): hero 900 px, Values (3 kartu foto), Stats, Featured Car, Formula Student, Journey, Gallery Teaser, Partners, Follow CTA. Komponen di `src/components/sections/home/`, teks di `src/content/home.ts`
 - [x] About (`38:436` / `175:1783`)
@@ -146,10 +146,14 @@ Semua di branch `feat/pages` (belum di-commit, menunggu izin user).
 
 ## Fase 3 — Galeri
 
-- [ ] `/gallery`: grup per event, 4 foto preview + "See all photos", modal "All events"
-- [ ] `/gallery/[event]` dengan `generateStaticParams`, paginasi sesuai Figma: desktop 20 foto per halaman, mobile 6. Foto yang **tidak dipakai** desain (ada di manifest, sembunyikan di UI): `Grand Launch/PDA09218.JPG` (`curated/9`), `Grand Launch/PDA09234.JPG` (`curated/10`), `JDMFest/Copy of SHL00023.JPG` (`curated/17`, duplikat `SHL00023`).
-- [ ] `Lightbox` (panah berputar, keyboard, swipe, fokus terjebak di dialog)
-- [ ] Filter event (3 event + "More events +")
+Branch `feat/gallery` (dari `main` setelah PR #8 di-merge).
+
+- [x] `/gallery`: filter (All events, 3 event, "More events +", Car), grup per event dengan 4 foto preview + "See all photos", band Instagram. Mobile: 3 event per halaman (Figma "Page 2" `200:3334`)
+- [x] `/gallery/[event]` dengan `generateStaticParams` (5 event diprerender), paginasi desktop 20 / mobile 6 lewat `?page=` (di luar jangkauan → halaman 1). Foto yang tidak dipakai desain disembunyikan lewat `hiddenSources` di `src/content/gallery.ts`
+- [x] `Lightbox` (`<dialog>`, panah berputar, ← → Esc, swipe, fokus kembali ke foto)
+- [x] Dialog "All events" (`199:1727` / `200:3267`, layar penuh di mobile)
+- [x] Filter mobil ("Car": All cars / CRT-02 / CRT-01, `?car=`). Di Figma hanya pil statis; dibuat berfungsi
+- [x] Urutan foto FSAE Japan dan 4 preview-nya mengikuti Figma (bukan urutan file); event lain sudah sama dengan urutan file
 
 ## Fase 4 — Kualitas & SEO
 
@@ -173,7 +177,7 @@ Semua di branch `feat/pages` (belum di-commit, menunggu izin user).
 2. Nama file berspasi / "Copy of" / "Salinan" → slug harus unik dan URL-safe; dua file dengan nama mirip (`SHL00023` & `Copy of SHL00023`) tidak boleh saling timpa.
 3. Model 3D ±6–7 MB: harus lazy-load dengan fallback (poster `CRT01_livery_preview`), tidak memblokir LCP, dan tidak crash di perangkat tanpa WebGL.
 4. Lightbox: Esc menutup, fokus kembali ke thumbnail, scroll body terkunci, panah berputar dari foto terakhir ke pertama.
-5. Paginasi galeri: `?page=` di luar jangkauan → 404 atau kembali ke halaman 1, bukan halaman kosong.
+5. ~~Paginasi galeri: `?page=` di luar jangkauan~~ — diputuskan 2026-12-05: kembali ke halaman 1 (halaman yang sama bisa valid di mobile dan tidak di desktop).
 
 ## Open questions (untuk user)
 

@@ -33,12 +33,12 @@ After finishing a piece of work: tick it in `docs/PLAN.md`, add a dated entry to
 - Originals live OUTSIDE the repo in the parent folder `ITB/Cerberus/`: `Gallery/<car>/<event>/` and `CRT/`. Never copy them into the repo. Exception: PNGs exported from Figma live in `assets/{brand,sponsors}/` (small, needed to regenerate brand images).
 - `npm run images` converts them to WebP in `public/images/` and writes `src/data/gallery.generated.json`. Do not edit that JSON by hand.
 - Limits (bytes): gallery ≤ 500,000 · banners ≤ 1,000,000 · everything else ≤ 500,000. `npm run check:assets` enforces them.
-- New gallery event: add `Gallery/<car>/<Event Name>/` photos, run `npm run images`, then add title/description in `src/content/`.
+- New gallery event: add `Gallery/<car>/<Event Name>/` photos, run `npm run images`, then add the event to `eventInfo` in `src/content/gallery.ts` (description, optional Figma photo `order` and `preview`). The build throws if a manifest event has no entry. Photos the design leaves out go in `hiddenSources` (exact source path).
 - Models: `public/models/crt-01.glb` (from `CRT01_livery.glb`) and `crt-02.glb`. Already meshopt-compressed; load with `useGLTF(url, false, true)` (no Draco, no CDN).
 
 ## Structure
 
-- Reuse before adding: layout (`Navbar`, `MobileMenu`, `Footer`) is in the root layout; for pages use `PageHero`, `Breadcrumb`, `Eyebrow`, `ButtonLink`, `TapeDivider`, `BrandPattern`, icons from `ui/icons.tsx`, and the `type-*` text utilities in `globals.css`.
+- Reuse before adding: layout (`Navbar`, `MobileMenu`, `Footer`) is in the root layout; for pages use `PageHero`, `Breadcrumb`, `Eyebrow`, `ButtonLink`, `TapeDivider`, `BrandPattern`, icons from `ui/icons.tsx`, and the `type-*` text utilities in `globals.css`. Modal dialogs use native `<dialog>` + `showModal()` (`gallery/useModalDialog.ts`); a modal dialog that should hug its content needs `h-fit`, not `h-auto`.
 - `src/app/` routes · `src/components/{layout,ui,sections,gallery,three}/` · `src/content/` hand-written data · `src/data/` generated data · `src/lib/` helpers · `scripts/` asset scripts.
 - One component per file, PascalCase file names, named exports (default export only where Next requires it or for modules loaded with `next/dynamic`). Server Components by default; add `"use client"` only where state, effects or browser APIs are needed.
 
