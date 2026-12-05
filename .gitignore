@@ -42,6 +42,8 @@ next-env.d.ts
 
 # claude code (personal settings stay local)
 .claude/
+# MCP servers (machine-specific; each developer keeps their own)
+.mcp.json
 
 # obsidian 
 docs/vault/

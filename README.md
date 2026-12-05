@@ -201,4 +201,4 @@ Deploy belum dilakukan. Rencananya (Fase 5 di `docs/PLAN.md`):
 - [`docs/PLAN.md`](docs/PLAN.md): rencana per fase, keputusan teknis, pemetaan banner, ID frame Figma per halaman, dan pertanyaan yang masih terbuka.
 - [`docs/PROGRESS.md`](docs/PROGRESS.md): log progres per sesi, termasuk hasil pengecekan dan catatan masalah.
 - [`CLAUDE.md`](CLAUDE.md): aturan kerja untuk Claude Code di repo ini.
-- `.mcp.json`: server MCP untuk vault Obsidian. Vault (`docs/vault/`) dan folder `.claude/` hanya ada di komputer pengembang, tidak di-commit. Setiap orang yang memakainya perlu `OBSIDIAN_API_KEY` di environment masing-masing.
+- `.mcp.json`: server MCP untuk vault Obsidian. File ini, vault (`docs/vault/`) dan folder `.claude/` hanya ada di komputer pengembang dan di-gitignore, jadi tidak ada di clone baru. Setiap orang yang memakainya perlu `OBSIDIAN_API_KEY` di environment masing-masing.

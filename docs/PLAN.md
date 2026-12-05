@@ -63,7 +63,7 @@ ITB/Cerberus/
 └── Cerberus-ITB-Website/     # ← root repo
 ├── CLAUDE.md               # aturan kerja untuk Claude
 ├── .claude/                # settings + slash command (lokal, gitignored)
-├── .mcp.json               # server MCP Obsidian
+├── .mcp.json               # server MCP Obsidian (lokal saja, di-gitignore)
 ├── docs/
 │   ├── PLAN.md             # file ini
 │   ├── PROGRESS.md         # log progres
