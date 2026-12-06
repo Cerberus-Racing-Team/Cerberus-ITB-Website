@@ -175,7 +175,7 @@ Branch `feat/animations` (dari `main` setelah PR #9). Figma tidak punya spesifik
 ## Fase 4 — Kualitas & SEO
 
 - [x] CI GitHub Actions (`.github/workflows/ci.yml`): lint, typecheck, test, check:assets, build di setiap PR dan push ke `main`
-- [ ] Jadikan CI syarat merge. **Terhalang:** proteksi branch dan ruleset tidak tersedia untuk repo privat di GitHub gratis (API: 403 "Upgrade to GitHub Pro or make this repository public"). Perlu repo publik, GitHub Pro/Team, atau disiplin review manual.
+- [x] Jadikan CI syarat merge: proteksi branch `main` aktif sejak repo publik (2026-12-06)
 - [x] Favicon dari logo GDV: tanda Cerberus putih di kotak navy (`npm run icons` → `src/app/icon.svg`, `favicon.ico` 16/32/48, `apple-icon.png` 180)
 - [x] Header keamanan + Content-Security-Policy (`next.config.ts`); rate limit dan anti-spam form kontak; Dependabot mingguan (npm + GitHub Actions)
 - [ ] Nyalakan Dependabot alerts + security updates di Settings repo (butuh admin repo)
@@ -188,9 +188,19 @@ Branch `feat/animations` (dari `main` setelah PR #9). Figma tidak punya spesifik
 
 ## Fase 5 — Deploy
 
-- [ ] Import project di Vercel dari GitHub (framework Next.js, build `npm run build`)
-- [ ] Domain Hostinger: tambahkan domain di Vercel, lalu set DNS di hPanel sesuai nilai yang ditampilkan Vercel (biasanya A record apex + CNAME `www`)
-- [ ] VPS Hostinger: tidak dibutuhkan untuk situs statis. Dipakai nanti kalau ada backend (mis. form kontak/CMS) — putuskan di fase ini
+Panduan langkah demi langkah: `docs/DEPLOY.md`. Semua akun layanan memakai akun tim Cerberus (`cerberusracingitb@gmail.com`), bukan akun pribadi (keputusan user 2026-12-06).
+
+- [x] Riwayat git dicek bersih dari secret (2026-12-06), syarat sebelum repo dibuat publik
+- [x] Node 24 dikunci untuk Vercel (`engines` di `package.json`, sama dengan CI)
+- [x] Panduan deploy `docs/DEPLOY.md` (Vercel, DNS Hostinger, Resend)
+- [ ] Merge PR #19 (Fase 4) ke `main`
+- [x] Repo dibuat publik 2026-12-06 lewat `gh` (paket Hobby Vercel tidak bisa deploy repo privat milik organisasi)
+- [ ] Akun Vercel tim + import proyek, env `RESEND_API_KEY` dan `NEXT_PUBLIC_SITE_URL=https://cerberusracingitb.com`
+- [ ] Domain `cerberusracingitb.com` (apex) + `www` → apex, DNS di hPanel Hostinger (nameserver tetap di Hostinger)
+- [ ] Resend: akun tim, verifikasi domain, `CONTACT_FROM=Cerberus Website <noreply@cerberusracingitb.com>`
+- [ ] Cek setelah live (daftar di `docs/DEPLOY.md` bagian 6)
+- [x] Proteksi branch `main` + Dependabot alerts/security updates + secret scanning + push protection (2026-12-06)
+- [x] VPS Hostinger: tidak dibutuhkan. Satu-satunya kode server (Server Action form kontak) jalan di Vercel
 
 ---
 
