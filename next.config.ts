@@ -10,8 +10,47 @@ const lanAddresses = Object.values(networkInterfaces())
   .filter((a) => a !== undefined && a.family === "IPv4" && !a.internal)
   .map((a) => a!.address);
 
+const isDev = process.env.NODE_ENV !== "production";
+
+// Content-Security-Policy: what this site may load. Kept to what it actually uses:
+// - scripts: own files plus Next's inline bootstrap scripts ('unsafe-inline', since the pages are
+//   static and cannot carry a per-request nonce); 'wasm-unsafe-eval' for the Draco and meshopt
+//   WebAssembly decoders of the 3D viewer; 'unsafe-eval' only in dev (React dev tooling).
+// - workers: blob: for the Draco decoder worker. GLB textures are blob: URLs that three.js reads
+//   with fetch() (connect-src) and shows as images (img-src).
+// - frames: the Google Maps embed on /contact. No one may frame this site (clickjacking).
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${isDev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  `connect-src 'self' blob: data:${isDev ? " ws: wss:" : ""}`,
+  "worker-src 'self' blob:",
+  "frame-src https://www.google.com https://maps.google.com",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  ...(isDev ? [] : ["upgrade-insecure-requests"]),
+].join("; ");
+
+const securityHeaders = [
+  { key: "Content-Security-Policy", value: csp },
+  // Older browsers' equivalent of frame-ancestors 'none'.
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+];
+
 const nextConfig: NextConfig = {
   allowedDevOrigins: lanAddresses,
+  // HTTPS and HSTS come from the host (Vercel).
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
