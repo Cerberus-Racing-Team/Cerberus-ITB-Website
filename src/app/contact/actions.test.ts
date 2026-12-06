@@ -1,7 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 // No real email is ever sent: Resend and the request headers are mocked.
-const send = vi.fn(async (_payload: unknown) => ({ data: { id: "test" }, error: null }));
+const send = vi.fn<(payload: unknown) => Promise<{ data: { id: string }; error: null }>>(async () => ({
+  data: { id: "test" },
+  error: null,
+}));
 let ip = "203.0.113.1";
 
 vi.mock("resend", () => ({
