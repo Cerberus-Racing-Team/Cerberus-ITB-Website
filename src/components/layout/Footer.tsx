@@ -83,7 +83,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-white/12">
-        <div className="type-eyebrow mx-auto flex max-w-[1440px] flex-col gap-1 px-5 pt-5 pb-6 text-white/45 md:flex-row md:justify-between md:px-10 md:pt-6 md:pb-8 desktop:px-[120px]">
+        <div className="type-eyebrow mx-auto flex max-w-[1440px] flex-col gap-1 px-5 pt-5 pb-6 text-white/60 md:flex-row md:justify-between md:px-10 md:pt-6 md:pb-8 desktop:px-[120px]">
           <p>{site.copyright}</p>
           <p>{site.motto}</p>
         </div>
