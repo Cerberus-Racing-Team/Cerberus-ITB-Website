@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ContourTexture } from "@/components/ui/ContourTexture";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { allPages, site } from "@/content/site";
 import { RacingStripe } from "./RacingStripe";
@@ -19,13 +20,7 @@ export function Footer() {
       <RacingStripe />
 
       <div className="relative overflow-hidden" style={{ backgroundImage: glow }}>
-        <Image
-          src="/images/brand/contour-white.webp"
-          alt=""
-          fill
-          sizes="100vw"
-          className="pointer-events-none object-cover opacity-[0.03]"
-        />
+        <ContourTexture className="opacity-[0.03]" />
 
         <div className="relative mx-auto flex max-w-[1440px] flex-col gap-9 px-5 pt-12 pb-10 md:flex-row md:gap-20 md:px-10 md:pt-[88px] md:pb-16 desktop:px-[120px]">
           <div className="flex flex-col gap-6 md:w-[400px] md:shrink-0">

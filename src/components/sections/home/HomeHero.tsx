@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ContourTexture } from "@/components/ui/ContourTexture";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { LineReveal } from "@/components/motion/LineReveal";
@@ -15,19 +16,12 @@ export function HomeHero() {
   return (
     <section className="relative isolate overflow-hidden bg-navy">
       <Parallax className="-z-10">
-        <Image src="/images/banners/home.webp" alt="" fill preload sizes="100vw" className="object-cover object-bottom" />
+        <Image src="/images/banners/home.webp" alt="" fill preload fetchPriority="high" sizes="100vw" className="object-cover object-bottom" />
       </Parallax>
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-b from-navy/35 via-navy/70 via-45% to-navy/92 md:hidden" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-r from-navy/92 via-navy/35 via-40% to-navy/10" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-b from-transparent from-60% to-navy" />
-      <Image
-        src="/images/brand/contour-white.webp"
-        alt=""
-        fill
-        loading="eager"
-        sizes="100vw"
-        className="pointer-events-none -z-10 object-cover opacity-[0.04]"
-      />
+      <ContourTexture eager className="-z-10 opacity-[0.04]" />
       <div
         aria-hidden="true"
         className="absolute inset-x-0 bottom-0 -z-10 h-[156px] bg-linear-to-b from-transparent via-navy/45 to-navy md:h-[260px]"

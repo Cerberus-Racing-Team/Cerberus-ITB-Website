@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { LineReveal } from "@/components/motion/LineReveal";
 import { Parallax } from "@/components/motion/Parallax";
 import { Reveal } from "@/components/motion/Reveal";
+import { ContourTexture } from "./ContourTexture";
 import { Eyebrow } from "./Eyebrow";
 
 type PageHeroProps = {
@@ -25,20 +26,13 @@ export function PageHero({ image, eyebrow, title, lead, children }: PageHeroProp
   return (
     <section className="relative isolate overflow-hidden bg-navy">
       <Parallax className="-z-10">
-        <Image src={image} alt="" fill preload sizes="100vw" className="object-cover" />
+        <Image src={image} alt="" fill preload fetchPriority="high" sizes="100vw" className="object-cover" />
       </Parallax>
       {/* Overlays, back to front, as layered in Figma. The first one only exists on mobile. */}
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-b from-navy/35 via-navy/70 via-45% to-navy/92 md:hidden" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-r from-navy/95 via-navy/40 via-40% to-navy/20" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-b from-transparent from-55% to-navy" />
-      <Image
-        src="/images/brand/contour-white.webp"
-        alt=""
-        fill
-        loading="eager"
-        sizes="100vw"
-        className="pointer-events-none -z-10 object-cover opacity-[0.04]"
-      />
+      <ContourTexture eager className="-z-10 opacity-[0.04]" />
       <div
         aria-hidden="true"
         className="absolute inset-x-0 bottom-0 -z-10 h-[156px] bg-linear-to-b from-transparent via-navy/45 to-navy md:h-[260px]"

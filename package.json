@@ -12,6 +12,7 @@
     "check:assets": "node scripts/check-assets.mjs",
     "icons": "node scripts/generate-icons.mjs",
     "og-image": "node scripts/generate-og-image.mjs",
+    "textures": "node scripts/generate-textures.mjs",
     "test": "vitest run"
   },
   "dependencies": {
