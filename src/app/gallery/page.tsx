@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Suspense } from "react";
 import { GalleryIndexFromUrl, GalleryIndexView } from "@/components/gallery/GalleryIndex";
 import { InstagramCta } from "@/components/gallery/InstagramCta";
@@ -7,10 +8,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { TapeDivider } from "@/components/ui/TapeDivider";
 import { galleryHero } from "@/content/gallery";
 
-export const metadata: Metadata = {
-  title: "Gallery",
-  description: galleryHero.lead,
-};
+export const metadata: Metadata = pageMetadata({ title: "Gallery", description: galleryHero.lead, path: "/gallery" });
 
 /** Figma: Gallery (desktop 39:1065, mobile 177:2302). */
 export default function GalleryPage() {

@@ -48,6 +48,7 @@ export function StatementHero({ eyebrow, title, lead, word, wordSize, actions, c
     <section className="relative overflow-hidden" style={{ backgroundImage: glowBlueLeft }}>
       <BrandPattern
         name="contour-white"
+        eager
         opacity={0.06}
         className="top-10 -right-[180px] h-[860px] w-[1000px]"
         mask="radial-gradient(600px 516px at 650px 430px, #000, transparent)"

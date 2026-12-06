@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { BuildSteps } from "@/components/sections/cars/BuildSteps";
 import { CarShowcase } from "@/components/sections/cars/CarShowcase";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
@@ -6,10 +7,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { TapeDivider } from "@/components/ui/TapeDivider";
 import { cars, carsHero } from "@/content/cars";
 
-export const metadata: Metadata = {
-  title: "Cars",
-  description: carsHero.lead,
-};
+export const metadata: Metadata = pageMetadata({ title: "Cars", description: carsHero.lead, path: "/cars" });
 
 /** Figma: Cars (desktop 38:639, mobile 174:2307). */
 export default function CarsPage() {

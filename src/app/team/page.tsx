@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { StatementHero } from "@/components/ui/StatementHero";
 import { teamSoon } from "@/content/team";
 
-export const metadata: Metadata = {
-  title: "Team",
-  description: teamSoon.lead,
-};
+export const metadata: Metadata = pageMetadata({ title: "Team", description: teamSoon.lead, path: "/team" });
 
 /** Figma: "Team — Revealed Soon" (desktop 145:1602, mobile 176:1783). */
 export default function TeamPage() {

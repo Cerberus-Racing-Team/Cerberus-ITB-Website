@@ -4,7 +4,7 @@
 
 ## Status sekarang
 
-- **Fase:** 0–3 sudah di `main` (PR #8, PR #9). Animasi selesai di branch `feat/animations`, **belum di-commit** (menunggu izin user). Berikutnya Fase 4: SEO dan aksesibilitas.
+- **Fase:** 0–3, animasi, form kontak + keamanan sudah di `main`. Fase 4 (SEO, aksesibilitas, performa) selesai di working tree `main`, **belum di-commit** (menunggu izin user). Berikutnya Fase 5: deploy.
 - **Halaman jadi:** `/`, `/about`, `/cars`, `/team` (Revealed Soon), `/sponsors`, `/contact`, `/gallery`, `/gallery/<event>` (5 event), 404.
 - **Git:** jangan push, membuat branch, atau membuat PR tanpa izin user; commit hanya kalau diminta.
 - **Hanya lokal (tidak di repo):** `docs/vault/` dan `.claude/` di-gitignore atas keputusan user (2026-12-04).
@@ -22,6 +22,23 @@
 ---
 
 ## Log
+
+### 2026-12-06 — Fase 4: SEO, aksesibilitas, performa
+
+**Selesai**
+- **SEO:** `metadataBase` + `siteUrl()` (`NEXT_PUBLIC_SITE_URL` → URL produksi Vercel → localhost), `pageMetadata()` di semua halaman (judul, deskripsi, canonical, Open Graph, X `summary_large_image`), gambar pratinjau link 1200×630 (`npm run og-image`: banner Home + logo + wordmark + garis kuning/merah, 56 KB), `/sitemap.xml` (7 halaman + 5 event), `/robots.txt`. Halaman 404 tidak punya canonical dan diberi `noindex` oleh Next.
+- **404 sungguhan:** `src/proxy.ts` membuat `/gallery/<slug-tidak-ada>` menjawab 404 (sebelumnya 200 + noindex).
+- **Aksesibilitas (axe-core, WCAG 2.1 A/AA + best practice):** satu-satunya temuan otomatis adalah teks bawah footer (kontras 4,33). Dihitung manual juga warna transparan: `white/45` dan `white/40` gagal, `text-red` di navy 2,78. Diperbaiki: footer `white/60`, petunjuk lightbox `white/60`, placeholder form `white/55`, tahun Milestones memakai token baru `red-light` `#e0503f` (4,2:1). Dialog All events, lightbox, menu mobile, dan form dalam keadaan error lolos. Fokus keyboard dicek dengan tombol Tab sungguhan (cincin kuning 2 px).
+- **Performa:** tekstur kontur (di semua hero dan footer) ternyata 230 KB di HP dan ~950 KB di desktop karena garisnya ada di kanal alpha, yang selalu lossless di optimizer Next. Diganti salinan lossy (`npm run textures`, 68 KB / 205 KB, tidak terlihat bedanya) lewat komponen `ContourTexture`. Foto banner hero `fetchPriority="high"`; tekstur hanya prioritas tinggi di Team/404 (di sana tekstur adalah elemen terbesar).
+- **Lighthouse mobile, build produksi, throttling nyata (`devtools`):** Home 97, About 97, Cars 95, Team 97, Gallery 97, FSAE Japan 97, Sponsors 97, Contact 97; aksesibilitas, best practices, SEO 100 di semua halaman; LCP 2,3 s, CLS 0.
+- **Lighthouse mode simulasi** (dipakai juga oleh PageSpeed Insights): 82–88, Cars 69. Di run tanpa throttling, elemen terbesar sudah tergambar 89 ms (bersamaan dengan konten pertama); angka simulasi lebih rendah karena modelnya menghitung semua request awal di jaringan lambat. Cars ditambah three.js (TBT).
+- **Reduced motion** dicek di Chrome headless dengan `--force-prefers-reduced-motion`: tape berhenti (0 px vs 25 px), parallax mati (0 vs 150 px), angka statistik langsung final. Rotasi 3D tidak bisa diukur headless (WebGL), di kode `autoRotate` mati saat reduced motion.
+- Peringatan lint `_payload` di tes action diperbaiki.
+
+**Catatan**
+- `public/images/brand/contour-white.webp` asli tidak dipakai lagi oleh situs, tetapi tetap dibuat ulang oleh `npm run images`.
+- Bug dev saja: di `next dev`, `/gallery` menyisakan `<div hidden id="S:0">` berisi salinan konten (id ganda). Tidak terjadi di build produksi.
+- Alat audit (axe-core, Lighthouse) dipasang sementara dengan `--no-save` lalu `npm prune`; tidak masuk `package.json`.
 
 ### 2026-12-06 — Keamanan: rate limit, header keamanan, Dependabot
 

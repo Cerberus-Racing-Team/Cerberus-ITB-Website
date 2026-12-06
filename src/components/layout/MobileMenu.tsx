@@ -1,9 +1,9 @@
 "use client";
 
 import { m } from "motion/react";
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import { ContourTexture } from "@/components/ui/ContourTexture";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { allPages, isActivePath } from "@/content/site";
@@ -64,7 +64,7 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
           className="absolute top-[420px] -left-[364px] h-[602px] w-[1188px] opacity-[0.06]"
           style={{ maskImage: menuTextureMask, WebkitMaskImage: menuTextureMask }}
         >
-          <Image src="/images/brand/contour-white.webp" alt="" fill sizes="1188px" className="object-cover" />
+          <ContourTexture sizes="1188px" />
         </div>
       </div>
 
