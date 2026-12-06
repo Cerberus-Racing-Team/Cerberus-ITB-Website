@@ -179,9 +179,12 @@ Branch `feat/animations` (dari `main` setelah PR #9). Figma tidak punya spesifik
 - [x] Favicon dari logo GDV: tanda Cerberus putih di kotak navy (`npm run icons` → `src/app/icon.svg`, `favicon.ico` 16/32/48, `apple-icon.png` 180)
 - [x] Header keamanan + Content-Security-Policy (`next.config.ts`); rate limit dan anti-spam form kontak; Dependabot mingguan (npm + GitHub Actions)
 - [ ] Nyalakan Dependabot alerts + security updates di Settings repo (butuh admin repo)
-- [ ] Metadata per halaman, Open Graph image, `sitemap.ts`, `robots.ts`
-- [ ] Audit aksesibilitas (kontras, fokus, alt text), Lighthouse ≥ 90 di mobile
-- [ ] `prefers-reduced-motion` untuk marquee dan rotasi 3D
+- [x] Metadata per halaman (`pageMetadata` di `src/lib/seo.ts`: canonical, Open Graph, X card), gambar pratinjau link (`npm run og-image`), `sitemap.ts`, `robots.ts`. `NEXT_PUBLIC_SITE_URL` diisi setelah domain aktif
+- [x] 404 sungguhan untuk event galeri yang tidak ada (`src/proxy.ts`)
+- [x] Audit aksesibilitas: axe (WCAG 2.1 A/AA + best practice) di semua halaman, dialog, menu mobile, form error → 0 masalah setelah perbaikan kontras; fokus keyboard dicek dengan Tab sungguhan
+- [x] Lighthouse mobile (build produksi, throttling nyata): performa 95–97, aksesibilitas/best practices/SEO 100 di semua halaman. Mode simulasi (sama dengan PageSpeed Insights): 82–88, Cars 69 (three.js)
+- [x] `prefers-reduced-motion` dicek di Chrome dengan `--force-prefers-reduced-motion`: tape berhenti, parallax mati, angka langsung final; rotasi 3D dimatikan di kode (tidak bisa diukur headless)
+- [ ] Opsional: turunkan JS awal / muat viewer 3D setelah interaksi kalau skor PageSpeed Insights (simulasi) perlu ≥ 90
 
 ## Fase 5 — Deploy
 
