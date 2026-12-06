@@ -8,7 +8,7 @@ import { cn } from "@/lib/cn";
 import { contactLimits, type ContactValues } from "@/lib/contact";
 
 const inputClass =
-  "type-body w-full rounded-xl border border-white/18 bg-navy/60 px-[18px] py-[15px] text-white placeholder:text-white/40 focus:border-yellow focus:outline-none aria-invalid:border-red";
+  "type-body w-full rounded-xl border border-white/18 bg-navy/60 px-[18px] py-[15px] text-white placeholder:text-white/55 focus:border-yellow focus:outline-none aria-invalid:border-red";
 const labelClass = "type-eyebrow text-white/55";
 const errorClass = "type-small text-[#ff8a7d]";
 

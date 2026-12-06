@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { EdgeFade } from "@/components/ui/EdgeFade";
 import { PageHero } from "@/components/ui/PageHero";
@@ -8,10 +9,7 @@ import { TapeDivider } from "@/components/ui/TapeDivider";
 import { sponsorsHero } from "@/content/sponsors";
 import { glowBlueLeft } from "@/lib/glow";
 
-export const metadata: Metadata = {
-  title: "Sponsors",
-  description: sponsorsHero.lead,
-};
+export const metadata: Metadata = pageMetadata({ title: "Sponsors", description: sponsorsHero.lead, path: "/sponsors" });
 
 /**
  * Figma: Sponsors (desktop 40:1108, mobile 176:2205). The "Why Partner" section in the desktop

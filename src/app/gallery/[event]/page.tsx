@@ -8,6 +8,7 @@ import { InstagramCta } from "@/components/gallery/InstagramCta";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { PageHero } from "@/components/ui/PageHero";
 import { galleryEvents, galleryHero, getGalleryEvent } from "@/content/gallery";
+import { pageMetadata } from "@/lib/seo";
 
 type Params = PageProps<"/gallery/[event]">["params"];
 
@@ -18,7 +19,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/gallery/[event]">): Promise<Metadata> {
   const event = getGalleryEvent((await params).event);
   if (!event) return {};
-  return { title: `${event.title} · Gallery`, description: event.description };
+  return pageMetadata({ title: `${event.title} · Gallery`, description: event.description, path: `/gallery/${event.slug}` });
 }
 
 const trail = [

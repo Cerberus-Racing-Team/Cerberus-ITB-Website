@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { ContactForm } from "@/components/sections/contact/ContactForm";
 import { Faq, ReachUs, Visit } from "@/components/sections/contact/ContactSections";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
@@ -6,10 +7,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { TapeDivider } from "@/components/ui/TapeDivider";
 import { contactHero } from "@/content/contact";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: contactHero.lead,
-};
+export const metadata: Metadata = pageMetadata({ title: "Contact", description: contactHero.lead, path: "/contact" });
 
 /** Figma: Contact (desktop 40:1328, mobile 176:2405). */
 export default function ContactPage() {

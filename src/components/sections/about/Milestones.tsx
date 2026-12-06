@@ -33,7 +33,7 @@ export function Milestones() {
                   : "border-t border-white/12 py-6 md:py-8",
               )}
             >
-              <p className={cn("type-h2 md:w-[180px] md:shrink-0", m.current ? "text-navy" : "text-red")}>{m.year}</p>
+              <p className={cn("type-h2 md:w-[180px] md:shrink-0", m.current ? "text-navy" : "text-red-light")}>{m.year}</p>
               <div className="flex flex-1 flex-col gap-2.5">
                 <h3 className={cn("type-accent-h3", m.current ? "text-navy" : "text-white")}>{m.title}</h3>
                 <p className={cn("type-body", m.current ? "text-navy/85" : "text-white/72")}>{m.text}</p>

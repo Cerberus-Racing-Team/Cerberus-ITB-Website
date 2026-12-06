@@ -129,7 +129,7 @@ export function Lightbox({ event, index, onIndexChange, onClose }: LightboxProps
           </div>
 
           <div className="flex flex-col items-center gap-3.5 md:hidden">
-            <p className="type-small text-white/45">Tap the arrows to browse</p>
+            <p className="type-small text-white/60">Tap the arrows to browse</p>
             <div className="flex w-full items-center justify-between">
               <ArrowButton direction="prev" onClick={() => go(-1)} />
               <p className="font-display text-xs font-bold" aria-live="polite">

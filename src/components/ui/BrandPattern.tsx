@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/cn";
+import { ContourTexture } from "./ContourTexture";
 
 /** GDV pattern files in public/images/brand/ (exported from the Figma board 32:225). */
 export type PatternName =
@@ -24,6 +25,11 @@ type BrandPatternProps = {
    * texture box's own pixels, as in the Figma mask SVG).
    */
   mask?: string;
+  /**
+   * Load immediately instead of lazily. Use for textures visible on first paint (top of a page):
+   * a lazy one is fetched last and can end up as the page's slowest "largest paint".
+   */
+  eager?: boolean;
 };
 
 /**
@@ -31,7 +37,7 @@ type BrandPatternProps = {
  * `relative` (or any position) so the content paints on top. No negative z-index, so it also works
  * on parents with their own background colour.
  */
-export function BrandPattern({ name, opacity, className, mask }: BrandPatternProps) {
+export function BrandPattern({ name, opacity, className, mask, eager = false }: BrandPatternProps) {
   const style: CSSProperties = { opacity };
   if (mask) {
     style.maskImage = mask;
@@ -39,7 +45,19 @@ export function BrandPattern({ name, opacity, className, mask }: BrandPatternPro
   }
   return (
     <div aria-hidden="true" className={cn("pointer-events-none absolute", className ?? "inset-0")} style={style}>
-      <Image src={`/images/brand/${name}.webp`} alt="" fill sizes="100vw" className="object-cover" />
+      {name === "contour-white" ? (
+        // Pre-compressed copies; see ContourTexture.
+        <ContourTexture eager={eager} highPriority={eager} />
+      ) : (
+        <Image
+          src={`/images/brand/${name}.webp`}
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover"
+          {...(eager ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
+        />
+      )}
     </div>
   );
 }

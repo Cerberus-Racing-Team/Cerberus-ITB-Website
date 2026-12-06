@@ -8,6 +8,8 @@
   --color-navy: #0e1f3d;
   --color-blue: #092b75;
   --color-red: #b93326;
+  /* Red for text on dark backgrounds: brand red is only 2.8:1 on navy, this is 4.2:1 (WCAG large text). */
+  --color-red-light: #e0503f;
   --color-maroon: #66170f;
   --color-yellow: #fcd816;
   --color-amber: #fbbb30;

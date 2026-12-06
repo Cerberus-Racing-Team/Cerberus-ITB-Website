@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Milestones } from "@/components/sections/about/Milestones";
 import { OurStory } from "@/components/sections/about/OurStory";
 import { Values } from "@/components/sections/about/Values";
@@ -10,10 +11,7 @@ import { StatList } from "@/components/ui/StatList";
 import { TapeDivider } from "@/components/ui/TapeDivider";
 import { achievements, aboutHero } from "@/content/about";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: aboutHero.lead,
-};
+export const metadata: Metadata = pageMetadata({ title: "About", description: aboutHero.lead, path: "/about" });
 
 /** Figma: About (desktop 38:436, mobile 175:1783). */
 export default function AboutPage() {
