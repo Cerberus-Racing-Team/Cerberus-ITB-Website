@@ -4,7 +4,7 @@
 
 ## Status sekarang
 
-- **Fase:** 0–3, animasi, form kontak + keamanan sudah di `main`. Fase 4 (SEO, aksesibilitas, performa) selesai di working tree `main`, **belum di-commit** (menunggu izin user). Berikutnya Fase 5: deploy.
+- **Fase:** 0–3, animasi, form kontak + keamanan sudah di `main`. Fase 4 (SEO, aksesibilitas, performa) di PR #19 (`feat/phase-4`, belum di-merge). Fase 5 (deploy) sedang berjalan: persiapan di repo selesai, langkah di akun Vercel/Hostinger/Resend dikerjakan user mengikuti `docs/DEPLOY.md`.
 - **Halaman jadi:** `/`, `/about`, `/cars`, `/team` (Revealed Soon), `/sponsors`, `/contact`, `/gallery`, `/gallery/<event>` (5 event), 404.
 - **Git:** jangan push, membuat branch, atau membuat PR tanpa izin user; commit hanya kalau diminta.
 - **Hanya lokal (tidak di repo):** `docs/vault/` dan `.claude/` di-gitignore atas keputusan user (2026-12-04).
@@ -22,6 +22,23 @@
 ---
 
 ## Log
+
+### 2026-12-06 — Fase 5: persiapan deploy
+
+**Selesai**
+- Keputusan user: repo dibuat publik (Vercel Hobby tidak bisa deploy repo privat milik organisasi GitHub), domain `cerberusracingitb.com`, dan semua akun layanan memakai akun tim Cerberus, bukan akun pribadi.
+- Riwayat git (92 commit, semua branch) dicek sebelum repo dipublikasikan: tidak ada API key/token/private key. File yang pernah ter-commit lalu dikeluarkan (`.mcp.json`, `.claude/`) hanya berisi placeholder `${OBSIDIAN_API_KEY}` dan daftar izin; `.env.example` selalu kosong. Email author yang terlihat: email user dan bot Dependabot.
+- `package.json`: `"engines": { "node": "24.x" }` supaya Vercel memakai Node yang sama dengan CI.
+- Domain asli di komentar `siteUrl()` dan `.env.example`.
+- `docs/DEPLOY.md`: akun Vercel tim, import proyek, env var, domain + DNS hPanel (nameserver tetap di Hostinger, MX tidak disentuh), Resend + verifikasi domain, daftar cek setelah live, rollback.
+
+**Next**
+- Repo sudah publik (2026-12-06). Merge PR #19, lalu ikuti `docs/DEPLOY.md`.
+
+**Pengaturan GitHub (2026-12-06, lewat `gh`, atas izin user)**
+- Repo dijadikan publik.
+- Dependabot alerts + security updates, secret scanning + push protection: aktif.
+- Proteksi branch `main`: wajib lewat PR (0 approval, karena tim kecil), wajib cek CI `Lint, typecheck, test, assets, build` lolos, force push dan hapus branch dilarang. Admin masih bisa melewati aturan (`enforce_admins` mati) untuk keadaan darurat.
 
 ### 2026-12-06 — Fase 4: SEO, aksesibilitas, performa
 

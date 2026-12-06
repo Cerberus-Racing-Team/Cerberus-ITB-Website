@@ -3,7 +3,7 @@ import { site } from "@/content/site";
 
 /**
  * Absolute origin of the site, for canonical URLs, Open Graph, the sitemap and robots.txt.
- * Set NEXT_PUBLIC_SITE_URL (e.g. https://cerberusracing.id) once the domain is live; until then
+ * Set NEXT_PUBLIC_SITE_URL (https://cerberusracingitb.com on Vercel); without it
  * Vercel's production URL is used, and localhost in development.
  */
 export function siteUrl(): string {
