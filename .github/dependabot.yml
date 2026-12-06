@@ -18,6 +18,14 @@ updates:
       # One PR for all minor and patch bumps instead of one per package.
       minor-and-patch:
         update-types: [minor, patch]
+    # Major bumps of these are done by hand, on purpose:
+    # - @types/node follows the Node version the site runs on (24.x: CI and `engines`).
+    # - typescript waits until typescript-eslint and eslint-config-next support the new major.
+    ignore:
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
