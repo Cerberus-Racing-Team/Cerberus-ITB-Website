@@ -30,8 +30,9 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files
+# env files (.env.example holds no secrets and is committed)
 .env*
+!.env.example
 
 # vercel
 .vercel

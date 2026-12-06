@@ -23,6 +23,35 @@
 
 ## Log
 
+### 2026-12-06 — Keamanan: rate limit, header keamanan, Dependabot
+
+**Selesai**
+- **Rate limit form kontak** (`src/lib/rateLimit.ts`, dipakai di `src/app/contact/actions.ts`): 3 pesan per IP per 10 menit, 3 per email pengirim per jam, 30 total per jam per instance server. Hanya pesan valid yang dihitung. Lewat batas → pesan "coba lagi nanti" + alamat email tim.
+- **Perbaikan anti-spam:** `startedAt` kosong (`Number("") = 0`) sebelumnya lolos cek waktu; sekarang harus timestamp positif dan minimal 3 detik lalu (tanpa batas atas, supaya tab yang lama terbuka tetap bisa kirim). Ditemukan oleh tes baru.
+- **Tes action** (`src/app/contact/actions.test.ts`, Resend dan `next/headers` di-mock, tidak ada email terkirim): kirim valid + Reply-To, bot (honeypot, terlalu cepat, kosong, masa depan), batas per IP, per email, total, kiriman invalid tidak dihitung, tanpa key → gagal. Total 36 tes.
+- **Header keamanan** di `next.config.ts`: Content-Security-Policy, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`. HTTPS/HSTS dari Vercel.
+- **CSP dicek di build produksi** (`next start`, konfigurasi preview `next-prod` di `.claude/launch.json` lokal): Home, Cars (model 3D + tekstur), Contact (peta + Server Action), Gallery + lightbox tanpa pelanggaran CSP. Pengecekan pertama menemukan tekstur GLB diblokir (`blob:` di `connect-src`) → diperbaiki. Dev juga dicek.
+- **Dependabot** (`.github/dependabot.yml`): PR mingguan (Senin, WIB) untuk npm (minor+patch digabung) dan GitHub Actions, commit `chore`.
+
+**Catatan**
+- Rate limit disimpan di memori per instance server: di Vercel tidak 100% ketat. Untuk batas bersama perlu Upstash/Vercel KV atau aturan firewall Vercel.
+- CSP memakai `'unsafe-inline'` untuk skrip karena halaman statis tidak bisa membawa nonce per request.
+- Dependabot alerts dan security updates di repo masih **mati** (dicek lewat API); menyalakannya perubahan setting repo, menunggu keputusan user.
+
+### 2026-12-06 — Form kontak mengirim email (Resend)
+
+**Selesai**
+- `src/app/contact/actions.ts`: Server Action `sendContactMessage` mengirim isi form ke `cerberusracingitb@gmail.com` lewat Resend (paket `resend` 6). Alamat pengunjung dipasang sebagai Reply-To. Tujuan email ditetapkan di server, jadi form tidak bisa dipakai mengirim ke alamat lain.
+- `src/lib/contact.ts`: validasi di server (nama, email, panjang pesan) dan isi email (HTML di-escape, subjek satu baris). Tes: `src/lib/contact.test.ts` (total 26 tes).
+- `ContactForm`: `useActionState`, tombol "Sending…", error per kolom, pesan berhasil/gagal; isi form tetap ada setelah gagal.
+- Anti-spam: kolom jebakan tersembunyi dan batas waktu 3 detik sejak halaman siap (bot mendapat "sent" palsu).
+- `.env.example` (di-commit; `.gitignore` diberi `!.env.example`): `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM`.
+- Dicek di browser tanpa key: form kosong → 3 error kolom dan teks tetap; pesan valid → pesan gagal dengan alamat email, server mencatat "RESEND_API_KEY is not set"; kirim < 3 detik setelah halaman dibuka → "sent" palsu tanpa mencoba mengirim; kirim ulang cepat setelah gagal tetap dicoba kirim.
+
+**Catatan**
+- Belum ada email yang benar-benar terkirim: menunggu user membuat akun Resend (sebaiknya dengan `cerberusracingitb@gmail.com`, karena sebelum domain diverifikasi Resend hanya mengirim ke email pemilik akun) dan mengisi `RESEND_API_KEY` di `.env.local` / Vercel.
+- Tanpa JavaScript, form tetap terkirim lewat progressive enhancement, tetapi ditolak sebagai bot karena timestamp diisi oleh JavaScript.
+
 ### 2026-12-05 — Revisi: foto kartu Unity
 
 **Selesai**

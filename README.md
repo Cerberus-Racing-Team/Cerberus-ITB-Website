@@ -49,6 +49,8 @@ Buka http://localhost:3000. Perubahan kode langsung terlihat tanpa reload.
 
 Untuk mengembangkan situs **tidak perlu** foto asli. Semua gambar yang dipakai situs sudah ada di `public/images/`.
 
+**Form kontak (opsional):** salin `.env.example` menjadi `.env.local` lalu isi `RESEND_API_KEY` (dari resend.com → API Keys). Tanpa key, form tetap tampil, tetapi pengiriman gagal dengan pesan berisi alamat email tim. `.env.local` tidak boleh di-commit (sudah di-gitignore).
+
 ## Perintah npm
 
 | Perintah | Fungsi |
@@ -192,9 +194,9 @@ Kalau foto asli disimpan di tempat lain, arahkan script dengan `ASSETS_SRC=/path
 
 Deploy belum dilakukan. Rencananya (Fase 5 di `docs/PLAN.md`):
 
-1. Import repo ini di [Vercel](https://vercel.com/new). Framework terdeteksi sebagai Next.js, perintah build-nya `npm run build`, dan tidak ada environment variable.
+1. Import repo ini di [Vercel](https://vercel.com/new). Framework terdeteksi sebagai Next.js, perintah build-nya `npm run build`. Isi environment variable `RESEND_API_KEY` (wajib untuk form kontak), dan opsional `CONTACT_TO`, `CONTACT_FROM` (lihat `.env.example`).
 2. Di Vercel, buka Project → Settings → Domains dan tambahkan domain dari Hostinger. Lalu isi record DNS di hPanel Hostinger persis seperti yang diminta Vercel.
-3. VPS Hostinger belum diperlukan untuk situs statis ini. Kemungkinan dipakai nanti untuk backend form kontak atau CMS.
+3. Form kontak dikirim lewat Server Action + [Resend](https://resend.com), jadi berjalan di Vercel; hosting Premium Hostinger tidak menjalankan kode server. Selama domain belum diverifikasi di Resend, pengirimnya `onboarding@resend.dev` dan Resend hanya mengirim ke email pemilik akun Resend; buat akun Resend dengan `cerberusracingitb@gmail.com`. Setelah domain aktif, verifikasi domain di Resend (record DNS di hPanel) lalu isi `CONTACT_FROM`, mis. `Cerberus Website <noreply@domainmu>`.
 
 ## Dokumentasi lain
 

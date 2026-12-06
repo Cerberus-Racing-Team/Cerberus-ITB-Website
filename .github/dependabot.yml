@@ -1,0 +1,29 @@
+# Dependabot: weekly pull requests for outdated or vulnerable dependencies.
+# Security fixes come as soon as GitHub knows about them (enable "Dependabot security updates"
+# in the repo's Settings → Code security). Each PR runs CI like any other.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Asia/Jakarta
+    open-pull-requests-limit: 5
+    # Commit messages follow the repo's conventional types.
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      # One PR for all minor and patch bumps instead of one per package.
+      minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Asia/Jakarta
+    commit-message:
+      prefix: chore

@@ -140,7 +140,8 @@ Dibuat di branch `feat/pages`, sudah di-merge ke `main` lewat PR #8.
 - [x] Cars: CRT-02 lalu CRT-01, `CarViewer` menggantikan render `curated/r1`/`r2` (keputusan user 2026-12-05)
 - [x] Team: versi "Revealed Soon" (`StatementHero`). Flag `teamRevealed` ada di `content/team.ts`, tapi UI roster lengkap **belum dibuat**
 - [x] Sponsors (9 logo). Section "Why Partner" disembunyikan di Figma dan tidak ada di mobile, jadi tidak dibuat
-- [x] Contact (form tampilan saja, tidak mengirim data; peta Google Maps embed; FAQ `<details>`)
+- [x] Contact (peta Google Maps embed; FAQ `<details>`)
+- [x] Form kontak mengirim email ke tim lewat Server Action + Resend (keputusan user 2026-12-06); butuh `RESEND_API_KEY` di `.env.local` / Vercel
 - [x] 404 (`not-found.tsx`)
 - [ ] Roster Team lengkap (saat `teamRevealed = true`)
 - [ ] Isi asli: jumlah anggota (Home Stats masih "XX+" seperti Figma), jawaban FAQ "Where can I follow the team?" (masih placeholder)
@@ -176,6 +177,8 @@ Branch `feat/animations` (dari `main` setelah PR #9). Figma tidak punya spesifik
 - [x] CI GitHub Actions (`.github/workflows/ci.yml`): lint, typecheck, test, check:assets, build di setiap PR dan push ke `main`
 - [ ] Jadikan CI syarat merge. **Terhalang:** proteksi branch dan ruleset tidak tersedia untuk repo privat di GitHub gratis (API: 403 "Upgrade to GitHub Pro or make this repository public"). Perlu repo publik, GitHub Pro/Team, atau disiplin review manual.
 - [x] Favicon dari logo GDV: tanda Cerberus putih di kotak navy (`npm run icons` → `src/app/icon.svg`, `favicon.ico` 16/32/48, `apple-icon.png` 180)
+- [x] Header keamanan + Content-Security-Policy (`next.config.ts`); rate limit dan anti-spam form kontak; Dependabot mingguan (npm + GitHub Actions)
+- [ ] Nyalakan Dependabot alerts + security updates di Settings repo (butuh admin repo)
 - [ ] Metadata per halaman, Open Graph image, `sitemap.ts`, `robots.ts`
 - [ ] Audit aksesibilitas (kontras, fokus, alt text), Lighthouse ≥ 90 di mobile
 - [ ] `prefers-reduced-motion` untuk marquee dan rotasi 3D
@@ -201,7 +204,7 @@ Branch `feat/animations` (dari `main` setelah PR #9). Figma tidak punya spesifik
 1. **Font:** boleh pakai file PROGO & Tussilago untuk web (lisensi webfont)? Kalau ya, taruh `.woff2` di `src/app/fonts/` dan ganti stand-in.
 2. ~~**Obsidian MCP**~~ — selesai 2026-12-03: server `obsidian` (MCP bawaan plugin Local REST API) + `cerberus-vault` (`obsidian-mcp-server`) di `.mcp.json`.
 3. ~~**Render mobil `r1`/`r2`**~~ — dijawab 2026-12-05: pakai viewer 3D.
-4. **Form kontak:** untuk sekarang tampilan saja (keputusan 2026-12-05). Nanti: `mailto:`, atau backend (Vercel route + layanan email, atau VPS)?
+4. ~~**Form kontak**~~ — diputuskan 2026-12-06: Server Action + Resend. Tinggal user membuat akun Resend (sebaiknya dengan email tim) dan mengisi `RESEND_API_KEY`.
 6. **Jumlah anggota aktif** untuk Home Stats (Figma: "XX+"), dan jawaban FAQ "Where can I follow the team?".
 7. ~~**Website Ruang Cipta**~~ — dijawab 2026-12-05: `https://www.ciptadijaya.com/`.
 5. ~~**Push ke GitHub**~~ — selesai 2026-12-04: `main`, `chore/project-setup` dan `docs/update-status` di-push, PR #2 ke `main` terbuka.
